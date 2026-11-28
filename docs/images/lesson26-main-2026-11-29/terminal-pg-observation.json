@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "0f25ac2c2ac1f5ca880e27a0599df9a3bc3304cd",
+  "observedAtUtc": "2026-11-28T17:23:47.145853+00:00",
+  "verificationDate": "2026-11-29",
+  "database": "lesson25_compensation",
+  "isolation": "REPEATABLE READ READ ONLY",
+  "tables": [
+    "lesson17.durable_agent_run",
+    "lesson17.durable_agent_run_event"
+  ],
+  "persistedObservation": {
+    "runId": "928b41b4-9c50-4404-b3d8-51aabdfe2463",
+    "latestSequence": 7,
+    "eventSequence": 7,
+    "status": "completed",
+    "snapshotStatus": "completed",
+    "snapshotSequence": 7,
+    "resultSha256": "4c014e9a02b844531d62bbb23afc3f3d865a67298a107aa3ada48540abf33c2d",
+    "errorCodeSha256": null,
+    "persistedEventCount": 7,
+    "maxPersistedSequence": 7
+  },
+  "comparison": {
+    "matchesBeforeAndAfter": true,
+    "terminalPreserved": true,
+    "resultHashMatches": true,
+    "errorHashMatches": true,
+    "sequenceMatches": true
+  },
+  "hashContract": "SHA256 of UTF8 JSON string encoding of result (or JSON null), matching recovery-snapshot.mjs JSON.stringify contract, not SHA256 of unquoted raw result text. Error code is likewise hashed if non-null. PG hashes computed server-side without returning result bodies.",
+  "sourceContract": [
+    "scripts/lesson26/recovery-snapshot.mjs",
+    "src/main/java/com/zxl/zxlaiagent/multiagent/security/ScopedMultiAgentService.java:PublicRunEvent",
+    "src/main/java/com/zxl/zxlaiagent/multiagent/security/DurableRunStore.java:get"
+  ],
+  "scope": "Independent read-only PG check after the observed main restart. Selected private tenant and specified run only; no result/source bodies, credentials or tenant identity output. Latest sequence pointer joins its exact durable event and checks stored snapshot status/sequence; matches both authenticated HTTP observations. Does not independently attest process identity/JAR, execution resumption, new model capability, provider cancellation or zero runtime resources. No new application/model/embedding requests or data mutation."
+}

@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "0f25ac2",
+  "scope": "Authenticated terminal invariant comparison across this isolated main JVM restart, not execution resumption or provider cancellation.",
+  "before": {
+    "runId": "928b41b4-9c50-4404-b3d8-51aabdfe2463",
+    "status": "completed",
+    "sequence": 7,
+    "resultSha256": "4c014e9a02b844531d62bbb23afc3f3d865a67298a107aa3ada48540abf33c2d",
+    "errorCode": null
+  },
+  "during": "RECOVERY_HTTP_FAILED",
+  "after": {
+    "runId": "928b41b4-9c50-4404-b3d8-51aabdfe2463",
+    "status": "completed",
+    "sequence": 7,
+    "resultSha256": "4c014e9a02b844531d62bbb23afc3f3d865a67298a107aa3ada48540abf33c2d",
+    "errorCode": null
+  },
+  "comparison": {
+    "sameRun": true,
+    "terminalPreserved": true,
+    "resultPreserved": true,
+    "errorPreserved": true,
+    "sequenceNotRegressed": true,
+    "passed": true
+  }
+}
