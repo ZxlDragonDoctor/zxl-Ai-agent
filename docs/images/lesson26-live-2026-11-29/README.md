@@ -17,3 +17,9 @@
 验收助手首次重跑再次在worker-restored超时，私有诊断确认`spawnSync pwsh.exe ETIMEDOUT`，当时Worker实际已启动。测试助手由捕获子进程输出改为忽略控制助手输出，保持精确身份/摘要/端口检查与全部页面断言，完整流程重跑通过；没有修改业务代码、延长业务截止或删除失败现场。前一失败记录见[11月26日记录](../lesson26-recovery-2026-11-26/README.md)。
 
 真实HTTP embedding写入成功与服务端元数据不等于独立供应商账单审计。PG原文哈希、修订和向量维度的独立核对另行记录，不能仅凭截图宣称PG逐项已验证。本批没有新聊天模型调用，不覆盖模型等待故障、PG进程故障、审批重放、预算UNKNOWN、容器/跨主机故障或恢复时间SLA；第26课完整矩阵仍进行中。
+
+## 独立PG核对
+
+`live-worker-pg.json`是2026-11-29的REPEATABLE READ只读快照，查询knowledge_document/revision/chunk，不发新应用、embedding或模型请求。before/after两份文档及有效修订均ACTIVE，各1个有效分块；实际vector_dims与声明均1024。旧/新原文标记、标准UTF8 SHA256及应用长度前缀raw_hash均匹配实际浏览器合成输入，未把字面量转义序列误当作换行。
+
+修订和分块模型元数据一致且为HTTP非demo。该元数据与页面写入证据互相补充，不是独立供应商执行/账单或质量证明。PID、源码/JAR血缘只从浏览器观察记录复制，此PG查询没有独立证明进程身份。库仍为原lesson25_compensation，未重建空库。以上补齐本节此前待核对项，不改写11月26日依赖失败事实；其他故障矩阵仍未覆盖。

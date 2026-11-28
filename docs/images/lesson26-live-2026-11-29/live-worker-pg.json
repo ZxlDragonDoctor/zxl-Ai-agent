@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "0f25ac2c2ac1f5ca880e27a0599df9a3bc3304cd",
+  "jarSha256": "62164fe47885910422bf56ae265037cd17d2e87473c66d57f7fa75f0fa8d45ec",
+  "workerBefore": 23600,
+  "workerAfter": 1824,
+  "pidSource": "Copied from browser observation only; this PG observation does not independently attest process identity.",
+  "observedAtUtc": "2026-11-28T17:02:37.404464+00:00",
+  "verificationDate": "2026-11-29",
+  "database": "lesson25_compensation",
+  "isolation": "REPEATABLE READ READ ONLY",
+  "tables": [
+    "lesson12.knowledge_document",
+    "lesson12.knowledge_revision",
+    "lesson12.knowledge_chunk"
+  ],
+  "documents": [
+    {
+      "document_id": "lesson26-after",
+      "status": "ACTIVE",
+      "chunk_count": 1,
+      "revision_state": "ACTIVE",
+      "expected_chunks": 1,
+      "revision_model_identity": "http:text-embedding-v3:acceptance-20261024:1024:9dca9469a42d",
+      "application_length_prefixed_raw_hash": "f512d66451e7e1d831a4abaa6dd004d22057227983d033fc1dc85a8fec7b304b",
+      "raw_utf8_sha256": "857a8cda65a911f673bc80b3722f2f4ff54034eacf2e05e15f44305762b4e622",
+      "expected_marker_present": true,
+      "active_chunk_rows": 1,
+      "vector_dimensions": [
+        1024
+      ],
+      "declared_dimensions": [
+        1024
+      ],
+      "chunk_model_identities": [
+        "http:text-embedding-v3:acceptance-20261024:1024:9dca9469a42d"
+      ]
+    },
+    {
+      "document_id": "lesson26-before",
+      "status": "ACTIVE",
+      "chunk_count": 1,
+      "revision_state": "ACTIVE",
+      "expected_chunks": 1,
+      "revision_model_identity": "http:text-embedding-v3:acceptance-20261024:1024:9dca9469a42d",
+      "application_length_prefixed_raw_hash": "880ca919e55be362767ffb981d6619b8e3c5cb9f416efe07af145fa9402de2e2",
+      "raw_utf8_sha256": "de98c5f4b1b96d1269ecacbaac76251463e304a0b8ed0d4807e886f55fcbfd78",
+      "expected_marker_present": true,
+      "active_chunk_rows": 1,
+      "vector_dimensions": [
+        1024
+      ],
+      "declared_dimensions": [
+        1024
+      ],
+      "chunk_model_identities": [
+        "http:text-embedding-v3:acceptance-20261024:1024:9dca9469a42d"
+      ]
+    }
+  ],
+  "scope": "Read-only PG verification for original classroom tenant; tenant identity, credentials and source bodies not output. Compared standard UTF8 SHA256 and application length-prefixed raw hash to actual synthetic browser input, which preserves literal escape sequences. Active revision/chunk metadata identity agrees and is non-demo. HTTP embedding mode and model identity metadata are not independent supplier execution, billing or SLA proof. No new application/model/embedding request, process action or business mutation. Worker PID and source/JAR lineage copied from browser observation; not independently verified here."
+}
