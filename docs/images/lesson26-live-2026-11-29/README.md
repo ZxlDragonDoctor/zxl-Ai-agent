@@ -1,0 +1,19 @@
+# 第26课：真实Worker故障与页面恢复
+
+2026-11-29恢复原Docker引擎与`lesson24-ci-pg`容器，保留lesson25_compensation库；pg_isready确认接受连接。按原固定版本启动应用组与5222前端，真实登录200。没有重建空库，没有删除11月26日失败证据或旧孤立预算账户。
+
+应用源码0f25ac2c2ac1f5ca880e27a0599df9a3bc3304cd，独立干净JAR SHA256 `62164fe47885910422bf56ae265037cd17d2e87473c66d57f7fa75f0fa8d45ec`。main18461、Worker18462、MCP18463，真实PostgreSQL/pgvector，Worker配置HTTP embedding，页面显示1024维。使用独立课堂knowledge-maintainer，只写合成资料，不涉及个人学习进度或笔记。
+
+| 实际操作 | 预期与实际 | 截图 |
+| --- | --- | --- |
+| 登录并导入同ID/同原文基线 | 旧资料仍ACTIVE，重复导入成功去重；与原失败现场连续 | [基线](04-live-baseline.png) |
+| 核对固定JAR/Worker身份，停止本批Worker，点击刷新 | 页面明确KNOWLEDGE_WORKER_UNAVAILABLE，不把失败显示成空库成功 | [停机](05-live-worker-unavailable.png) |
+| 同JAR/同端口恢复，刷新并点击原文与分块、完整原文 | 旧资料RECOVERY-OLD标记及有效修订可读 | [原资料恢复](06-live-old-source-restored.png) |
+| 导入新的lesson26-after | 新资料ACTIVE且有分块，未调用聊天模型 | [恢复后写入](07-live-new-write.png) |
+| 切英文并刷新 | PostgreSQL+pgvector连接可用、两份资料仍ACTIVE | [英文刷新](08-live-english-refresh.png) |
+
+`live-worker-observation.json`记录同版JAR、Worker前后PID23600→1824和页面实际知识接口的状态序列。只停止经命令行/JAR/角色校验的Worker；main/MCP及数据库未作为注入目标。PID变化是进程恢复证据，页面成功读写是业务恢复证据，两者不互相替代。
+
+验收助手首次重跑再次在worker-restored超时，私有诊断确认`spawnSync pwsh.exe ETIMEDOUT`，当时Worker实际已启动。测试助手由捕获子进程输出改为忽略控制助手输出，保持精确身份/摘要/端口检查与全部页面断言，完整流程重跑通过；没有修改业务代码、延长业务截止或删除失败现场。前一失败记录见[11月26日记录](../lesson26-recovery-2026-11-26/README.md)。
+
+真实HTTP embedding写入成功与服务端元数据不等于独立供应商账单审计。PG原文哈希、修订和向量维度的独立核对另行记录，不能仅凭截图宣称PG逐项已验证。本批没有新聊天模型调用，不覆盖模型等待故障、PG进程故障、审批重放、预算UNKNOWN、容器/跨主机故障或恢复时间SLA；第26课完整矩阵仍进行中。

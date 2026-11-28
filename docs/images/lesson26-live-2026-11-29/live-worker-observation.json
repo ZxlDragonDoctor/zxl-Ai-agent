@@ -1,0 +1,111 @@
+{
+  "sourceCommit": "0f25ac2c2ac1f5ca880e27a0599df9a3bc3304cd",
+  "jarSha256": "62164fe47885910422bf56ae265037cd17d2e87473c66d57f7fa75f0fa8d45ec",
+  "workerBefore": 23600,
+  "workerAfter": 1824,
+  "events": [
+    {
+      "phase": "baseline",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    },
+    {
+      "phase": "baseline",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status",
+      "status": 200
+    },
+    {
+      "phase": "baseline",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    },
+    {
+      "phase": "baseline",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status",
+      "status": 200
+    },
+    {
+      "phase": "baseline",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    },
+    {
+      "phase": "baseline",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson26-before",
+      "status": 200
+    },
+    {
+      "phase": "worker-down",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 503
+    },
+    {
+      "phase": "worker-down",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status",
+      "status": 503
+    },
+    {
+      "phase": "worker-restored",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status",
+      "status": 200
+    },
+    {
+      "phase": "worker-restored",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    },
+    {
+      "phase": "worker-restored",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson26-before",
+      "status": 200
+    },
+    {
+      "phase": "new-write",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    },
+    {
+      "phase": "new-write",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status",
+      "status": 200
+    },
+    {
+      "phase": "new-write",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    },
+    {
+      "phase": "new-write",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson26-after",
+      "status": 200
+    },
+    {
+      "phase": "new-write",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status",
+      "status": 200
+    },
+    {
+      "phase": "new-write",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents",
+      "status": 200
+    }
+  ],
+  "scope": "Real browser/main/Worker/PG with configured HTTP embedding; no chat-model call. Worker identity verified and only owned Worker stopped. Database/embedding/provider accounting requires independent evidence."
+}
