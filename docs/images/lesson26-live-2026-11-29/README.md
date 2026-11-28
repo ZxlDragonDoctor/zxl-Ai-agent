@@ -23,3 +23,7 @@
 `live-worker-pg.json`是2026-11-29的REPEATABLE READ只读快照，查询knowledge_document/revision/chunk，不发新应用、embedding或模型请求。before/after两份文档及有效修订均ACTIVE，各1个有效分块；实际vector_dims与声明均1024。旧/新原文标记、标准UTF8 SHA256及应用长度前缀raw_hash均匹配实际浏览器合成输入，未把字面量转义序列误当作换行。
 
 修订和分块模型元数据一致且为HTTP非demo。该元数据与页面写入证据互相补充，不是独立供应商执行/账单或质量证明。PID、源码/JAR血缘只从浏览器观察记录复制，此PG查询没有独立证明进程身份。库仍为原lesson25_compensation，未重建空库。以上补齐本节此前待核对项，不改写11月26日依赖失败事实；其他故障矩阵仍未覆盖。
+
+## 课程同步
+
+工作区图谱37项回归及生产构建通过，仍有既有大chunk警告。新5212预览连接真实授权后端（匿名读取课程），本轮未出现旧静态预览的REQUEST_FAILED；不把它当作固定0f25ac2业务前端版本。[中文阅读卡](09-course-live-zh.png)→[英文](10-course-live-en.png)→[2D及测试源码入口](11-course-live-2d.png)连续操作通过，实施状态和剩余故障边界可读；个人学习进度不变。图谱仍为149节点/202关系，JSON模型不是已部署Neo4j。
