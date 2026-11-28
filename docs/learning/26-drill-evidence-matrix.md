@@ -10,7 +10,7 @@
 | 模型挂起/断流/取消后恢复 | StreamingResearchModelTest、StreamBudgetPgTest等已有用例，下一完整传输单元正在核对 | 已有不同层夹具，尚不能据文件存在宣称本课完整流/账本/恢复通过 | 明确dispatch、响应片段、总期限、错误、UNKNOWN及后续新请求，先核对实际缺口 |
 | 双人审批与重复业务写入 | [第19课工程与真实页面](19-human-approval-and-ticket-write.md)；TicketApprovalWorkflowPgTest等 | 可复用历史实现与证据，不能改写其提交版本或声称本课重新演练过 | 按本课固定版本补组合回归/故障演练，核对版本、指纹、授权、唯一工单与回执 |
 | SSE断线恢复与单一终态 | [第20课](20-execution-events-and-reconnection.md)；DurableRunStorePgTest/ScopedMultiAgentServicePgTest等 | 历史持久事件/重连能力，不等同于本课综合新版本验收 | 同次演练记录cursor、补发、重启后旧终态与新请求，不把关闭SSE当取消 |
-| 在途撤权停止结果发布 | [第17课数据库断连与恢复](17-pg-connection-recovery.md)及Skill撤权资料 | 历史正式链路可复用；提交前断连与本课在途事务断连是不同注入点 | 按固定业务样例组合权限、工具执行与终态，保留失败和不确定状态 |
+| 在途撤权停止结果发布 | [第17课撤权后的运行收尾](17-rejected-run-terminal.md)及[事实记忆与Skill撤权](17-memory-and-skill-revocation.md) | 历史正式链路记录工具执行中退出及发布/保存拒绝，不能自动迁移为本课新版本通过 | 按固定业务样例组合权限、工具执行与终态，保留失败和不确定状态 |
 
 ## 每次演练保存什么
 
