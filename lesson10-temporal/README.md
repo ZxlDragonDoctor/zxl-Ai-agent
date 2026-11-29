@@ -7,15 +7,17 @@
 ## 当前交付和证据边界
 
 - Java 17 独立 Maven 模块，独立 `target/`，不修改根项目打包或依赖。
-- Workflow：草稿 Activity → 绝对截止前等待确认 → 幂等创建 Activity；只用 Temporal 的时间和等待接口。
+- Workflow：草稿 Activity → 版本化校验 Activity（新执行）→ 绝对截止前等待确认 → 幂等创建 Activity；只用 Temporal 的时间和等待接口。
 - Signal 必须匹配 operationId；重复和迟到确认不产生新写入。Query 只读状态和草稿。
 - Activity：5 秒 StartToClose、最多 30 秒 ScheduleToClose 且受剩余业务时间限制，最多 3 次重试，间隔 1 秒并按 2 倍退避，最大间隔 4 秒；永久冲突不重试。
 - PG：只允许专用数据库名 `lesson10_temporal`，固定 `lesson10_demo` schema 和 `lesson10-demo` scope。操作 ID、版本化指纹、工单和回执在同一事务中处理，支持并发去重和提交后响应丢失。
 - 取消等待中的流程可阻止后续写入；已经提交的工单保留，取消不是数据库回滚。取消与正在执行的 Activity 竞争时应查询业务回执，不能宣称“已取消所以绝无工单”。
 
-2026-11-29 验证：10 项 `TestWorkflowEnvironment` 工作流测试、4 项真实 PG 适配测试、1 项 Temporal 测试环境与真实 PG 的提交后响应丢失测试，合计 **15 项通过，0 失败、0 跳过**。同版即时历史回放通过，未验证跨版本旧历史兼容。
+2026-11-29 首批验证：10 项 `TestWorkflowEnvironment` 工作流测试、4 项真实 PG 适配测试、1 项 Temporal 测试环境与真实 PG 的提交后响应丢失测试，合计 **15 项通过，0 失败、0 跳过**；当时仅证明同版即时历史回放。
 
-父级独立重跑15项通过，并完成固定CLI校验、独立Worker及持久服务重启、原确认信号恢复与PG单工单核对，见[真实恢复记录](../docs/images/lesson10-temporal-2026-11-29/README.md)。旧内置UI2.39.0的Chrome CSP白屏已定位并保留失败；使用固定官方UI2.58.1独立镜像连接原服务后，普通Chrome列表→时间线→历史→刷新通过，无bypassCSP。固定旧历史版本演进、在途提交取消竞争等仍待补，第十课尚未整体结课。
+随后补齐固定旧历史与 `getVersion` 演进：[版本化记录](../docs/learning/10-history-versioning.md)。在草稿后为新执行增加 `ReviewDraft` Activity；固定的无标记旧历史保留原命令序列，新历史记录 `lesson10-draft-review` / `1`。operationId 和绝对截止不变。联合取消竞争补充用例后的独立模块 `verify` 实测 **22 项通过，0 失败/错误/跳过**（11 项基础 Workflow、4 项版本演进、4 项 PG、1 项 PG 集成、2 项取消竞争）。
+
+父级独立重跑首批15项通过，并完成固定CLI校验、独立Worker及持久服务重启、原确认信号恢复与PG单工单核对，见[真实恢复记录](../docs/images/lesson10-temporal-2026-11-29/README.md)。旧内置UI2.39.0的Chrome CSP白屏已定位并保留失败；使用固定官方UI2.58.1独立镜像连接原服务后，普通Chrome列表→时间线→历史→刷新通过，无bypassCSP。父级已进一步完成同服务下旧Worker停止/新Worker启动：旧等待流程跳过ReviewDraft，新流程记录Version并执行ReviewDraft，各仅1张PG工单；见[真实升级](../docs/images/lesson10-versioning-2026-11-29/README.md)。多版本Worker同时领取和完整故障矩阵仍待补，第十课尚未整体结课。
 
 ## 版本锁和官方证据
 
@@ -37,7 +39,7 @@ CLI Windows amd64 ZIP已通过官方Release API的SHA256校验：`aa93be9a3ab71a
 mvn -f lesson10-temporal/pom.xml test
 ```
 
-未配置 PG 时，5 项数据库相关测试会明确 **Skipped**；这不算 PG 验收通过。要验证正式数据库路径，先建立专用教学数据库 `lesson10_temporal`，通过环境变量设置连接（值来自本机环境，不写入仓库）：
+未配置 PG 时，7 项数据库相关测试会明确 **Skipped**；这不算 PG 验收通过。要验证正式数据库路径，先建立专用教学数据库 `lesson10_temporal`，通过环境变量设置连接（值来自本机环境，不写入仓库）：
 
 ```powershell
 # 自行在当前终端设置 LESSON10_PG_URL、LESSON10_PG_USER、LESSON10_PG_PASSWORD
@@ -79,11 +81,11 @@ mvn -f lesson10-temporal/pom.xml exec:java -Dexec.mainClass=com.zxl.lesson10.Dem
 
 收益是减少自行维护流程恢复逻辑；代价是增加 Temporal 服务、Worker 部署、历史兼容和运维负担。无论选哪种调度器，业务 operationId、指纹冲突检测、数据库唯一约束和权限校验都不能删除。
 
-本次真实 PG 测试证明业务去重和事务行为，真实服务/Worker重启记录另列，二者不混用。待下一批完成服务/Worker 故障矩阵及固定旧历史演进后，依据真实结果决定是否将 Temporal 引入正式多 Agent 流程。未通过这些验收前不迁移主项目，不把教学 Signal 暴露为生产审批。
+本次真实 PG 测试证明业务去重和事务行为，真实服务/Worker重启记录另列，二者不混用。固定受控旧历史已通过本次新增步骤的兼容性验证；待完成更多服务/Worker 故障矩阵与实际版本部署实验后，依据真实结果决定是否将 Temporal 引入正式多 Agent 流程。未通过这些验收前不迁移主项目，不把教学 Signal 暴露为生产审批。
 
 ## 持续集成
 
-独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求三个测试类齐全、至少15项且零失败/错误/跳过。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。新增流水线本地YAML及报告门禁检查已通过，云端结论以实际运行记录为准。
+独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求五个测试类齐全、至少22项且零失败/错误/跳过。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。新增流水线本地YAML及报告门禁检查已通过，云端结论以实际运行记录为准。
 
 ## Chrome 158+ 教学UI兼容
 

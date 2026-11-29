@@ -1,0 +1,71 @@
+{
+  "verificationDate": "2026-11-29",
+  "serverPid": 14248,
+  "sourceCommit": "c443a27",
+  "oldWorkerPid": 5392,
+  "samePgDatabase": true,
+  "newWorkerPid": 12456,
+  "workflowSourceSha256": "f3c9959e894667ddb77947dd19c0a503676c7f72ea1e0701a5ce8d4f64117b6c",
+  "sameTemporalServer": true,
+  "oldWorkflow": "lesson10-upgrade-old-20261129-01",
+  "newWorkflow": "lesson10-upgrade-new-20261129-01",
+  "oldBeforeUpgrade": {
+    "eventCount": 11,
+    "activities": [
+      "Draft"
+    ],
+    "markers": [],
+    "terminal": "EVENT_TYPE_TIMER_STARTED"
+  },
+  "oldCompletedAfterUpgrade": {
+    "eventCount": 22,
+    "activities": [
+      "Draft",
+      "Create"
+    ],
+    "markers": [],
+    "terminal": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED"
+  },
+  "newCompletedAfterUpgrade": {
+    "eventCount": 29,
+    "activities": [
+      "Draft",
+      "ReviewDraft",
+      "Create"
+    ],
+    "markers": [
+      {
+        "name": "Version",
+        "details": {
+          "changeId": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg=="
+                },
+                "data": "Imxlc3NvbjEwLWRyYWZ0LXJldmlldyI="
+              }
+            ]
+          },
+          "version": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg=="
+                },
+                "data": "MQ=="
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "terminal": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED"
+  },
+  "pgIndependentCounts": {
+    "old": 1,
+    "new": 1
+  },
+  "readinessFailure": "First immediate query returned FAILED_PRECONDITION/no recent poller; same worker remained alive, later query succeeded, no restart/recreate",
+  "scope": "Real persistent CLI1.4.1/Server1.28.0, same SDK1.31.0 and PG. Sequential old worker stopped/new worker started, no simultaneous mixed workers or production routing proof."
+}

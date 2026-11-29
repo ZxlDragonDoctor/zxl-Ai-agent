@@ -1,0 +1,11 @@
+{
+  "uiVersion": "2.58.1",
+  "bypassCSP": false,
+  "pageErrors": [],
+  "steps": [
+    "old run list→timeline→history→reload",
+    "new run list→timeline→Version marker→reload"
+  ],
+  "passed": true,
+  "scope": "Pinned normal Chrome local UI; not all UI controls, mixed-version workers or production rollout"
+}
