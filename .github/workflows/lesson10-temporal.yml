@@ -58,10 +58,10 @@ jobs:
           import xml.etree.ElementTree as ET
           suites = [ET.parse(p).getroot() for p in Path('lesson10-temporal/target/surefire-reports').glob('TEST-*.xml')]
           names = {s.attrib['name'] for s in suites}
-          expected = {'com.zxl.lesson10.TicketWorkflowTest', 'com.zxl.lesson10.PgTicketStoreTest', 'com.zxl.lesson10.PgWorkflowTest'}
+          expected = {'com.zxl.lesson10.TicketWorkflowTest', 'com.zxl.lesson10.PgTicketStoreTest', 'com.zxl.lesson10.PgWorkflowTest', 'com.zxl.lesson10.HistoryVersioningTest', 'com.zxl.lesson10.PgCancellationRaceTest'}
           assert expected <= names, f'Missing suites: {expected - names}'
           totals = {k: sum(int(s.attrib.get(k, 0)) for s in suites) for k in ['tests', 'failures', 'errors', 'skipped']}
-          assert totals['tests'] >= 15 and not any(totals[k] for k in ['failures', 'errors', 'skipped']), totals
+          assert totals['tests'] >= 22 and not any(totals[k] for k in ['failures', 'errors', 'skipped']), totals
           print(totals)
           print('Temporal test environment + real PG; not persistent Temporal service restart acceptance')
           PY
