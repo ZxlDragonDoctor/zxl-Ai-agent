@@ -8,6 +8,8 @@ import java.time.Duration;
 
 /** Only deterministic workflow operations belong here; JDBC and clocks stay inside Activities. */
 public class TicketWorkflowImpl implements TicketWorkflow {
+    // Stable history change ID. Unmarked histories must keep the original command sequence.
+    static final String DRAFT_REVIEW_CHANGE="lesson10-draft-review";
     private String state="STARTING";
     private Request request;
     private Draft draft;
@@ -29,6 +31,12 @@ public class TicketWorkflowImpl implements TicketWorkflow {
         try {
             state="DRAFTING";
             draft=Workflow.newActivityStub(TicketActivities.class,options(remaining())).draft(input);
+            int reviewVersion=Workflow.getVersion(DRAFT_REVIEW_CHANGE,Workflow.DEFAULT_VERSION,1);
+            if(reviewVersion>=1) {
+                if(remaining()<=0) return finish("EXPIRED",null,"DEADLINE_EXCEEDED");
+                state="REVIEWING";
+                Workflow.newActivityStub(DraftReviewActivities.class,options(remaining())).reviewDraft(draft);
+            }
             state="WAITING_CONFIRMATION";
             if(remaining()<=0 || !Workflow.await(Duration.ofMillis(Math.max(1,remaining())),()->confirmed))
                 return finish("EXPIRED",null,"DEADLINE_EXCEEDED");

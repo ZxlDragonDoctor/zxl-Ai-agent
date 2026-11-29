@@ -15,7 +15,7 @@ class PgWorkflowTest {
         try(var env=TestWorkflowEnvironment.newInstance()) {
             var worker=env.newWorker("lesson10-pg");
             worker.registerWorkflowImplementationTypes(TicketWorkflowImpl.class);
-            worker.registerActivitiesImplementations(new ControlledTicketActivities(store,true));
+            worker.registerActivitiesImplementations(new ControlledTicketActivities(store,true),new ControlledDraftReviewActivities());
             env.start();
             var workflow=env.getWorkflowClient().newWorkflowStub(TicketWorkflow.class,WorkflowOptions.newBuilder()
                 .setWorkflowId(operation).setTaskQueue("lesson10-pg").build());

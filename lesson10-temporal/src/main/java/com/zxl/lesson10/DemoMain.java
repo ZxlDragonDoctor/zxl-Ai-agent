@@ -29,7 +29,8 @@ public final class DemoMain {
                 WorkerFactory factory=WorkerFactory.newInstance(client);
                 var worker=factory.newWorker(QUEUE);
                 worker.registerWorkflowImplementationTypes(TicketWorkflowImpl.class);
-                worker.registerActivitiesImplementations(new ControlledTicketActivities(store,Boolean.parseBoolean(env("LESSON10_LOSE_FIRST_RESPONSE","false"))));
+                worker.registerActivitiesImplementations(new ControlledTicketActivities(store,Boolean.parseBoolean(env("LESSON10_LOSE_FIRST_RESPONSE","false"))),
+                    new ControlledDraftReviewActivities());
                 Runtime.getRuntime().addShutdownHook(new Thread(factory::shutdown));
                 factory.start(); System.out.println("Lesson 10 Worker ready: "+QUEUE);
                 new CountDownLatch(1).await(); return;

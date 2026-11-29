@@ -28,7 +28,7 @@ class TicketWorkflowTest {
                 if(alwaysTransient || (loseResponse && n == 1)) throw ApplicationFailure.newFailure("commit acknowledged late", "TRANSIENT");
                 return new Receipt(d.operationId(), "ticket-1", n > 1);
             }
-        });
+        },new ControlledDraftReviewActivities());
         env.start();
         flow = env.getWorkflowClient().newWorkflowStub(TicketWorkflow.class, WorkflowOptions.newBuilder()
             .setWorkflowId("lesson10-operation-1").setTaskQueue("lesson10-test").build());
@@ -85,6 +85,12 @@ class TicketWorkflowTest {
     @Test void transientRetriesAreBoundedToThreeAttempts() {
         alwaysTransient=true; begin(60_000); awaitWaiting(); flow.confirm("operation-1");
         assertEquals("FAILED",result().state()); assertEquals(3,writes.get());
+    }
+    @Test void newDraftReviewRejectsBlankDescriptionBeforeConfirmationOrWrite() {
+        WorkflowClient.start(flow::run,new Request("operation-1","Example","",env.currentTimeMillis()+60_000,1));
+        Outcome outcome=result();
+        assertEquals("FAILED",outcome.state()); assertEquals("INVALID_TICKET",outcome.errorCode());
+        assertEquals(1,drafts.get()); assertEquals(0,writes.get());
     }
     @Test void completedHistoryReplaysWithoutExecutingActivities() throws Exception {
         begin(60_000); awaitWaiting(); flow.confirm("operation-1"); assertEquals("SUCCEEDED",result().state());
