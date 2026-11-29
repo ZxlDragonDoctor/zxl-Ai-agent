@@ -1,0 +1,19 @@
+# 第26课：在途主进程死亡后的终态收尾与预留保持
+
+完成历史能读回，与在途执行中断后能正确收尾，是两项不同的能力。这里补验后者：真实模型请求已发出时终止自有JVM，恢复进程依据原publication lease记录interrupted，不自动重发模型或退款。
+
+## 工程与注入点
+
+InflightProcessRecoveryPgTest使用正式ScopedMultiAgentService、OrchestratorAgent、PlannerAgent、生产DashScopeAgentStreamer、DurableRunStore/Recovery与真实PG。Planner通过正式attachScopedStreamer/attachModelBudgets接入受控本地HTTP挂起服务；ChatModel和非业务观察bus为mock，不是完整Spring Boot入口、MCP链或付费供应商。
+
+producer提交5000ms运行，正式lease为原预算+15000ms。父进程同时确认HTTP确实收到一次请求、PG call=DISPATCHED及planning事件已持久化后，仅强制结束自己启动的producer。fresh consumer JVM启动正式恢复服务，等待实际20秒lease和默认5秒扫描；没有修改数据库过期时间。
+
+恢复后原可信actor读取同一run，终态interrupted、RUN_PUBLICATION_EXPIRED、result=null，事件序号仅增加1。按原cursor恰补发1条终态事件；再次恢复两次不追加终态。原账本及共享周期reserved80、spent0、calls1，原call仍DISPATCHED；HTTP接收数保持1。客户端终态不说明供应商动作结束，DISPATCHED不会因本地历史收尾自动变成已知消费。
+
+## 实际测试
+
+首轮失败来自新增测试布线错误：override非scoped的callLlm重载不会参与正式作用域调用，导致SCOPED_MODEL_UNAVAILABLE、从未dispatch。核对生产方法后改为正式attach接口；没有修改生产逻辑来制造通过。第二轮1项通过，0失败/错误/跳过，日志target/lesson26-inflight-second.log。
+
+相关6类InflightProcessRecoveryPgTest、DurableRunStorePgTest、ScopedMultiAgentServicePgTest、TokenBudgetProcessRecoveryPgTest、TokenBudgetLedgerPgTest、TenantPeriodBudgetPgTest共17项通过，失败/错误/跳过0，日志target/lesson26-inflight-regression.log。专属lesson26_inflight_recovery库，每次仅清理自有随机租户；未停止课堂服务或其他数据库。
+
+本课仍待真实供应商故障、完整业务HTTP页面组合与其他故障矩阵，不能把此单元称为自动工作流续跑、供应商取消、UNKNOWN对账或生产SLA通过。
