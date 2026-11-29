@@ -1,0 +1,81 @@
+{
+  "verificationDate": "2026-11-29",
+  "workflowId": "lesson10-recovery-20261129-01",
+  "runId": "01a227bb-87f1-7cd0-b2b6-1abac7c65f20",
+  "versions": {
+    "cli": "1.4.1",
+    "server": "1.28.0",
+    "ui": "2.39.0",
+    "sdk": "1.31.0",
+    "java": "17"
+  },
+  "officialZipSha256": "aa93be9a3ab71ad6732f179c77f49699dea6c3fc8b896bfe83ec73f980d569a2",
+  "cliSha256": "ae1a3e548322a0c1eb4f46c63573f26271ec92e9f7ecbf7b7c947c1e6cc2b85a",
+  "newWorkerPid": 5392,
+  "oldWorkerPid": 28948,
+  "scope": "Controlled local lesson Workflow and real PG, no paid model or production approval",
+  "oldServerPid": 5560,
+  "newServerPid": 14248,
+  "signalSentWhileWorkerStopped": true,
+  "samePersistentDatabase": true,
+  "eventCounts": {
+    "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED": 1,
+    "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED": 4,
+    "EVENT_TYPE_WORKFLOW_TASK_STARTED": 4,
+    "EVENT_TYPE_WORKFLOW_TASK_COMPLETED": 4,
+    "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED": 2,
+    "EVENT_TYPE_ACTIVITY_TASK_STARTED": 2,
+    "EVENT_TYPE_ACTIVITY_TASK_COMPLETED": 2,
+    "EVENT_TYPE_TIMER_STARTED": 1,
+    "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED": 1,
+    "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED": 1
+  },
+  "activities": [
+    {
+      "eventId": "5",
+      "scheduled": "Draft"
+    },
+    {
+      "eventId": "6",
+      "attempt": 1
+    },
+    {
+      "eventId": "16",
+      "scheduled": "Create"
+    },
+    {
+      "eventId": "17",
+      "attempt": 2
+    }
+  ],
+  "terminal": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+  "pg": {
+    "ticketCount": 1,
+    "operationCount": 1,
+    "receiptLinked": true,
+    "method": "Independent docker exec psql SELECT, no business body output"
+  },
+  "sourceSha256": {
+    "ControlledTicketActivities.java": "1a313ba7084380982615e3a22f2930e14ae3a70a232af95ed0eb48f63374e5e1",
+    "DemoMain.java": "e3af64369fb49b7d16c23cae8f314b474f94a105229ecff768acc77542e8496d",
+    "Draft.java": "47d2f93ff98f3c2ccb65ab07a5fb3eb35ee8d7c2baeae04da616c4a8b69bde0a",
+    "Outcome.java": "9c9fd0cd8ce49dc3c0d7ee9a687d90f173e3b15d5fb2ac72a8348511055a0008",
+    "PgTicketStore.java": "6b6195f5583e3a399e51029542fb700216253dacf6f2318539a1c269912aad78",
+    "Receipt.java": "90a8f839c7c200c0bda697aed78753be6d4084bccca3990b7309d962e3452fdc",
+    "Request.java": "19c9d615ccc68eee343a70ca3248586b970fd47b73ce9c4baa70e981429b56c9",
+    "Snapshot.java": "8835fc402391c86133d3bfc5a5448284549a8b4b8f82b1f7cc134a81d37249ff",
+    "TicketActivities.java": "75afa016b5d2741bbfc0950074c56416736edcc8225f0d72c0ec20002290cd6b",
+    "TicketWorkflow.java": "e82a8be6e4f790d0215942b01af7fe02dd7cd5fb750583fa1c6c87d20ebaba7b",
+    "TicketWorkflowImpl.java": "dbd1ae5005a6db3afe6f53039567acaba774f6a7aca1d68fc9a2d6371c3f7d56"
+  },
+  "ui": {
+    "normalBrowser": "FAILED: CSP blocks dynamically imported module; white page",
+    "diagnostic": "bypassCSP=true used only in isolated local diagnostic browser; not normal browser acceptance"
+  },
+  "boundaries": [
+    "Controlled draft and local development server; not paid model",
+    "Confirmation Signal is not production approval",
+    "Same source recovery, not cross-version history compatibility",
+    "SQLite stores Temporal history; PostgreSQL stores business truth"
+  ]
+}
