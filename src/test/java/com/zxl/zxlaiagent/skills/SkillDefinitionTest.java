@@ -69,4 +69,17 @@ class SkillDefinitionTest {
         assertEquals(2,registry.list().size());
         assertThrows(IllegalStateException.class,()->registry.select("it-ticket-analysis",null));
     }
+    @Test void v5StillRejectsUnknownVersionsForeignToolsSchemasAndDigests() {
+        var definition=SkillCatalogue.formalBuiltIns().get(2);
+        for(String version:List.of("v99","v6")) {
+            var document=new LinkedHashMap<>(definition.document());document.put("version",version);
+            assertThrows(IllegalArgumentException.class,()->SkillDefinition.parse(ToolResults.json(document)));
+        }
+        var wrongSchema=new LinkedHashMap<>(definition.document());wrongSchema.put("outputSchemaVersion","ticket-draft-v1");
+        assertThrows(IllegalArgumentException.class,()->SkillDefinition.parse(ToolResults.json(wrongSchema)));
+        var wrongTool=new LinkedHashMap<>(definition.document());wrongTool.put("tools",List.of(SkillDefinition.approvedTool()));
+        assertThrows(IllegalArgumentException.class,()->SkillDefinition.parse(ToolResults.json(wrongTool)));
+        assertThrows(IllegalArgumentException.class,()->new SkillDefinition(definition.skillId(),definition.version(),definition.description(),
+                definition.steps(),definition.tools(),definition.outputSchemaVersion(),definition.budgetMs(),definition.state(),"0".repeat(64)));
+    }
 }

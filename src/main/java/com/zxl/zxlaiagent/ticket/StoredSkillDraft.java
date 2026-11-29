@@ -39,11 +39,7 @@ final class StoredSkillDraft {
             var snapshot = result.path("snapshot");
             var definition = snapshot.path("definition");
             var draft = result.path("draft");
-            String schema = switch (definition.path("version").asText()) {
-                case "v3" -> "ticket-draft-v1";
-                case "v4" -> "ticket-draft-v2";
-                default -> "";
-            };
+            String schema = com.zxl.zxlaiagent.skills.SkillVersions.formalSchema(definition.path("version").asText());
             if (!"SUCCEEDED".equals(result.path("status").asText()) || !"OK".equals(result.path("code").asText())
                     || !runId.toString().equals(snapshot.path("runId").asText())
                     || !"authenticated-skill-executor-v1".equals(snapshot.path("executorVersion").asText())

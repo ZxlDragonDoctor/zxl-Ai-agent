@@ -45,9 +45,9 @@ public final class ScopedSkillRunner {
         if(!admission.tryAcquire())return trace.finish(snapshot,SkillRunner.Status.CAPACITY,"当前执行容量已满，请稍后重试。 / Skill capacity reached.",null,"SKILL_CAPACITY");
         try{
             boundary.check(Phase.DEQUEUE);trace.running("CLARIFY");
-            if(!SkillInput.ready(question)){
+            if(!SkillInput.ready(question,definition.version())){
                 trace.complete("CLARIFY","NEEDS_INPUT","SKILL_ERROR_CODE_REQUIRED");
-                return trace.finish(snapshot,SkillRunner.Status.NEEDS_INPUT,SkillInput.CLARIFICATION,null,"SKILL_ERROR_CODE_REQUIRED");
+                return trace.finish(snapshot,SkillRunner.Status.NEEDS_INPUT,SkillInput.clarification(definition.version()),null,"SKILL_ERROR_CODE_REQUIRED");
             }
             trace.complete("CLARIFY","SUCCEEDED","OK");trace.running("LOOKUP");check(end,cancelled);boundary.check(Phase.DISCOVERY);
             var runner=research.create(actor,runId,additional);

@@ -23,4 +23,18 @@ class SkillInputTest {
         assertFalse(SkillInput.ready("error 401"));
         assertFalse(SkillInput.ready("VPN"));
     }
+    @Test void v5StrictIntakePreservesOlderVersionsAndHardware() {
+        for(String version:new String[]{"v3","v4"})assertTrue(SkillInput.ready("SSO-401",version));
+        for(String question:new String[]{"SSO-401","SSO 无法登录","401 failed","SSO-401 how to handle"})
+            assertFalse(SkillInput.ready(question,"v5"),question);
+        for(String question:new String[]{"SSO-401 无法登录","SSO-401 login failed","VPN 401 cannot connect","打印机无法打印"})
+            assertTrue(SkillInput.ready(question,"v5"),question);
+        assertThrows(IllegalArgumentException.class,()->SkillInput.ready("SSO-401 failed","v99"));
+    }
+    @Test void clarificationUsesCapturedVersionAndPreservesLegacyText() {
+        assertEquals(SkillInput.CLARIFICATION,SkillInput.clarification("v3"));
+        assertEquals(SkillInput.CLARIFICATION,SkillInput.clarification("v4"));
+        assertTrue(SkillInput.clarification("v5").contains("product, error code, and a concrete symptom"));
+        assertThrows(IllegalArgumentException.class,()->SkillInput.clarification("v99"));
+    }
 }

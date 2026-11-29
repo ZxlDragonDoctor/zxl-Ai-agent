@@ -29,7 +29,7 @@ class FormalSkillTest {
     @Test void reviewedFormalVersionsPinV2WithoutRewritingLegacyDefinitions() {
         assertEquals(List.of("v1", "v2"), SkillCatalogue.builtIns().stream().map(SkillDefinition::version).toList());
         var definitions = SkillCatalogue.formalBuiltIns();
-        assertEquals(List.of("v3", "v4"), definitions.stream().map(SkillDefinition::version).toList());
+        assertEquals(List.of("v3", "v4", "v5"), definitions.stream().map(SkillDefinition::version).toList());
         for (var definition : definitions) {
             var tool = definition.tools().get(0);
             assertEquals(FormalKnowledgeMcpProtocol.EXPOSED_NAME, tool.exposedName());
@@ -175,5 +175,34 @@ class FormalSkillTest {
                 .thenThrow(new com.zxl.zxlaiagent.knowledge.mcp.FormalKnowledgeMcpClient.Failure("MCP_CANCELLED"));
         var result=run(runner,"v3","VPN-401",events);
         assertEquals(SkillRunner.Status.CANCELLED,result.status());assertNull(result.draft());
+    }
+    @Test void v5RequiresSoftwareSymptomBeforeAnyResearch() {
+        var result=run(runner(),"v5","SSO-401 如何处理",new ArrayList<>());
+        assertEquals(SkillRunner.Status.NEEDS_INPUT,result.status()); assertNull(result.draft());
+        assertTrue(result.advice().contains("concrete symptom"));
+        verifyNoInteractions(factory,research);
+    }
+    @Test void v5CompleteSoftwareAndHardwareProduceApprovalOnlyDrafts() {
+        var runner=runner();
+        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenReturn("Contact support [C1]");
+        for(String question:List.of("SSO-401 无法登录","SSO-401 login failed","键盘损坏")) {
+            var result=run(runner,"v5",question,new ArrayList<>());
+            assertEquals(SkillRunner.Status.SUCCEEDED,result.status());
+            assertEquals("ticket-draft-v2",result.draft().schemaVersion());
+            assertTrue(result.draft().requiresApproval()); assertFalse(result.draft().created());
+        }
+    }
+    @Test void v5RevocationAfterResearchPreventsAdviceAndDraftPublication() {
+        var runner=runner(); var events=new ArrayList<AgentExecutionEvent>();
+        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenAnswer(call->{
+            when(authorization.gateAll(eq(actor),anyList(),any(),anyString(),any()))
+                .thenThrow(new SecurityFailure("ACTION_DENIED",403));
+            return "restricted-v5-advice [C1]";
+        });
+        assertThrows(SecurityFailure.class,()->run(runner,"v5","SSO-401 login failed",events));
+        assertFalse(events.toString().contains("restricted-v5-advice"));
+        assertFalse(events.stream().anyMatch(e->"SKILL_TERMINAL".equals(e.type())));
     }
 }

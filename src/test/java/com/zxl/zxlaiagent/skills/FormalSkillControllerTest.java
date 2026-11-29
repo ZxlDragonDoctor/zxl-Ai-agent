@@ -27,7 +27,7 @@ class FormalSkillControllerTest {
         var mvc = MockMvcBuilders.standaloneSetup(new FormalSkillController(registry, authorization)).build();
         mvc.perform(get("/ai/learning/skills").requestAttr("com.zxl.zxlaiagent.security.web.AuthenticatedRequest.actor", ACTOR))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.defaultVersion").value("v3"))
-                .andExpect(jsonPath("$.versions.length()").value(2)).andExpect(jsonPath("$.administrationEnabled").value(false));
+                .andExpect(jsonPath("$.versions.length()").value(3)).andExpect(jsonPath("$.administrationEnabled").value(false));
         mvc.perform(get("/ai/learning/skills/it-ticket-analysis/v1").requestAttr("com.zxl.zxlaiagent.security.web.AuthenticatedRequest.actor", ACTOR))
                 .andExpect(status().isNotFound());
     }

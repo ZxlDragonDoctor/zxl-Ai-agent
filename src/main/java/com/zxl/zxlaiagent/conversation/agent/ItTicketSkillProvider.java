@@ -37,7 +37,7 @@ public final class ItTicketSkillProvider implements ConversationAgentProvider {
         final SkillDefinition definition;
         try {
             definition=registry.select(skillId,chosen.skillVersion());
-            if(actor!=null&&(!java.util.Set.of("v3","v4").contains(definition.version())||!definition.tools().equals(java.util.List.of(SkillDefinition.formalTool()))))throw new IllegalArgumentException("SKILL_UNREVIEWED_FORMAL_VERSION");
+            if(actor!=null&&!SkillVersions.formal(definition))throw new IllegalArgumentException("SKILL_UNREVIEWED_FORMAL_VERSION");
         }
         catch(IllegalArgumentException | IllegalStateException error) {
             throw new com.zxl.zxlaiagent.conversation.ConversationException("SKILL_SELECTION_UNAVAILABLE", "所选策略版本不存在或已停用，请刷新策略列表", org.springframework.http.HttpStatus.BAD_REQUEST);

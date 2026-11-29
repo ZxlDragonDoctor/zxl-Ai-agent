@@ -46,6 +46,12 @@ class StoredSkillDraftTest {
         }
     }
 
+    @Test void acceptsReviewedV5AndRejectsUnknownVersionsOrWrongSchema() {
+        assertEquals("SSO 403",resolver.resolve(detail(false,RESULT.replace("v4","v5"),RUN),RUN).title());
+        assertThrows(SecurityFailure.class,()->resolver.resolve(detail(false,RESULT.replace("v4","v99"),RUN),RUN));
+        assertThrows(SecurityFailure.class,()->resolver.resolve(detail(false,RESULT.replace("ticket-draft-v2","ticket-draft-v1"),RUN),RUN));
+    }
+
     private static ConversationDetail detail(boolean archived, String content, UUID eventRun) {
         var event = AgentExecutionEvent.of("SKILL_TERMINAL", 4, content, "succeeded")
                 .withIdentity(CONVERSATION.toString(), eventRun.toString());

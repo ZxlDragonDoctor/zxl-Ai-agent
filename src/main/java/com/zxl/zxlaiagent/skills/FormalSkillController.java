@@ -33,5 +33,5 @@ public final class FormalSkillController {
         return authorization.gateAll(actor,List.of(new AuthorizationService.Permission("skill.execute",null),
                 new AuthorizationService.Permission("agent.execute",null),new AuthorizationService.Permission("knowledge.read",null)),Phase.RESULT_PUBLISH,null,operation);
     }
-    static boolean formal(SkillDefinition definition){return List.of("v3","v4").contains(definition.version())&&definition.tools().equals(List.of(SkillDefinition.formalTool()));}
+    static boolean formal(SkillDefinition definition){return SkillVersions.formal(definition);}
 }

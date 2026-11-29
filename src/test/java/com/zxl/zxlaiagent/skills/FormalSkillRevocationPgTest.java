@@ -41,7 +41,8 @@ import static org.mockito.Mockito.*;
 
 /** Real PG authority and actual Skill provider publication, with deterministic research responses. */
 class FormalSkillRevocationPgTest {
-    private static final String QUESTION = "VPN-401 如何处理";
+    private static final String QUESTION = "VPN-401 无法连接";
+    private String version = "v4";
     private static final String ADVICE = "synthetic-restricted-advice [C1]";
     private static final ObjectMapper JSON = new ObjectMapper();
     private final String subject = "skill-revoke-" + UUID.randomUUID();
@@ -89,8 +90,10 @@ class FormalSkillRevocationPgTest {
         }
     }
 
-    @Test
-    void logoutWhileResearchWaitsDiscardsLateAdviceAndDraft() throws Exception {
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings={"v4","v5"})
+    void logoutWhileResearchWaitsDiscardsLateAdviceAndDraft(String selectedVersion) throws Exception {
+        version=selectedVersion;
         var checkpoint = new Checkpoint();
         when(research.runWithAuthorizedPublisher(eq(QUESTION), any(), any(), any()))
                 .thenAnswer(invocation -> {
@@ -106,8 +109,10 @@ class FormalSkillRevocationPgTest {
         assertNoRestrictedPublication(agent);
     }
 
-    @Test
-    void membershipRevokedAfterDraftConstructionBlocksActualQueueAdmission() throws Exception {
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings={"v4","v5"})
+    void membershipRevokedAfterDraftConstructionBlocksActualQueueAdmission(String selectedVersion) throws Exception {
+        version=selectedVersion;
         var checkpoint = new Checkpoint();
         var draftReady = new AtomicBoolean();
         var current = boundary();
@@ -150,7 +155,7 @@ class FormalSkillRevocationPgTest {
         var legacy = mock(SkillRunner.class);
         var provider = new ItTicketSkillProvider(legacy, registry);
         provider.setScopedSkillRunner(new ScopedSkillRunner(registry, researchFactory, authorization));
-        var agent = provider.create(actor, new AgentRunOptions("it-ticket-analysis", "v4"));
+        var agent = provider.create(actor, new AgentRunOptions("it-ticket-analysis", version));
         agent.bindOperationBoundary(boundary);
         agent.setConversationId(conversationId);
         agent.setRunId(runId);
