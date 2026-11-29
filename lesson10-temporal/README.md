@@ -80,3 +80,7 @@ mvn -f lesson10-temporal/pom.xml exec:java -Dexec.mainClass=com.zxl.lesson10.Dem
 收益是减少自行维护流程恢复逻辑；代价是增加 Temporal 服务、Worker 部署、历史兼容和运维负担。无论选哪种调度器，业务 operationId、指纹冲突检测、数据库唯一约束和权限校验都不能删除。
 
 本次真实 PG 测试证明业务去重和事务行为，真实服务/Worker重启记录另列，二者不混用。待下一批完成服务/Worker 故障矩阵及固定旧历史演进后，依据真实结果决定是否将 Temporal 引入正式多 Agent 流程。未通过这些验收前不迁移主项目，不把教学 Signal 暴露为生产审批。
+
+## 持续集成
+
+独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求三个测试类齐全、至少15项且零失败/错误/跳过。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。新增流水线本地YAML及报告门禁检查已通过，云端结论以实际运行记录为准。
