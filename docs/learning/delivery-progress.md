@@ -21,7 +21,7 @@
 | 7 | 截止、取消与容量 | 已实现共享截止/协作取消/资源所有权；受控测试不等于生产压测 | [实现](07-implementation.md) |
 | 8 | 重试与业务幂等 | 已实现单 JVM 工单实验；未开放 Agent 审批写入 | [实现](08-implementation.md) |
 | 9 | 持久化与故障恢复 | 独立持久工单实验已实现；原多 Agent DAG 未迁移跨进程恢复 | [实现](09-implementation.md) |
-| 10 | Temporal 工作流对照 | 完整任务包已发布，工程待补齐；不将第九课实验等同于 Temporal | [任务包](10-durable-workflows-with-temporal.md) |
+| 10 | Temporal 工作流对照 | 独立Temporal模块已实现，15项测试通过；真实持久服务/Worker重启与信号恢复、PG单工单已有证据。官方开发UI的CSP白屏、旧历史版本演进等仍待验收 | [实现](10-implementation.md) · [真实恢复](../images/lesson10-temporal-2026-11-29/README.md) |
 | 11 | 上下文预算与裁剪 | 已实现初始预算、完整工具轮次和可追溯原文摘录 | [实现](11-implementation.md) |
 | 12 | PG 知识接入与增量索引 | 独立 PostgreSQL + pgvector 主线已实现；迁移/事务/并发/检索/重启分项记录 | [实现](12-implementation.md) |
 | 13 | 检索、混合召回与重排 | 已实现，专项/真实 PG/22 题/页面证据；非 BM25、无 ANN 生产主张 | [实现](13-implementation.md) |
@@ -37,7 +37,7 @@
 | 23 | 预算、路由与降级 | **进行中**。可选开关接入正式多 Agent/Research，真实 HTTP 拒答闭环结算 1869 token；有限主备通过夹具验收。已补运行创建日归集的租户共享周期预算，29项定向回归通过；新周期机制真实HTTP双层结算2114已验证；其他入口与持久审计待补齐 | [课程与边界](23-budget-routing-and-fallback.md) · [调用边界](23-usage-integration.md) |
 | 24 | 可复现部署与交付 | 进行中：低权限容器、真实模型、有序恢复和PG逻辑备份恢复已验证，12表/1024维向量/报告预算匹配；文件卷与PG成对恢复及新写入已验证；兼容小版本A/B回退及数据读写已验证；本地CA HTTPS、Secure Cookie、SSE与可信重启已实测；云端CI通过814项Java/真实PG、115项前端、136项交付工具测试；产物核验见持续集成记录。公网证书续期和完整业务待补齐 | [任务](24-reproducible-deployment.md) · [备份恢复证据](../images/lesson24-recovery-2026-11-23/README.md) · [文件卷恢复](../images/lesson24-paired-recovery-2026-11-23/README.md) · [应用回退](../images/lesson24-release-2026-11-24/README.md) · [HTTPS](../images/lesson24-tls-2026-11-24/README.md) · [CI](24-continuous-integration.md) |
 | 25 | 容量、性能与背压 | 已实现有界负载、双层拒绝指标和单实例租户准入；真实模型小负载、双租户、PG结算、页面和恢复后新任务有证据。拒绝遗留账户已用受守卫事务修复，15项真实PG回归及修复版连续5次HTTP拒绝复验通过，账户/归属无持久残留；旧失败现场保留。本地队列1→4→1单参数对照已完成，不外推生产吞吐/P95或分布式公平配额；完整容量基线仍未声明 | [课程](25-capacity-and-backpressure.md) · [分层证据](../images/lesson25-capacity-2026-11-25/README.md) · [补偿边界](25-rejected-run-budget-cleanup.md) |
-| 26 | 故障演练与恢复 | **进行中**：终态快照工具已实现；正式Worker独立进程与相关回归43项通过。真实HTTPembedding知识页面完成停机→明确错误→原资料恢复→新写入→英文刷新，PG哈希/修订/1024维向量独立核对通过。预算独立进程、PG在途事务和真实HTTP模型流故障分别通过17/21/45项相关回归；主JVM重启终态与双租户页面保持。旧失败保留；真实供应商故障及综合矩阵仍待补，不把单项恢复外推为整课通过 | [任务](26-failure-drills-and-recovery.md) · [实现](26-implementation.md) · [真实恢复](../images/lesson26-live-2026-11-29/README.md) |
+| 26 | 故障演练与恢复 | **进行中**：终态快照工具已实现；正式Worker独立进程与相关回归43项通过。真实HTTPembedding知识页面完成停机→明确错误→原资料恢复→新写入→英文刷新，PG哈希/修订/1024维向量独立核对通过。预算独立进程、PG在途事务和真实HTTP模型流故障分别通过17/21/45项相关回归；主JVM重启终态与双租户页面保持；在途JVM死亡后真实lease到期只补1条interrupted且不退款/重发，17项相关回归通过。旧失败保留；真实供应商故障及综合矩阵仍待补，不把单项恢复外推为整课通过 | [任务](26-failure-drills-and-recovery.md) · [实现](26-implementation.md) · [真实恢复](../images/lesson26-live-2026-11-29/README.md) |
 | 27 | 完整业务链验收 | 路线已规划；两租户闭环与架构材料待完成 | [路线第 7 阶段](enterprise-agent-roadmap.md) |
 | 28 | 面试复盘与独立设计 | 路线已规划；是否掌握取决于独立设计、编码、排障和表达证据 | [路线第 7 阶段](enterprise-agent-roadmap.md) |
 
@@ -45,6 +45,6 @@
 
 第十六课已交付。第十七课已补正式事实记忆页面和两类业务的撤权竞争测试，见[记忆与撤权导读](17-memory-and-skill-revocation.md)。Skill v3 已通过真实引用隔离、越权请求的只读边界和独立浏览器并发查询，带计时的单次复跑曾超时。[真实 Skill 验收与诊断](17-skill-live-diagnostics.md)
 
-在途撤权已用真实 Skill 链路验证，历史记录会及时关闭为固定失败终态。正式链路已验证提交前 PostgreSQL 断连拒绝、恢复原会话及另一次新请求完成，保留恢复后首次模型超时的记录。第十课仍待补齐 Temporal 服务、Worker、故障与恢复证据。[撤权后的运行收尾](17-rejected-run-terminal.md) · [断连与恢复](17-pg-connection-recovery.md)
+在途撤权已用真实 Skill 链路验证，历史记录会及时关闭为固定失败终态。正式链路已验证提交前 PostgreSQL 断连拒绝、恢复原会话及另一次新请求完成，保留恢复后首次模型超时的记录。第十课已补真实Temporal服务/Worker及恢复，UI兼容和历史版本演进仍待补齐。[撤权后的运行收尾](17-rejected-run-terminal.md) · [断连与恢复](17-pg-connection-recovery.md)
 
 每课的实现记录保存实际测试数量、命令、失败/跳过、模型及数据版本、截图和边界。最新总回归以当批验收记录为准，不能把历史测试数量相加为当前全部通过，也不能将一次模型成功外推为普遍质量保证。

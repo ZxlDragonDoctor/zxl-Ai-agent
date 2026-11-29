@@ -10,6 +10,7 @@
 | 模型挂起/断流/取消后恢复 | ModelTransportRecoveryPgTest；[实际HTTP流与PG账本](26-model-transport-recovery.md)，相关45项通过 | 生产Research链路连接受控真实HTTP/SSE，挂起/取消/截断后UNKNOWN不退款、同对象新请求成功；无供应商请求 | 真实供应商等待故障、完整MCP权限链与页面仍单列 |
 | 双人审批与重复业务写入 | [第19课工程与真实页面](19-human-approval-and-ticket-write.md)；TicketApprovalWorkflowPgTest等 | 可复用历史实现与证据，不能改写其提交版本或声称本课重新演练过 | 按本课固定版本补组合回归/故障演练，核对版本、指纹、授权、唯一工单与回执 |
 | 主应用重启保留旧终态 | [终态快照与双租户页面](../images/lesson26-main-2026-11-29/README.md) | 固定0f25ac2，实际主JVM停止/启动；原会话run/终态/结果摘要/序号保持，独立A/B页面与英文刷新通过 | 不是在途工作流续跑；新业务请求与供应商在途状态另验 |
+| 在途主JVM死亡后收尾与账本保持 | [在途故障组合](26-inflight-process-recovery.md)，相关17项通过 | 正式service/Planner/streamer/journal/recovery连接本地HTTP+PG；自有JVM死亡，真实lease到期补1条interrupted，预留80保留、HTTP数仍1 | 不是完整Spring Boot页面、付费供应商或自动续跑 |
 | SSE断线恢复与单一终态 | [第20课](20-execution-events-and-reconnection.md)；DurableRunStorePgTest/ScopedMultiAgentServicePgTest等 | 历史持久事件/重连能力，不等同于本课综合新版本验收 | 同次演练记录cursor、补发、重启后旧终态与新请求，不把关闭SSE当取消 |
 | 在途撤权停止结果发布 | [第17课撤权后的运行收尾](17-rejected-run-terminal.md)及[事实记忆与Skill撤权](17-memory-and-skill-revocation.md) | 历史正式链路记录工具执行中退出及发布/保存拒绝，不能自动迁移为本课新版本通过 | 按固定业务样例组合权限、工具执行与终态，保留失败和不确定状态 |
 
