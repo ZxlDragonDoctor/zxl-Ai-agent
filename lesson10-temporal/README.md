@@ -15,7 +15,7 @@
 
 2026-11-29 验证：10 项 `TestWorkflowEnvironment` 工作流测试、4 项真实 PG 适配测试、1 项 Temporal 测试环境与真实 PG 的提交后响应丢失测试，合计 **15 项通过，0 失败、0 跳过**。同版即时历史回放通过，未验证跨版本旧历史兼容。
 
-父级独立重跑15项通过，并完成固定CLI校验、独立Worker及持久服务重启、原确认信号恢复与PG单工单核对，见[真实恢复记录](../docs/images/lesson10-temporal-2026-11-29/README.md)。官方开发UI在正常Chrome被CSP阻止加载，诊断浏览器截图不算普通页面验收通过。固定旧历史版本演进、在途提交取消竞争等仍待补，第十课尚未整体结课。
+父级独立重跑15项通过，并完成固定CLI校验、独立Worker及持久服务重启、原确认信号恢复与PG单工单核对，见[真实恢复记录](../docs/images/lesson10-temporal-2026-11-29/README.md)。旧内置UI2.39.0的Chrome CSP白屏已定位并保留失败；使用固定官方UI2.58.1独立镜像连接原服务后，普通Chrome列表→时间线→历史→刷新通过，无bypassCSP。固定旧历史版本演进、在途提交取消竞争等仍待补，第十课尚未整体结课。
 
 ## 版本锁和官方证据
 
@@ -84,3 +84,14 @@ mvn -f lesson10-temporal/pom.xml exec:java -Dexec.mainClass=com.zxl.lesson10.Dem
 ## 持续集成
 
 独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求三个测试类齐全、至少15项且零失败/错误/跳过。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。新增流水线本地YAML及报告门禁检查已通过，云端结论以实际运行记录为准。
+
+## Chrome 158+ 教学UI兼容
+
+CLI内置UI2.39.0在新Chrome中因CSP动态import白屏。[官方问题4125](https://github.com/temporalio/ui/issues/4125)及[2.58.1修复](https://github.com/temporalio/ui/releases/tag/v2.58.1)已核对。保留CLI/Server及历史文件，单独运行固定UI镜像；本地Docker Desktop中host.docker.internal指向原教学服务：
+
+```powershell
+# 检查18433未占用，名称不要复用已存在容器
+docker run --detach --name lesson10-ui-fixed --publish 127.0.0.1:18433:8080 --env TEMPORAL_ADDRESS=host.docker.internal:17333 --env TEMPORAL_CORS_ORIGINS=http://127.0.0.1:18433 temporalio/ui@sha256:ac3c13eddb4547d830991bb5eee93a5d97140134522b7297fdb2be1fe25ef925
+```
+
+打开 http://127.0.0.1:18433/namespaces/lesson10-demo/workflows 。不关闭浏览器CSP；该UI仅绑定回环地址供本地学习，不是生产公开部署方案。真实普通Chrome截图见恢复目录08–11，旧诊断截图不覆盖新UI结论。
