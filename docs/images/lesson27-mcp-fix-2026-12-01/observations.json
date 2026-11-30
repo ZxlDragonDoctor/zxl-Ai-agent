@@ -1,0 +1,35 @@
+{
+  "frontendCommit": "45a6f6a",
+  "backendCommit": "45a6f6a",
+  "scope": "Clean local frontend/backend candidate with real PG/MCP; NEW/race fix active. No model calls or personal learning changes.",
+  "records": [
+    {
+      "role": "employee",
+      "type": "it-ticket-skill",
+      "postRediscoveryCalls": 0,
+      "readStatus200": true,
+      "manageButtonVisible": false
+    },
+    {
+      "role": "employee",
+      "type": "mcp-research",
+      "postRediscoveryCalls": 0,
+      "readStatus200": true,
+      "manageButtonVisible": false
+    },
+    {
+      "role": "knowledge-maintainer",
+      "type": "it-ticket-skill",
+      "postRediscoveryCalls": 1,
+      "readStatus200": true,
+      "manageButtonVisible": true
+    },
+    {
+      "role": "knowledge-maintainer",
+      "type": "mcp-research",
+      "postRediscoveryCalls": 1,
+      "readStatus200": true,
+      "manageButtonVisible": true
+    }
+  ]
+}

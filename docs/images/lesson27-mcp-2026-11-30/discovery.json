@@ -1,0 +1,18 @@
+{
+  "before": {
+    "state": "UNAVAILABLE",
+    "serverId": "knowledge",
+    "endpoint": "http://127.0.0.1:18563",
+    "protocolVersion": null,
+    "lastError": "NOT_DISCOVERED",
+    "toolCount": 0,
+    "active": 0,
+    "queued": 0,
+    "tools": []
+  },
+  "http": 403,
+  "after": {
+    "message": "当前操作未获允许。",
+    "code": "ACTION_DENIED"
+  }
+}

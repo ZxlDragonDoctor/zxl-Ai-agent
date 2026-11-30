@@ -11,3 +11,5 @@ SkillPanel与McpToolsPanel均提供只读刷新状态，只有显式演示模式
 源码范围为FormalKnowledgeMcpClient/FormalMcpStatusTest、两面板与mcpPresentation角色helper及测试。工作区auth.ts/i18n等用户未提交改动不属于本次提交。线上当前仍是3be5988后端与b56d7f7前端，本修复不能因Git提交就称为已上线。
 
 补齐旧refresh caller迟到失败的READY/CLOSED两例后，最终4类回归21项通过，0失败/错误/跳过（target/lesson27-mcp-refresh-final.log）。父任务另已执行前端知识51项通过。页面验收及本修复生产发布仍待单列。
+
+固定45a6f6a干净JAR/dist已在本地三角色部署，原PG和会话保留。真实浏览器先以员工在两面板读取NEW状态并验证没有重新发现按钮/POST，再以维护员重新发现获得READY和1个只读工具；两角色两页面均切英文截图通过，见[页面记录](../images/lesson27-mcp-fix-2026-12-01/README.md)。线上仍是此前固定发布，不自动包含本修复。
