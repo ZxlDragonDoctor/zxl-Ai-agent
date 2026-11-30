@@ -33,3 +33,7 @@ PG 连接仅允许专用 `lesson10_temporal` 数据库，使用 `lesson10_demo` 
 - 课程入口、图谱双语阅读与2D切换已由整合批次截图验证；普通新版UI核心导航已通过，未覆盖官方UI所有管理按钮。
 
 本批父级独立重跑15项通过，真实服务恢复证据见[运行与页面边界](../images/lesson10-temporal-2026-11-29/README.md)。内置UI2.39.0正常Chrome的CSP白屏已定位官方问题4125；固定独立UI2.58.1镜像连接原服务，普通Chrome列表/时间线/历史/刷新实际通过，未设置bypassCSP。旧失败与诊断仍保留，见目录08–11及fixed-ui-observation.json。完整版本来源、启动示例和 ADR 草案见模块 README。
+
+## 固定历史与版本升级补验
+
+新增固定旧历史、getVersion分支和新校验Activity，父独立verify22项通过（0失败/错误/跳过）；真实PG取消竞争证明已提交工单不回滚，写前零写仅是显式夹具守卫，不是供应商取消保证。[版本知识](10-history-versioning.md)与[真实Worker升级](../images/lesson10-versioning-2026-11-29/README.md)分别记录。旧等待流程升级后保持Draft/Create，新流程执行ReviewDraft并记录Version；PG各1单。早期未覆盖说明为当时状态，固定旧历史/该特定顺序升级现已补验，多版本混合路由和精确提交后杀Worker仍未覆盖。
