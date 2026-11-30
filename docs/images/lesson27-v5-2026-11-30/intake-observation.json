@@ -1,0 +1,31 @@
+{
+  "verificationDate": "2026-11-30",
+  "roles": {
+    "mcp": {
+      "pid": 30612,
+      "port": 18563
+    },
+    "worker": {
+      "pid": 22236,
+      "port": 18562
+    },
+    "main": {
+      "pid": 18656,
+      "port": 18561
+    }
+  },
+  "sourceCommit": "3be598827a40bcf52ae5a3f44963edb284c25251",
+  "jarSha256": "5e7f63e9b68dafe8c1a07dfce65ae18c1d371351216782983dbb882d214f69e7",
+  "frontSourceCommit": "b01ea0d",
+  "conversationId": "da5e6162-7ed9-4cbd-8043-88da8aaf9a0e",
+  "runId": "76193c0b-4f1b-4499-8927-40c29fc5393b",
+  "status": "NEEDS_INPUT",
+  "code": "SKILL_ERROR_CODE_REQUIRED",
+  "version": "v5",
+  "draftPresent": false,
+  "toolEvents": 0,
+  "modelLedgerCallsBefore": 4,
+  "modelLedgerCallsAfter": 4,
+  "englishRequiresSymptom": true,
+  "scope": "Real authenticated UI and PG, v5 missing symptom exits before research. No supplier request. Valid-input supplier success and full two-tenant acceptance remain separate."
+}
