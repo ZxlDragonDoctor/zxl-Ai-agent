@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "b01ea0d",
+  "tenantLabel": "b",
+  "conversationId": "b0e7f133-264c-428c-9760-b6ded22bd077",
+  "runId": "13770433-ae8e-44de-9932-212933502585",
+  "proposalId": "13770433-ae8e-44de-9932-212933502585",
+  "ticketId": "T-97789ee7-9bc0-409a-9c18-abff6e94ab1f",
+  "crossTenantInspect": {
+    "http": 404,
+    "code": "APPROVAL_NOT_FOUND"
+  },
+  "stages": [
+    "stored real v4 draft",
+    "PENDING proposal",
+    "cross-tenant read denied",
+    "independent reviewer inspected",
+    "APPROVED",
+    "ticket created",
+    "same receipt replay"
+  ],
+  "receiptReplayMatches": true,
+  "scope": "Native fixed baseline, real model/HTTP embedding/MCP/PG, only tenant B success; tenant A timeouts retained, not dual-tenant full pass"
+}

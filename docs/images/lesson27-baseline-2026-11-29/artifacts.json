@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "b01ea0dbb10d9d7ab96820ae365d78a3992245db",
+  "roles": {
+    "worker": {
+      "pid": 11540,
+      "port": 18562
+    },
+    "mcp": {
+      "pid": 29836,
+      "port": 18563
+    },
+    "main": {
+      "pid": 7492,
+      "port": 18561
+    }
+  },
+  "jarSha256": "e9938850f9ffddcd14c8ce3b05247dfc4447e852d7b67632808e2f8a53ab943a",
+  "distFiles": [
+    {
+      "path": "assets/3d-force-graph-DpDAOf6g.js",
+      "sha256": "25d6349b1a101c0dfa4970aabe37f22c8905c60c1e78a97836b6be791e08aa7f"
+    },
+    {
+      "path": "assets/AgentChat-D7Wgaile.js",
+      "sha256": "f98a4b3defa8cf6e92cd0305a750f396f15715ff72d8bfef76c80d92c8d1a685"
+    },
+    {
+      "path": "assets/AgentChat-Qr8LSAs3.css",
+      "sha256": "dddd595b633a8d1148dfe6343f45605ce87974f29e51b3e789b47ac469648aaa"
+    },
+    {
+      "path": "assets/base-tz_OfR1L.js",
+      "sha256": "86d792e944a3131cd021198f49045280e2e4f30ce5c3d347bbf5625b81424dfb"
+    },
+    {
+      "path": "assets/FormalMultiAgent-BeUKd4rX.js",
+      "sha256": "ae8de3c080bf1f7b3cb3375da731a21d0a066ce29beab453009c5ff506542448"
+    },
+    {
+      "path": "assets/FormalMultiAgent-DQ6-MgMw.css",
+      "sha256": "59cd23927e184a06d499d4f945421f0c43a9224c636c143b5c3530ecf0141660"
+    },
+    {
+      "path": "assets/index-68K2YdHy.js",
+      "sha256": "1ccd73989abcbdd61a157276e5b546d200e9ef037faeacea7c17d5ab89a3ec6a"
+    },
+    {
+      "path": "assets/index-iv9viF7C.css",
+      "sha256": "bb53ec6779084e90de66534e6677057a1fd7c074d764273cafdde6cd3289d442"
+    },
+    {
+      "path": "assets/knowledge-BNnnTTVH.js",
+      "sha256": "267d5ecefd6bf671f5053957de22b2e71527ef431027c8a140a85b977f6bd38c"
+    },
+    {
+      "path": "assets/KnowledgeGraph3D-2qHt72Ui.js",
+      "sha256": "7406fd775494474b572f55a37913c2b9bb081de017a7c0e61f2479c47f4ff5ec"
+    },
+    {
+      "path": "assets/KnowledgeGraph3D-CGGIMzMk.css",
+      "sha256": "aacbc1de4c8e2a7b820cadd63682595fddff71847ee0bb0144cdb8296786fae4"
+    },
+    {
+      "path": "assets/KnowledgeLibrary-BO0kCwQK.js",
+      "sha256": "4f065f13ef9842cfbbedfa86f5ed5d465124f0b468960350685e11c5edd5437e"
+    },
+    {
+      "path": "assets/KnowledgeLibrary-CpvWHADt.css",
+      "sha256": "d6bfdac04bdda60c9b65cafc16804d39ff4735ff02ac6a69bfc6a1186ff410b8"
+    },
+    {
+      "path": "assets/LearningGraph-DciWNy1K.js",
+      "sha256": "9cbe1806c328d83c8187501691c00afed245d2fba65562a39575db2757d0c4a0"
+    },
+    {
+      "path": "assets/LearningGraph-mcdE5GuI.css",
+      "sha256": "65ff8c665e9c11810ac582f1e66ee1ef85cd1d33adb8162868ec4f69ac9c2247"
+    },
+    {
+      "path": "assets/MultiAgent-bE4LI-Bc.css",
+      "sha256": "82d1d7fc2bb19838a3404eb6133cd02c30a6ef8db07acc78bdafb0af3e0a91de"
+    },
+    {
+      "path": "assets/MultiAgent-Db2NeIKd.js",
+      "sha256": "b5dc09c87175a7f3d0093bf039295fa6ad6ecb1840b590c786262d262feed022"
+    },
+    {
+      "path": "assets/MultiAgentEntry-BfeZNT2j.js",
+      "sha256": "ae753dd3d99890f36707e92b770f226aa3159c4e1fbd9ad9106947b8b38c57a6"
+    },
+    {
+      "path": "favicon.svg",
+      "sha256": "b2594ef7f37fbcbdc6903a1237ea9dc283da9612a6636cf6934a62ff98a91e78"
+    },
+    {
+      "path": "index.html",
+      "sha256": "c9b761b80e570253fe7eaf5a2bbb4dff636adf8e25ddbbde09430a130792c26b"
+    },
+    {
+      "path": "vite.svg",
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    }
+  ],
+  "distManifestSha256": "ef3531fe458a96e19b5fce677cf56a74fd24f528fdf8ce65997af0cd91236bec",
+  "publicConfiguration": {
+    "security": "required",
+    "usage": true,
+    "formalDefaultSkill": "v4",
+    "embeddingMode": "http",
+    "embeddingDimensions": 1024,
+    "rerank": "rule",
+    "skillBudgetMs": 30000,
+    "runs": 2,
+    "runQueue": 4,
+    "tenantRuns": 1,
+    "modelConcurrency": 2
+  },
+  "buildScope": "Clean tracked b01ea0d sources + tracked JSON frontend imports. Java package used skipTests; build is not a test pass. Existing user dirty files excluded. Native isolated roles and dedicated DB/private conversation directory, not container deployment."
+}

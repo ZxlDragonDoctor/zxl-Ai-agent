@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "b01ea0d",
+  "tenantLabel": "a",
+  "runId": "764ef310-3097-4ae6-b185-6da98c124d70",
+  "conversationId": "1e926d9b-98c8-4022-9cdc-ea1e051db70a",
+  "status": "error",
+  "skillStatus": "TIMED_OUT",
+  "code": "SKILL_DEADLINE",
+  "version": "v4",
+  "eventTypes": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "SKILL_SELECTED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "TOOL_REQUESTED",
+    "TOOL_STARTED",
+    "TOOL_COMPLETED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_TERMINAL",
+    "STEP_COMPLETED"
+  ],
+  "draftPresent": false,
+  "sameOriginalSkillBudgetMs": 30000
+}

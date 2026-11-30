@@ -1,0 +1,67 @@
+{
+  "sourceCommit": "b01ea0d",
+  "runId": "74ca4b1c-33ac-486e-9c61-bdb4f6a1085a",
+  "status": "error",
+  "endReason": "EXECUTION_ERROR",
+  "events": [
+    {
+      "type": "RUN_STARTED"
+    },
+    {
+      "type": "STEP_STARTED"
+    },
+    {
+      "type": "SKILL_SELECTED"
+    },
+    {
+      "type": "SKILL_STEP",
+      "status": "RUNNING",
+      "code": "OK"
+    },
+    {
+      "type": "SKILL_STEP",
+      "status": "SUCCEEDED",
+      "code": "OK"
+    },
+    {
+      "type": "SKILL_STEP",
+      "status": "RUNNING",
+      "code": "OK"
+    },
+    {
+      "type": "TOOL_REQUESTED"
+    },
+    {
+      "type": "TOOL_STARTED"
+    },
+    {
+      "type": "TOOL_COMPLETED",
+      "code": "OK"
+    },
+    {
+      "type": "SKILL_STEP",
+      "status": "SUCCEEDED",
+      "code": "OK"
+    },
+    {
+      "type": "SKILL_STEP",
+      "status": "RUNNING",
+      "code": "OK"
+    },
+    {
+      "type": "SKILL_STEP",
+      "status": "FAILED",
+      "code": "SKILL_DEADLINE"
+    },
+    {
+      "type": "SKILL_TERMINAL",
+      "status": "TIMED_OUT",
+      "code": "SKILL_DEADLINE",
+      "version": "v4"
+    },
+    {
+      "type": "STEP_COMPLETED"
+    }
+  ],
+  "scope": "Persisted first real model attempt; browser stream-body read failed, independently re-read authenticated history. No retry/result rewriting."
+}

@@ -1,0 +1,126 @@
+{
+  "documents": [
+    {
+      "tenant_id": "lesson27-a",
+      "document_id": "sso-account-unlock",
+      "status": "ACTIVE",
+      "chunk_count": 1,
+      "revision_state": "ACTIVE",
+      "raw_hash": "155f32fe37bfbecfa10135c539f67e1c60c8ab0a0d2df75d3881760f05857afe",
+      "raw_utf8_sha256": "e358c14a18df6a40a0ad23be85d32381dddd77733a74ccc339117370da06df42",
+      "model_identity": "http:text-embedding-v3:acceptance-20261024:1024:9dca9469a42d",
+      "vector_dimensions": [
+        1024
+      ]
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "document_id": "sso-account-unlock",
+      "status": "ACTIVE",
+      "chunk_count": 1,
+      "revision_state": "ACTIVE",
+      "raw_hash": "2fadcb17a48d70c225f37743e640a24e6a324447a8d2f0d7c86a54d8b92ef106",
+      "raw_utf8_sha256": "934557253a797ce0c6ff9f2cb936acc6d699ff258ab460e7299332495d0b0ec4",
+      "model_identity": "http:text-embedding-v3:acceptance-20261024:1024:9dca9469a42d",
+      "vector_dimensions": [
+        1024
+      ]
+    }
+  ],
+  "budgets": [
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "74ca4b1c-33ac-486e-9c61-bdb4f6a1085a",
+      "reserved_tokens": 4096,
+      "spent_tokens": 1032,
+      "accepted_calls": 2
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "764ef310-3097-4ae6-b185-6da98c124d70",
+      "reserved_tokens": 4096,
+      "spent_tokens": 719,
+      "accepted_calls": 2
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "13770433-ae8e-44de-9932-212933502585",
+      "reserved_tokens": 0,
+      "spent_tokens": 2232,
+      "accepted_calls": 2
+    }
+  ],
+  "calls": [
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "74ca4b1c-33ac-486e-9c61-bdb4f6a1085a",
+      "state": "SETTLED",
+      "count": 1,
+      "actual": 1032
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "74ca4b1c-33ac-486e-9c61-bdb4f6a1085a",
+      "state": "UNKNOWN",
+      "count": 1,
+      "actual": null
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "764ef310-3097-4ae6-b185-6da98c124d70",
+      "state": "SETTLED",
+      "count": 1,
+      "actual": 719
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "764ef310-3097-4ae6-b185-6da98c124d70",
+      "state": "UNKNOWN",
+      "count": 1,
+      "actual": null
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "13770433-ae8e-44de-9932-212933502585",
+      "state": "SETTLED",
+      "count": 2,
+      "actual": 2232
+    }
+  ],
+  "periods": [
+    {
+      "tenant_id": "lesson27-a",
+      "period_id": "2026-11-29",
+      "reserved_tokens": 8192,
+      "spent_tokens": 1751,
+      "accepted_calls": 4
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "period_id": "2026-11-29",
+      "reserved_tokens": 0,
+      "spent_tokens": 2232,
+      "accepted_calls": 2
+    }
+  ],
+  "tickets": [
+    {
+      "tenant_id": "lesson27-b",
+      "proposal_id": "13770433-ae8e-44de-9932-212933502585",
+      "operation_id": "13770433-ae8e-44de-9932-212933502585",
+      "outcome": "APPROVED",
+      "version": 2,
+      "parameter_sha256": "1dfe580fd6d1db9ec038b41f1f68aafa3abe80df69a4c8896078f22f4753c40b",
+      "independent_reviewer": true,
+      "ticket_count": 1,
+      "ticket_id": "T-97789ee7-9bc0-409a-9c18-abff6e94ab1f"
+    }
+  ],
+  "sourceCommit": "b01ea0dbb10d9d7ab96820ae365d78a3992245db",
+  "jarSha256": "e9938850f9ffddcd14c8ce3b05247dfc4447e852d7b67632808e2f8a53ab943a",
+  "verificationDate": "2026-11-29",
+  "observedAtUtc": "2026-11-29T15:16:09.931313+00:00",
+  "database": "lesson27_acceptance",
+  "isolation": "REPEATABLE READ READ ONLY",
+  "scope": "Independent PG check: same document ID has distinct own-tenant raw hashes and 1024D vectors. B real successful run settles and creates one approved ticket with separate requester/reviewer. A timed-out UNKNOWN calls remain reserved. Model identity metadata is not vendor billing proof. No raw content, credentials or mutations; not a complete dual-tenant pass."
+}

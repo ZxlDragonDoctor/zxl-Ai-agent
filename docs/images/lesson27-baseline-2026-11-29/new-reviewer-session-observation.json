@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "b01ea0d",
+  "http": 403,
+  "code": "APPROVAL_REVIEWER_MISMATCH",
+  "inspectOutcome": "APPROVED",
+  "sameLoginNewSession": true,
+  "languageSwitch": "English preserved the denial",
+  "originalReceipt": "T-97789ee7-9bc0-409a-9c18-abff6e94ab1f",
+  "scope": "Current session differs from reviewer ActorRef captured at approval. Denial is intentional; not a proof of revoking the original session. First harness incorrectly expected receipt replay across sessions; source contract reviewed and corrected."
+}
