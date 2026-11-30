@@ -4,18 +4,20 @@ import { locale } from '../i18n'
 import { mcpRequest, readMcpResult } from '../api/mcp'
 import type { McpStatus } from '../api/mcp'
 import McpToolEvidence from './McpToolEvidence.vue'
-import { mcpConnectionPresentation } from '../utils/mcpPresentation'
-import { sessionState } from '../utils/sessionRequest'
+import { mcpConnectionPresentation, mcpDiscoveryAllowed } from '../utils/mcpPresentation'
+import { sessionState, subscribeSession } from '../utils/sessionRequest'
 const tr = (zh: string, en: string) => locale.value === 'zh-CN' ? zh : en
 const status = ref<McpStatus | null>(null), error = ref(''), loading = ref(false), querying = ref(false), payload = ref('')
 const query = ref('VPN报错401，应该如何处理？'), topK = ref(3), budgetMs = ref(10000), mode = ref('hybrid')
 let controller: AbortController | null = null, requestId = 0, disposed = false
-const auth = sessionState().status
-const formalMode = auth?.mode === 'required'
-const canRefresh = !formalMode || auth?.principal?.role === 'knowledge-maintainer'
+const auth = ref(sessionState().status)
+const unsubscribeSession = subscribeSession(() => { auth.value = sessionState().status })
+const formalMode = computed(() => auth.value?.mode === 'required')
+const canRefresh = computed(() => mcpDiscoveryAllowed(auth.value))
 const connectionView = computed(() => mcpConnectionPresentation(status.value))
 const state = computed(() => tr(connectionView.value.title.zh, connectionView.value.title.en))
-async function refresh(rediscover = true) {
+async function refresh(rediscover = false) {
+  rediscover = rediscover && canRefresh.value
   loading.value = true; error.value = ''
   try {
     const raw = await mcpRequest(rediscover ? '/refresh' : '/status', rediscover ? {} : undefined) as McpStatus
@@ -36,13 +38,13 @@ async function lookup() {
 }
 function cancel() { ++requestId; controller?.abort(); controller = null; querying.value = false; payload.value = ''; error.value = tr('已停止接收；远端任务是否停止以服务端记录为准。', 'Receiving stopped; remote cancellation is subject to the server record.') }
 onMounted(() => refresh(false))
-onUnmounted(() => { disposed = true; ++requestId; controller?.abort() })
+onUnmounted(() => { disposed = true; unsubscribeSession(); ++requestId; controller?.abort() })
 </script>
 <template>
   <details class="mcp-panel">
     <summary><span class="status-dot" :class="{ ready: status?.state?.toUpperCase() === 'READY' }" aria-hidden="true"></span><strong>{{ tr('MCP 只读知识工具', 'MCP read-only knowledge tools') }}</strong><span role="status">{{ state }}</span></summary>
     <div class="panel-body">
-      <header><p>{{ tr('服务提供工具，Java 校验权限与预算；模型只能调用下方允许的工具。', 'The service exposes tools; Java checks scope and budgets. The model can call only the listed tools.') }}</p><button v-if="canRefresh" :disabled="loading || querying" @click="refresh(true)">{{ loading ? tr('发现中…', 'Discovering…') : tr('刷新工具发现', 'Refresh discovery') }}</button></header>
+      <header><p>{{ tr('服务提供工具，Java 校验权限与预算；模型只能调用下方允许的工具。', 'The service exposes tools; Java checks scope and budgets. The model can call only the listed tools.') }}</p><button :disabled="loading || querying" @click="refresh(false)">{{ tr('刷新连接状态', 'Refresh connection status') }}</button><button v-if="canRefresh" :disabled="loading || querying" @click="refresh(true)">{{ loading ? tr('发现中…', 'Discovering…') : tr('刷新工具发现', 'Refresh discovery') }}</button></header>
       <p v-if="formalMode && !canRefresh">{{ tr('查询会自动发现工具；刷新共享连接需要知识维护权限。', 'Queries discover tools automatically; refreshing the shared connection requires knowledge-maintainer permissions.') }}</p>
       <p v-if="connectionView.showError" class="error">{{ status?.lastError }}</p>
       <p v-if="status" class="metadata">{{ status.serverId }} · {{ status.protocolVersion || '—' }} · {{ tr('运行', 'Active') }} {{ status.active ?? 0 }} / {{ tr('等待', 'Queued') }} {{ status.queued ?? 0 }}</p>

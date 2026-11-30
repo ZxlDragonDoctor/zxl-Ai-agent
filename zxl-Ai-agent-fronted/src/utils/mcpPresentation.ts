@@ -1,4 +1,8 @@
 type ConnectionState = { state?: string; lastError?: string | null }
+/** UI affordance only; the server still authorizes every management request. Unknown sessions fail closed. */
+export function mcpDiscoveryAllowed(status: {mode?: string; authenticated?: boolean; principal?: {role?: string}} | null | undefined) {
+  return status?.mode === 'legacy-demo' || (status?.mode === 'required' && status.authenticated === true && status.principal?.role === 'knowledge-maintainer')
+}
 export function mcpConnectionPresentation(status: ConnectionState | null | undefined) {
   const titles: Record<string,{zh:string;en:string}> = {
     READY:{zh:'服务已就绪',en:'Ready'}, UNAVAILABLE:{zh:'服务不可用',en:'Unavailable'},
