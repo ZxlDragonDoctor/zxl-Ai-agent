@@ -33,11 +33,12 @@ public final class FormalKnowledgeMcpClient implements AutoCloseable {
     private final ThreadPoolExecutor workers;
     private final AtomicBoolean closed=new AtomicBoolean();
     private final Object lifecycle=new Object();
+    private Object connectingAttempt;
     // One trusted application owns the server's sole SSE connection; serialize discovery and tool exchanges.
     private final ReentrantLock exchange=new ReentrantLock();
     private volatile McpAsyncClient session;
     private volatile long sessionRequestTimeoutMillis;
-    private volatile String state="UNAVAILABLE",protocolVersion,lastError="NOT_DISCOVERED";
+    private volatile String state="NEW",protocolVersion,lastError="NOT_DISCOVERED";
     private volatile List<DiscoveredTool> tools=List.of();
     public FormalKnowledgeMcpClient(URI endpoint,String internalToken,ServiceCallAuthorizer tickets,AuthorizationService authorization){this(endpoint,internalToken,tickets,authorization,Duration.ofSeconds(10));}
     /** Package-level transport-test seam: discovery deadline and per-RPC SDK timeout are distinct. */
@@ -58,26 +59,26 @@ public final class FormalKnowledgeMcpClient implements AutoCloseable {
     /** Return the discovered immutable directory while owning the exchange lock. A later refresh
      * may clear the live directory, but must not change a caller's already selected snapshot. */
     public List<DiscoveredTool> discover(Duration budget,BooleanSupplier cancelled){
-        long end=deadline(budget);
-        return bounded(()->locked(end,cancelled,()->{
-            check(end,cancelled);if(session==null)connect(end,cancelled);check(end,cancelled);
+        long end=deadline(budget);Object attempt=new Object();
+        try{return bounded(()->locked(end,cancelled,()->{
+            check(end,cancelled);if(session==null)connect(end,cancelled,attempt);check(end,cancelled);
             return List.copyOf(tools);
-        }),end,cancelled);
+        }),end,cancelled);}catch(Failure failure){failConnecting(attempt,failure);throw failure;}
     }
     public Status refresh(Duration budget,BooleanSupplier cancelled){
-        long end=deadline(budget);
-        try{return bounded(()->locked(end,cancelled,()->{discard();connect(end,cancelled);return status();}),end,cancelled);}
-        catch(Failure failure){if(!closed.get()){state="UNAVAILABLE";lastError=failure.code();}throw failure;}
+        long end=deadline(budget);Object attempt=new Object();
+        try{return bounded(()->locked(end,cancelled,()->{discard();connect(end,cancelled,attempt);return status();}),end,cancelled);}
+        catch(Failure failure){failConnecting(attempt,failure);throw failure;}
     }
     /** Explicit management entry: authorize the queued connection reset, then wait for handshake outside PG. */
     public Status refresh(ActorRef actor,Duration budget,BooleanSupplier cancelled){
-        long end=deadline(budget);
+        long end=deadline(budget);Object attempt=new Object();
         try{return bounded(()->locked(end,cancelled,()->{
             authorization.gate(actor,"knowledge.manage",null,Phase.DEQUEUE,null,()->{check(end,cancelled);discard();return null;});
-            connect(end,cancelled);
+            connect(end,cancelled,attempt);
             return authorization.gate(actor,"knowledge.manage",null,Phase.RESULT_PUBLISH,null,this::status);
         }),end,cancelled);}
-        catch(Failure failure){if(!closed.get()&&!"MCP_NOT_AUTHORIZED".equals(failure.code())){state="UNAVAILABLE";lastError=failure.code();}throw failure;}
+        catch(Failure failure){failConnecting(attempt,failure);throw failure;}
     }
     public McpSchema.CallToolResult call(ActorRef actor,String exposedName,Map<String,Object> arguments,Duration budget,BooleanSupplier cancelled){
         return call(actor,exposedName,arguments,budget,cancelled,List.of(),null);
@@ -131,7 +132,10 @@ public final class FormalKnowledgeMcpClient implements AutoCloseable {
         }),end,cancelled);
     }
     private void connect(long end,BooleanSupplier cancelled){
-        check(end,cancelled);state="CONNECTING";lastError=null;
+        connect(end,cancelled,new Object());
+    }
+    private void connect(long end,BooleanSupplier cancelled,Object attempt){
+        synchronized(lifecycle){check(end,cancelled);connectingAttempt=attempt;state="CONNECTING";lastError=null;}
         var transport=new HttpClientSseClientTransport(InternalServiceHttpClient.builder(internalToken,endpoint),endpoint.toString(),new ObjectMapper());
         // The shared session has a fixed reviewed ceiling. Initialization/listTools still use
         // this discovery's remaining deadline below; later calls enforce their own deadline.
@@ -149,11 +153,15 @@ public final class FormalKnowledgeMcpClient implements AutoCloseable {
             var approved=FormalKnowledgeMcpProtocol.modelDefinition();
             var digest=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(ToolResults.json(tool.inputSchema()).getBytes(StandardCharsets.UTF_8)));
             synchronized(lifecycle){
-                check(end,cancelled);session=candidate;sessionRequestTimeoutMillis=requestTimeoutMillis;protocolVersion=initialized.protocolVersion();
-                tools=List.of(new DiscoveredTool(SERVER_ID,tool.name(),EXPOSED_NAME,"v2",FormalKnowledgeMcpProtocol.schemaDigest(FormalKnowledgeMcpProtocol.MODEL_SCHEMA),digest,approved));state="READY";lastError=null;
+                check(end,cancelled);if(connectingAttempt!=attempt)throw new Failure("MCP_CANCELLED");session=candidate;sessionRequestTimeoutMillis=requestTimeoutMillis;protocolVersion=initialized.protocolVersion();
+                tools=List.of(new DiscoveredTool(SERVER_ID,tool.name(),EXPOSED_NAME,"v2",FormalKnowledgeMcpProtocol.schemaDigest(FormalKnowledgeMcpProtocol.MODEL_SCHEMA),digest,approved));connectingAttempt=null;state="READY";lastError=null;
             }
-        }catch(Exception failure){candidate.close();tools=List.of();if(!closed.get()){state="UNAVAILABLE";lastError=classify(failure).code();}throw classify(failure);}
+        }catch(Exception failure){candidate.close();failConnecting(attempt,classify(failure));throw classify(failure);}
     }
+    /** Only this still-pending handshake may publish failure; a later READY/CLOSED state wins. */
+    private void failConnecting(Object attempt,Failure failure){synchronized(lifecycle){
+        if(!closed.get()&&connectingAttempt==attempt){connectingAttempt=null;tools=List.of();state="UNAVAILABLE";lastError=failure.code();}
+    }}
     private <T>T await(CompletableFuture<T> pending,long end,BooleanSupplier cancelled)throws Exception{
         while(true){check(end,cancelled);try{return pending.get(Math.min(25,Math.max(1,remainingMillis(end))),TimeUnit.MILLISECONDS);}
             catch(TimeoutException polling){/* Entire RPC shares the caller's deadline. */}
@@ -174,11 +182,11 @@ public final class FormalKnowledgeMcpClient implements AutoCloseable {
         try{return task.call();}catch(RuntimeException failure){
             var classified=classify(failure);
             if(Set.of("MCP_NETWORK_FAILURE","MCP_PROTOCOL_FAILURE","MCP_SCHEMA_CHANGED","MCP_DEADLINE_EXCEEDED","MCP_CANCELLED").contains(classified.code())){
-                discard();if(!closed.get()){state="UNAVAILABLE";lastError=classified.code();}
+                synchronized(lifecycle){discard();if(!closed.get()){state="UNAVAILABLE";lastError=classified.code();}}
             }throw classified;
         }finally{exchange.unlock();}
     }
-    private void discard(){var previous=session;session=null;sessionRequestTimeoutMillis=0;tools=List.of();if(previous!=null)previous.close();}
+    private void discard(){synchronized(lifecycle){var previous=session;connectingAttempt=null;session=null;sessionRequestTimeoutMillis=0;tools=List.of();if(previous!=null)previous.close();}}
     private void check(long end,BooleanSupplier cancelled){
         if(closed.get())throw new Failure("MCP_CLOSED");
         if(Thread.currentThread().isInterrupted()||cancelled!=null&&cancelled.getAsBoolean())throw new Failure("MCP_CANCELLED");

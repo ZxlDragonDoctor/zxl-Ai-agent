@@ -1,0 +1,13 @@
+# 第27课补充：连接状态与管理权限
+
+尚未连接不是服务故障。原正式客户端初始UNAVAILABLE/NOT_DISCOVERED，页面因此误报不可用；实际维护员刷新返回READY及1个只读工具，员工刷新返回403 ACTION_DENIED，见lesson27-mcp-2026-11-30原始截图/响应。修复将初态改NEW，读取status不建立连接；真正发现失败仍UNAVAILABLE，close仍CLOSED。
+
+发现请求的总截止可能先于工作线程清理返回，曾复现调用失败后状态仍CONNECTING。每次连接使用独立attempt身份，在lifecycle锁内只允许当前未完成尝试发布失败；成功安装会话后清除attempt，旧调用迟到错误不能覆盖新READY或CLOSED。交换锁仍串行化实际协议交互，未加入自动重连或无限重试。
+
+SkillPanel与McpToolsPanel均提供只读刷新状态，只有显式演示模式或正式已登录知识维护员显示重新发现；方法内部也检查角色，未知身份不开放管理操作。员工业务调用仍按当前权限发现工具。后端knowledge.manage校验保留，隐藏按钮不是授权机制。
+
+父独立运行初版4类后端19项全部通过，前端知识51项通过，0失败/错误/跳过；后端使用真实本地SSE与受控授权夹具，不是供应商或真实PG验收。新增refresh迟到错误场景的最终数量与页面验收将另行记录。
+
+源码范围为FormalKnowledgeMcpClient/FormalMcpStatusTest、两面板与mcpPresentation角色helper及测试。工作区auth.ts/i18n等用户未提交改动不属于本次提交。线上当前仍是3be5988后端与b56d7f7前端，本修复不能因Git提交就称为已上线。
+
+补齐旧refresh caller迟到失败的READY/CLOSED两例后，最终4类回归21项通过，0失败/错误/跳过（target/lesson27-mcp-refresh-final.log）。父任务另已执行前端知识51项通过。页面验收及本修复生产发布仍待单列。
