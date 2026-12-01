@@ -37,3 +37,9 @@ PG 连接仅允许专用 `lesson10_temporal` 数据库，使用 `lesson10_demo` 
 ## 固定历史与版本升级补验
 
 新增固定旧历史、getVersion分支和新校验Activity，父独立verify22项通过（0失败/错误/跳过）；真实PG取消竞争证明已提交工单不回滚，写前零写仅是显式夹具守卫，不是供应商取消保证。[版本知识](10-history-versioning.md)与[真实Worker升级](../images/lesson10-versioning-2026-11-29/README.md)分别记录。旧等待流程升级后保持Draft/Create，新流程执行ReviewDraft并记录Version；PG各1单。早期未覆盖说明为当时状态，固定旧历史/该特定顺序升级现已补验，多版本混合路由和精确提交后杀Worker仍未覆盖。
+
+## 2026-12-02：提交后进程中断补验
+
+上文“精确提交后杀 Worker 未覆盖”是此前状态。本批使用独立队列和默认关闭的观察钩子，先独立确认 PG 已提交，再结束核对过身份的自有 Worker；同队列恢复后，原 Workflow 的 Create 第二次尝试读回原回执，原 operationId 和截止时间不变，PG 仅一张工单。父任务独立复核历史、回执、PG 计数，并重新运行完整模块：26 项通过，0 失败/错误/跳过。
+
+实现和边界见[提交后恢复](10-postcommit-worker-recovery.md)，普通 Chrome 的真实原流程 Timeline → Event History → 刷新见[截图验收](../images/lesson10-postcommit-2026-12-02/README.md)。本批不覆盖多版本混合领取、任意外部副作用、生产审批或本课 PG 服务器停机，不能据此声称整课所有场景已通过。

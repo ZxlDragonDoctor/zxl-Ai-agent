@@ -85,7 +85,9 @@ mvn -f lesson10-temporal/pom.xml exec:java -Dexec.mainClass=com.zxl.lesson10.Dem
 
 ## 持续集成
 
-独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求五个测试类齐全、至少22项且零失败/错误/跳过。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。新增流水线本地YAML及报告门禁检查已通过，云端结论以实际运行记录为准。
+提交 PG 后终止 Worker、恢复原 Workflow 并取回原回执的独立演练，见[提交后故障恢复](../docs/learning/10-postcommit-worker-recovery.md)。显式故障注入要求以本模块目录作为工作目录；默认不开启，也不改变原任务队列。
+
+独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求七个测试类齐全、至少26项且零失败/错误/跳过，包括提交后观察与默认关闭测试。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。流水线本地报告门禁已执行，云端结论以实际运行记录为准。
 
 ## Chrome 158+ 教学UI兼容
 

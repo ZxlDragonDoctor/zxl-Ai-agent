@@ -1,0 +1,41 @@
+{
+  "deadlineAt": 1796142518929,
+  "workflowId": "lesson10-postcommit-bb13ae14-4ad5-441c-942c-610c1d3277ac",
+  "ticketId": "d7a67e8d-cc9e-4567-ba8e-39b7d3b31be7",
+  "target": "127.0.0.1:17333",
+  "namespace": "lesson10-demo",
+  "workerBefore": 37460,
+  "jarSha256": "719ca33def416a41b2c06b0d185b887c0900573a50ce2b0d35f495ee99519583",
+  "result": "SUCCEEDED",
+  "committedBeforeKill": 1,
+  "workerAfter": 10844,
+  "operationId": "postcommit-bb13ae14-4ad5-441c-942c-610c1d3277ac",
+  "taskQueue": "postcommit-lab-b0604523-bd7b-4a61-ab4c-96141ab4ddfa",
+  "ticketsAfterRecovery": 1,
+  "oldWorker12456Preserved": true,
+  "sourceBaseCommit": "5788c23097353f9a3b2679c5138a9ec352eae8e0",
+  "sourceScope": "Module working-tree candidate pending review/commit; exact built module JAR checksum above. Not a claim that base commit includes new hook.",
+  "observedAtUtc": "2026-12-01T16:27:30.905705+00:00",
+  "workflowRunId": "01a2326d-1ccc-7629-9413-971e363bfc40",
+  "businessPG": {
+    "tickets": 1,
+    "operations": 1,
+    "ticketId": "d7a67e8d-cc9e-4567-ba8e-39b7d3b31be7",
+    "fingerprint": "d7c68026ae765f3f2867334aca4a7b1ee837c1f7c707f55172f8cbc2a700188f"
+  },
+  "createScheduleEvents": 1,
+  "recoveredActivityAttempt": 2,
+  "priorActivityFailure": "TIMEOUT_TYPE_START_TO_CLOSE",
+  "receiptReplayed": true,
+  "sameOriginalDeadline": true,
+  "sameOriginalWorkflowRun": true,
+  "commitMarkerAndPgMatch": true,
+  "noCreateCompletionAfterKill": true,
+  "historyEventCountBeforeRecovery": 23,
+  "historyEventCountAfterRecovery": 29,
+  "privateHistorySha256": {
+    "history-after-kill.json": "94b99372e075b5dba5e9ffb3e5c1a52cf95179957e2a8e347cb2cc004f7fd5df",
+    "history-after-recovery.json": "bafc987e287ff537e6be6ecd508ae0359d7b7e0d2e419bf2d3a28f9275f1b5c7"
+  },
+  "scope": "Actual persistent CLI service at 17333 / lesson10-demo and real PG. Killed only own marked JAR Worker37460; existing Worker12456 and server untouched. Synthetic operation/receipt only; raw histories remain ignored because worker identities contain machine/PID metadata. Recovery used the same workflow run and deadline, retry attempt2 read original PG receipt; not rollback, exactly-once arbitrary effects, production approval, real model or server restart proof."
+}
