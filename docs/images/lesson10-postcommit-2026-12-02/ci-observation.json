@@ -1,0 +1,11 @@
+{
+  "commit": "d0934e221d71f62b9d0f683e63c2c8119ef49414",
+  "workflow": "Lesson 10 Temporal and PostgreSQL",
+  "runId": 46693545827,
+  "jobId": 142807199793,
+  "url": "https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/46693545827",
+  "conclusion": "success",
+  "jobLogTests": {"tests": 26, "failures": 0, "errors": 0, "skipped": 0},
+  "coverageGate": "success",
+  "scope": "GitHub-hosted standalone Temporal test environment plus real PostgreSQL; not the local persistent-service Worker-kill or browser acceptance. The latter has separate evidence."
+}

@@ -20,3 +20,5 @@
 | 恢复全部关系，切换英文 | 英文恢复边界与来源入口可读 | [英文](07-learning-en-2d.png) |
 
 图谱截图使用工作区构建的本地预览，仅支持本批图谱内容验收，不能外推其他未提交前端改动或线上已更新。模块源码已单独提交；真实实验 JAR 是此前工作区候选，二者证据身份不混淆。
+
+提交 d0934e2 的[云端独立模块流水线](https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/46693545827)已完成 success；实际 job 日志确认 26 项、0 失败/错误/跳过，七类报告门禁通过，记录见 [ci-observation.json](ci-observation.json)。该云端检查不执行本地持久服务的杀进程和浏览器流程，两者证据分开。
