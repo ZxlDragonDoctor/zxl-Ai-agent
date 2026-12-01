@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "45a6f6a",
+  "thinkingEnabled": false,
+  "pgTicketCounts": [
+    {
+      "stage": "saved draft before proposal",
+      "tickets": 0
+    },
+    {
+      "stage": "proposal pending",
+      "tickets": 0
+    },
+    {
+      "stage": "approved before execution",
+      "tickets": 0
+    },
+    {
+      "stage": "created",
+      "tickets": 1
+    },
+    {
+      "stage": "receipt replay",
+      "tickets": 1
+    }
+  ],
+  "tenantLabel": "b",
+  "conversationId": "de3b31c7-2b27-4e09-829c-31bc2224d303",
+  "runId": "94113a9e-e21d-4f35-91cb-cd5b05feea01",
+  "proposalId": "94113a9e-e21d-4f35-91cb-cd5b05feea01",
+  "ticketId": "T-69b8ffbd-d75d-44ad-948a-d9ad29221689",
+  "crossTenantInspect": {
+    "http": 404,
+    "code": "APPROVAL_NOT_FOUND"
+  },
+  "stages": [
+    "stored real v5 draft",
+    "PENDING proposal",
+    "cross-tenant read denied",
+    "independent reviewer inspected",
+    "APPROVED",
+    "ticket created",
+    "same receipt replay"
+  ],
+  "receiptReplayMatches": true,
+  "scope": "Native fixed 45a6f6a candidate, real model/HTTP embedding/MCP/PG. Only tenant B v5 success; A v5 failed after answer stage with root code unresolved, and old timeouts remain retained. Not a dual-tenant full pass."
+}

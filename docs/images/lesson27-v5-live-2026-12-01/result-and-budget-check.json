@@ -1,0 +1,12 @@
+{
+  "failedRun": "38241f83-6801-4826-8471-930335efe03b",
+  "failedSkillStatus": "FAILED",
+  "failedRunChargedUsage": 991,
+  "failedCallsSettled": 2,
+  "failedRunReserved": 0,
+  "bCitesOwnPgChunk": true,
+  "bVerifiedHitOwnRevision": true,
+  "bDoesNotUseOtherTenantRevision": true,
+  "oldBudgetAccountsUnchanged": true,
+  "scope": "Read-only post-run PG and saved answer comparison. Failed business validation still incurs known model usage. Supplier usage is not an independent billing statement; no root cause for A asserted."
+}
