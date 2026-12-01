@@ -21,7 +21,7 @@
 | 7 | 截止、取消与容量 | 已实现共享截止/协作取消/资源所有权；受控测试不等于生产压测 | [实现](07-implementation.md) |
 | 8 | 重试与业务幂等 | 已实现单 JVM 工单实验；未开放 Agent 审批写入 | [实现](08-implementation.md) |
 | 9 | 持久化与故障恢复 | 独立持久工单实验已实现；原多 Agent DAG 未迁移跨进程恢复 | [实现](09-implementation.md) |
-| 10 | Temporal 工作流对照 | 独立Temporal模块已实现，22项测试通过；真实持久服务/Worker重启与信号恢复、PG单工单已有证据。旧UI的CSP白屏已用固定独立UI2.58.1复验修复；固定旧历史/getVersion及真实顺序Worker升级已补验；多版本混合领取等仍待验收 | [实现](10-implementation.md) · [真实恢复](../images/lesson10-temporal-2026-11-29/README.md) |
+| 10 | Temporal 工作流对照 | 独立Temporal模块已实现，26项测试通过；真实持久服务/Worker重启与信号恢复、PG单工单已有证据。旧UI的CSP白屏已用固定独立UI2.58.1复验修复；固定旧历史/getVersion及真实顺序Worker升级已补验；已补精确提交后杀自有Worker并恢复，原run/operation/deadline不变、attempt2原回执、PG仅1单；多版本混合领取等仍待验收 | [提交后恢复](10-postcommit-worker-recovery.md) · [实现](10-implementation.md) · [真实恢复](../images/lesson10-temporal-2026-11-29/README.md) |
 | 11 | 上下文预算与裁剪 | 已实现初始预算、完整工具轮次和可追溯原文摘录 | [实现](11-implementation.md) |
 | 12 | PG 知识接入与增量索引 | 独立 PostgreSQL + pgvector 主线已实现；迁移/事务/并发/检索/重启分项记录 | [实现](12-implementation.md) |
 | 13 | 检索、混合召回与重排 | 已实现，专项/真实 PG/22 题/页面证据；非 BM25、无 ANN 生产主张 | [实现](13-implementation.md) |
@@ -45,6 +45,6 @@
 
 第十六课已交付。第十七课已补正式事实记忆页面和两类业务的撤权竞争测试，见[记忆与撤权导读](17-memory-and-skill-revocation.md)。Skill v3 已通过真实引用隔离、越权请求的只读边界和独立浏览器并发查询，带计时的单次复跑曾超时。[真实 Skill 验收与诊断](17-skill-live-diagnostics.md)
 
-在途撤权已用真实 Skill 链路验证，历史记录会及时关闭为固定失败终态。正式链路已验证提交前 PostgreSQL 断连拒绝、恢复原会话及另一次新请求完成，保留恢复后首次模型超时的记录。第十课已补真实Temporal服务/Worker及恢复，UI兼容已有固定新版镜像和正常Chrome证据，历史版本演进仍待补齐。[撤权后的运行收尾](17-rejected-run-terminal.md) · [断连与恢复](17-pg-connection-recovery.md)
+在途撤权已用真实 Skill 链路验证，历史记录会及时关闭为固定失败终态。正式链路已验证提交前 PostgreSQL 断连拒绝、恢复原会话及另一次新请求完成，保留恢复后首次模型超时的记录。第十课已补真实Temporal服务/Worker及恢复，UI兼容已有固定新版镜像和正常Chrome证据，固定旧历史/顺序版本演进与提交后自有Worker中断恢复已补验，多版本混合领取仍未覆盖。[撤权后的运行收尾](17-rejected-run-terminal.md) · [断连与恢复](17-pg-connection-recovery.md)
 
 每课的实现记录保存实际测试数量、命令、失败/跳过、模型及数据版本、截图和边界。最新总回归以当批验收记录为准，不能把历史测试数量相加为当前全部通过，也不能将一次模型成功外推为普遍质量保证。

@@ -1,0 +1,10 @@
+{
+  "uiVersion": "2.58.1",
+  "bypassCSP": false,
+  "pageErrors": [],
+  "steps": [
+    "recovered run list→timeline→event history→reload"
+  ],
+  "passed": true,
+  "scope": "Pinned normal Chrome local UI; not all UI controls, mixed-version workers or production rollout"
+}

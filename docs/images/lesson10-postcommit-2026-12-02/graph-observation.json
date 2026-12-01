@@ -1,0 +1,11 @@
+{
+  "scope": "Local learning preview built from worktree; screenshots cover only graph changes, not unrelated frontend files or online deployment.",
+  "steps": [
+    "lesson10 3D reader and new evidence path",
+    "2D lesson/stage filters",
+    "reset filters, prerequisite relation and two hops",
+    "reset relations, English reader"
+  ],
+  "passed": true,
+  "personalProgressUntouched": true
+}
