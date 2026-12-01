@@ -1,0 +1,37 @@
+{
+  "publicUrl": "https://www.zxldragon.fun",
+  "backendCommit": "8fb95a7",
+  "frontendCommit": "5788c23",
+  "graphZhEn2d3d": true,
+  "records": [
+    {
+      "role": "employee",
+      "type": "it-ticket-skill",
+      "statusBefore": "NEW",
+      "readStatus200": true,
+      "rediscoveryButton": false
+    },
+    {
+      "role": "employee",
+      "type": "mcp-research",
+      "statusBefore": "NEW",
+      "readStatus200": true,
+      "rediscoveryButton": false
+    },
+    {
+      "role": "knowledge-maintainer",
+      "type": "it-ticket-skill",
+      "statusBefore": "NEW",
+      "readStatus200": true,
+      "rediscoveryButton": true
+    },
+    {
+      "role": "knowledge-maintainer",
+      "type": "mcp-research",
+      "statusBefore": "READY",
+      "readStatus200": true,
+      "rediscoveryButton": true
+    }
+  ],
+  "scope": "Real public HTTPS login, graph and MCP status/discovery. No model call or ticket publication. Personal learning state untouched."
+}

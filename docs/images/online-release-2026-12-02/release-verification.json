@@ -1,0 +1,17 @@
+{
+  "phase": "deployed",
+  "manifest": {
+    "backendCommit": "8fb95a7",
+    "frontendCommit": "5788c23",
+    "jarSha256": "d7cfcc0c29c6d387e47f3bfe00fb7e435c43ee34a003d810128ca5a78777a219",
+    "indexSha256": "d6f93e9165fcf4aca8727edd24152da899249028bfe021e8eabf4e342c60a6ce"
+  },
+  "databaseBackup": true,
+  "conversationBackup": true,
+  "oldContainersRetained": true,
+  "verifiedRunningRoles": 3,
+  "sha256Matches": true,
+  "publicHttpsHealthAndIndex": true,
+  "mainStartupLog": true,
+  "backupVerified": true
+}

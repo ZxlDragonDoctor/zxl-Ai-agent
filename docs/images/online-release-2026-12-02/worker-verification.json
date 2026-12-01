@@ -1,0 +1,7 @@
+{
+  "authenticatedKnowledgeStatus": 200,
+  "authenticatedDocumentList": 200,
+  "storage": "PostgreSQL + pgvector",
+  "dimensions": 1024,
+  "scope": "Real worker/PG read only; no import, embedding or model generation."
+}
