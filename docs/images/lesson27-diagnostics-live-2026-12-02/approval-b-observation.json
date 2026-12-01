@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "8fb95a7",
+  "frontendCommit": "45a6f6a",
+  "thinkingEnabled": false,
+  "pgTicketCounts": [
+    {
+      "stage": "saved draft before proposal",
+      "tickets": 0
+    },
+    {
+      "stage": "proposal pending",
+      "tickets": 0
+    },
+    {
+      "stage": "approved before execution",
+      "tickets": 0
+    },
+    {
+      "stage": "created",
+      "tickets": 1
+    },
+    {
+      "stage": "receipt replay",
+      "tickets": 1
+    }
+  ],
+  "tenantLabel": "b",
+  "conversationId": "698b51b4-320b-426f-965b-067f8e0f9667",
+  "runId": "f3583efe-c65c-4ce4-bcd1-27d66ac5679c",
+  "proposalId": "f3583efe-c65c-4ce4-bcd1-27d66ac5679c",
+  "ticketId": "T-e628082a-87ef-418a-a159-e00550808954",
+  "crossTenantInspect": {
+    "http": 404,
+    "code": "APPROVAL_NOT_FOUND"
+  },
+  "stages": [
+    "stored real v5 draft",
+    "PENDING proposal",
+    "cross-tenant read denied",
+    "independent reviewer inspected",
+    "APPROVED",
+    "ticket created",
+    "same receipt replay"
+  ],
+  "receiptReplayMatches": true,
+  "scope": "Fixed diagnostic backend8fb/frontend45, current tenant v5 real model draft, approval checkpoint 0/0/0/1/1. Historical failures retained. Not a complete lesson27 matrix pass."
+}

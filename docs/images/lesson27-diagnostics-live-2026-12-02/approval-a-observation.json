@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "8fb95a7",
+  "frontendCommit": "45a6f6a",
+  "thinkingEnabled": false,
+  "pgTicketCounts": [
+    {
+      "stage": "original pending proposal before review",
+      "tickets": 0
+    },
+    {
+      "stage": "approved before execution",
+      "tickets": 0
+    },
+    {
+      "stage": "created",
+      "tickets": 1
+    },
+    {
+      "stage": "receipt replay",
+      "tickets": 1
+    }
+  ],
+  "tenantLabel": "a",
+  "conversationId": "6e857385-5428-4afe-9cd6-9b8ac7a0ff23",
+  "runId": "0ced2dd6-5787-47ac-9605-9f71bd57b65c",
+  "proposalId": "0ced2dd6-5787-47ac-9605-9f71bd57b65c",
+  "ticketId": "T-48394c31-fe5a-4389-9a8e-f3a51c922e7f",
+  "crossTenantInspect": {
+    "http": 404,
+    "code": "APPROVAL_NOT_FOUND"
+  },
+  "stages": [
+    "stored real v5 draft",
+    "PENDING proposal",
+    "cross-tenant read denied",
+    "independent reviewer inspected",
+    "APPROVED",
+    "ticket created",
+    "same receipt replay"
+  ],
+  "receiptReplayMatches": true,
+  "scope": "Fixed diagnostic backend8fb/frontend45, tenant A v5 real model draft; original first attempt verified saved draft0 and pending0, then wrong reviewer mapped to B returned404. Resume uses same pending proposal with counts0/0/1/1. Historical failures retained. Not a complete lesson27 matrix pass."
+}
