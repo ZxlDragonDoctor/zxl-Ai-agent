@@ -13,6 +13,61 @@ import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.*;
 
 class FormalSkillTest {
+    private static final String PRIVATE_FAILURE = "synthetic-private-provider-body-and-credential";
+    @Test void reviewedResearchDiagnosticsRetainOnlyFixedCodeAndNeutralFailure() {
+        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        for(String code:List.of("RESEARCH_MISSING_CITATION","RESEARCH_INVALID_CITATION","RESEARCH_INVALID_ANSWER",
+                "RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH","RESEARCH_EVIDENCE_CHANGED","RESEARCH_EVIDENCE_REJECTED",
+                "RESEARCH_INVALID_EVIDENCE","RESEARCH_MODEL_INPUT_LIMIT","RESEARCH_RESPONSE_LIMIT","RESEARCH_MODEL_FAILED",
+                "RESEARCH_MODEL_AUTH_FAILED","RESEARCH_MODEL_RATE_LIMITED","RESEARCH_MODEL_SERVICE_UNAVAILABLE",
+                "RESEARCH_MODEL_HTTP_FAILED","RESEARCH_MODEL_NETWORK_UNAVAILABLE","RESEARCH_REMOTE_FAILURE",
+                "RESEARCH_EXPECTS_ONE_TOOL_SELECTION","RESEARCH_UNEXPECTED_SECOND_TOOL","RESEARCH_INVALID_REQUEST")) {
+            doThrow(new IllegalStateException(code,new IllegalStateException(PRIVATE_FAILURE))).when(research).runWithAuthorizedPublisher(anyString(),any(),any(),any());
+            var events=new ArrayList<AgentExecutionEvent>();var result=run(runner,"v5","SSO-401 login failed",events);
+            assertNeutralDiagnostic(result,events,code);
+        }
+    }
+    @Test void onlyReviewedTypedMcpDiagnosticsArePublished() {
+        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        for(String code:List.of("MCP_NETWORK_FAILURE","MCP_PROTOCOL_FAILURE","MCP_SCHEMA_CHANGED","MCP_INVALID_RESPONSE","MCP_CLOSED","MCP_INVALID_ARGUMENT","MCP_NOT_AUTHORIZED")) {
+            for(RuntimeException failure:List.of(new com.zxl.zxlaiagent.knowledge.mcp.FormalKnowledgeMcpClient.Failure(code),
+                    new com.zxl.zxlaiagent.knowledge.mcp.KnowledgeMcpClient.Failure(code))) {
+                doThrow(failure).when(research).runWithAuthorizedPublisher(anyString(),any(),any(),any());
+                var events=new ArrayList<AgentExecutionEvent>();assertNeutralDiagnostic(run(runner,"v5","SSO-401 login failed",events),events,code);
+            }
+        }
+    }
+    @Test void unknownRawAndWrappedFailuresNeverExposeProviderPayloadsOrBorrowCauseCodes() {
+        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        for(RuntimeException failure:List.of(new IllegalStateException(PRIVATE_FAILURE),
+                new IllegalStateException("RESEARCH_MISSING_CITATION "+PRIVATE_FAILURE),
+                new IllegalStateException(PRIVATE_FAILURE,new IllegalStateException("RESEARCH_MISSING_CITATION")),
+                new IllegalStateException("MCP_NETWORK_FAILURE"),new IllegalStateException((String)null),
+                new com.zxl.zxlaiagent.knowledge.mcp.FormalKnowledgeMcpClient.Failure("MCP_NETWORK_FAILURE "+PRIVATE_FAILURE),
+                new com.zxl.zxlaiagent.knowledge.mcp.KnowledgeMcpClient.Failure(PRIVATE_FAILURE))) {
+            doThrow(failure).when(research).runWithAuthorizedPublisher(anyString(),any(),any(),any());
+            var events=new ArrayList<AgentExecutionEvent>();assertNeutralDiagnostic(run(runner,"v5","SSO-401 login failed",events),events,"SKILL_EXECUTION_FAILED");
+        }
+    }
+    @Test void citationFailureAfterLookupRetainsVerifyStepWithoutPublishingAdviceOrDraft() {
+        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        doAnswer(invocation->{
+            java.util.function.Consumer<AgentExecutionEvent> publisher=invocation.getArgument(3);
+            publisher.accept(AgentExecutionEvent.of("TOOL_COMPLETED",1,
+                    com.zxl.zxlaiagent.tools.support.ToolResults.json(com.zxl.zxlaiagent.tools.model.ToolResult.ok("fixture",Map.of("hits",List.of(Map.of("chunkId","fixture"))))),"completed"));
+            throw new IllegalStateException("RESEARCH_MISSING_CITATION",new IllegalStateException(PRIVATE_FAILURE));
+        }).when(research).runWithAuthorizedPublisher(anyString(),any(),any(),any());
+        var events=new ArrayList<AgentExecutionEvent>();var result=run(runner,"v5","SSO-401 login failed",events);
+        assertNeutralDiagnostic(result,events,"RESEARCH_MISSING_CITATION");
+        assertTrue(result.steps().stream().anyMatch(s->s.step().equals("VERIFY_ADVISE")&&s.status().equals("FAILED")&&s.code().equals("RESEARCH_MISSING_CITATION")));
+    }
+    private static void assertNeutralDiagnostic(SkillRunner.Result result,List<AgentExecutionEvent> events,String code) {
+        assertEquals(SkillRunner.Status.FAILED,result.status());assertEquals(code,result.code());assertNull(result.draft());
+        assertFalse(result.advice().contains(PRIVATE_FAILURE));assertFalse(events.toString().contains(PRIVATE_FAILURE));
+        var terminals=events.stream().filter(e->e.type().equals("SKILL_TERMINAL")).toList();assertEquals(1,terminals.size());
+        var parsed=assertDoesNotThrow(()->new com.fasterxml.jackson.databind.ObjectMapper().readTree(terminals.get(0).content()));
+        assertEquals(code,parsed.path("code").asText());assertTrue(parsed.path("draft").isNull());assertEquals(result.advice(),parsed.path("advice").asText());
+    }
     private final ActorRef actor = new ActorRef("subject", "tenant", "session", 1);
     private final ScopedResearchFactory factory = mock(ScopedResearchFactory.class);
     private final AuthorizationService authorization = mock(AuthorizationService.class);

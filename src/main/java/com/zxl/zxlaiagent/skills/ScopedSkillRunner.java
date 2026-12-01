@@ -67,7 +67,7 @@ public final class ScopedSkillRunner {
             return trace.finish(snapshot,SkillRunner.Status.SUCCEEDED,advice,draft,"OK");
         }catch(SecurityFailure denied){throw denied;}
         catch(RuntimeException failure){
-            var status=classify(failure);String code=switch(status){case CANCELLED->"SKILL_CANCELLED";case TIMED_OUT->"SKILL_DEADLINE";case CAPACITY->"SKILL_CAPACITY";default->"SKILL_EXECUTION_FAILED";};
+            var status=classify(failure);String code=switch(status){case CANCELLED->"SKILL_CANCELLED";case TIMED_OUT->"SKILL_DEADLINE";case CAPACITY->"SKILL_CAPACITY";default->safeFailureCode(failure);};
             return trace.failNeutral(snapshot,status,code);
         }finally{admission.release();}
     }
@@ -80,6 +80,21 @@ public final class ScopedSkillRunner {
         if(Set.of("SKILL_DEADLINE","RESEARCH_DEADLINE","MCP_DEADLINE_EXCEEDED").contains(code==null?"":code))return SkillRunner.Status.TIMED_OUT;
         if(Set.of("RESEARCH_CAPACITY","MCP_CAPACITY").contains(code==null?"":code))return SkillRunner.Status.CAPACITY;
         return SkillRunner.Status.FAILED;
+    }
+    /** Exact reviewed labels only, following SkillRunner.safeCode; never inspect causes or publish exception text. */
+    private static String safeFailureCode(RuntimeException failure){
+        String mcp=failure instanceof com.zxl.zxlaiagent.knowledge.mcp.FormalKnowledgeMcpClient.Failure formal?formal.code()
+                :failure instanceof com.zxl.zxlaiagent.knowledge.mcp.KnowledgeMcpClient.Failure legacy?legacy.code():null;
+        if(mcp!=null)return Set.of("MCP_NETWORK_FAILURE","MCP_PROTOCOL_FAILURE","MCP_SCHEMA_CHANGED",
+                "MCP_INVALID_RESPONSE","MCP_CLOSED","MCP_INVALID_ARGUMENT","MCP_NOT_AUTHORIZED").contains(mcp)?mcp:"SKILL_EXECUTION_FAILED";
+        String message=failure.getMessage();
+        return message!=null&&Set.of("RESEARCH_EXPECTS_ONE_TOOL_SELECTION","RESEARCH_UNEXPECTED_SECOND_TOOL",
+                "RESEARCH_INVALID_ANSWER","RESEARCH_MISSING_CITATION","RESEARCH_INVALID_CITATION",
+                "RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH","RESEARCH_EVIDENCE_CHANGED","RESEARCH_EVIDENCE_REJECTED",
+                "RESEARCH_INVALID_EVIDENCE","RESEARCH_MODEL_INPUT_LIMIT","RESEARCH_RESPONSE_LIMIT","RESEARCH_MODEL_FAILED",
+                "RESEARCH_MODEL_AUTH_FAILED","RESEARCH_MODEL_RATE_LIMITED","RESEARCH_MODEL_SERVICE_UNAVAILABLE",
+                "RESEARCH_MODEL_HTTP_FAILED","RESEARCH_MODEL_NETWORK_UNAVAILABLE","RESEARCH_REMOTE_FAILURE",
+                "RESEARCH_INVALID_REQUEST").contains(message)?message:"SKILL_EXECUTION_FAILED";
     }
     private static void check(long end,BooleanSupplier cancelled){if(Thread.currentThread().isInterrupted()||cancelled.getAsBoolean())throw new CancellationException("SKILL_CANCELLED");if(System.nanoTime()>=end)throw new IllegalStateException("SKILL_DEADLINE");}
     private static Duration remaining(long end,BooleanSupplier cancelled){check(end,cancelled);return Duration.ofNanos(Math.max(1,end-System.nanoTime()));}
