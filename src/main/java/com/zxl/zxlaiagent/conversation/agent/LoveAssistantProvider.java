@@ -9,6 +9,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class LoveAssistantProvider implements ConversationAgentProvider {
     private final DashScopeAgentStreamer streamer;
+    private com.zxl.zxlaiagent.usage.ScopedModelBudgetFactory modelBudgets;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setModelBudgets(com.zxl.zxlaiagent.usage.ScopedModelBudgetFactory budgets) {
+        this.modelBudgets = java.util.Objects.requireNonNull(budgets);
+    }
     public LoveAssistantProvider(DashScopeAgentStreamer streamer) { this.streamer = streamer; }
 
     @Override public AgentDefinition definition() {
@@ -36,6 +41,8 @@ public class LoveAssistantProvider implements ConversationAgentProvider {
     @Override public ToolCallAgent create(com.zxl.zxlaiagent.security.ActorRef actor, AgentRunOptions options) {
         if (actor == null) throw new com.zxl.zxlaiagent.security.SecurityFailure("UNAUTHENTICATED", 401);
         if (options != null && !options.isEmpty()) throw new IllegalArgumentException("AGENT_DOES_NOT_ACCEPT_SKILL_SELECTION");
-        return create();
+        var agent = create();
+        if (modelBudgets != null) agent.attachModelBudgets(modelBudgets, actor);
+        return agent;
     }
 }

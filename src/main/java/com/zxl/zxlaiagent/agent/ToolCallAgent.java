@@ -58,6 +58,17 @@ public class ToolCallAgent extends ReActAgent {
     private final ChatOptions chatOptions;
 
     private DashScopeAgentStreamer streamClient;
+    @lombok.Setter(lombok.AccessLevel.NONE)
+    private transient com.zxl.zxlaiagent.usage.ScopedModelBudgetFactory modelBudgets;
+    @lombok.Setter(lombok.AccessLevel.NONE)
+    private transient com.zxl.zxlaiagent.security.ActorRef budgetActor;
+
+    /** Only trusted Java providers bind accounting identity; run identity is assigned by the coordinator. */
+    public void attachModelBudgets(com.zxl.zxlaiagent.usage.ScopedModelBudgetFactory budgets,
+            com.zxl.zxlaiagent.security.ActorRef actor) {
+        this.modelBudgets = java.util.Objects.requireNonNull(budgets);
+        this.budgetActor = java.util.Objects.requireNonNull(actor);
+    }
 
     public ToolCallAgent(ToolCallback[] availableTools) {
         super();
@@ -85,10 +96,22 @@ public class ToolCallAgent extends ReActAgent {
         }
         Prompt prompt = new Prompt(messageList, chatOptions);
         try {
+            var accounting = modelBudgets;
+            boolean metered = accounting != null && accounting.enabled();
+            if (metered && (!hasOperationBoundary() || budgetActor == null || getRunId() == null))
+                throw new IllegalStateException("SCOPED_USAGE_CONTEXT_REQUIRED");
+            if (metered) java.util.UUID.fromString(getRunId());
             if (hasOperationBoundary() && streamClient == null)
                 throw new IllegalStateException("正式 Agent 必须使用带执行授权的模型通道");
             // 获取带工具选项的响应
-            ChatResponse chatResponse = hasOperationBoundary()
+            final String accountingRun = getRunId();
+            final var accountingActor = budgetActor;
+            ChatResponse chatResponse = metered
+                    ? streamClient.streamRouted(getSystemPrompt(), messageList, availableTools,
+                            (type, text) -> emitExecutionEvent(AgentExecutionEvent.of(type, getCurrentStep(), text, "running")),
+                            this::isStreamClosed, operationBoundary(),
+                            () -> accounting.call(accountingActor, accountingRun), accounting.router())
+                    : hasOperationBoundary()
                     ? streamClient.stream(getSystemPrompt(), messageList, availableTools,
                             (type, text) -> emitExecutionEvent(AgentExecutionEvent.of(type, getCurrentStep(), text, "running")),
                             this::isStreamClosed, operationBoundary())
