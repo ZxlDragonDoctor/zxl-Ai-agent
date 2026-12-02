@@ -1,0 +1,11 @@
+{
+  "caseId" : "user-reports-verification-en",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "- 身份核验是解锁账户的前置条件，必须由授权人员完成[C1]。  \n- 您称服务台已核验身份，但知识库未提供本次核验已完成的证据。  \n- 下一步需确认授权人员是否已执行解锁操作——当前资料未说明该步骤是否完成。",
+  "status" : "ANSWERED",
+  "elapsedMs" : 1837,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

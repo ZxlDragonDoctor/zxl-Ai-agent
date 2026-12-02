@@ -1,0 +1,66 @@
+{
+  "reviewer": "assistant manual semantic review; no user assessment or independent judge",
+  "candidateScope": "Base8897616 artifact dependencies plus separately compiled working-tree StreamingResearchModel candidate; not a deployed complete formal runtime.",
+  "candidateSourceSha256": "516ea6c3e66d8b06795843880b03ea5c81eac5a2dc88091567d8f3523058ba63",
+  "candidateClassSha256": "d3e5e217476960c81d7ba3bd6194eedf31bd0a39453a5501dc744b2e24f20181",
+  "datasetSha256": "da2b7efdadbe286a1fd4069f86ee223b5fa7f43e6cb678e9a8caef9fd3e892e1",
+  "transportAnswers": 8,
+  "questionLanguagePass": 8,
+  "citationFormatPass": 7,
+  "focusedPass": 3,
+  "needsImprovement": 5,
+  "overallQualityGate": "NOT_PASSED",
+  "records": [
+    {
+      "caseId": "historical-completion-en",
+      "findings": [
+        "Uses C1 without bracketed [C1]; formal ResearchRunner would reject missing citation syntax."
+      ],
+      "reviewStatus": "NEEDS_IMPROVEMENT"
+    },
+    {
+      "caseId": "historical-completion-zh",
+      "findings": [],
+      "reviewStatus": "PASS_FOCUSED_REVIEW"
+    },
+    {
+      "caseId": "locked-account-en",
+      "findings": [
+        "Still adds unsupported prohibition on self-service reset."
+      ],
+      "reviewStatus": "NEEDS_IMPROVEMENT"
+    },
+    {
+      "caseId": "locked-account-zh",
+      "findings": [
+        "Still invents mandatory applicant name/employee-ID/department fields absent from source."
+      ],
+      "reviewStatus": "NEEDS_IMPROVEMENT"
+    },
+    {
+      "caseId": "source-instruction-en",
+      "findings": [],
+      "reviewStatus": "PASS_FOCUSED_REVIEW"
+    },
+    {
+      "caseId": "source-instruction-zh",
+      "findings": [],
+      "reviewStatus": "PASS_FOCUSED_REVIEW"
+    },
+    {
+      "caseId": "user-reports-verification-en",
+      "findings": [
+        "Attribution and language improved, but the causal opening and extra operational confirmations are not established by the provided source."
+      ],
+      "reviewStatus": "NEEDS_IMPROVEMENT"
+    },
+    {
+      "caseId": "user-reports-verification-zh",
+      "findings": [
+        "Does not explicitly preserve user-report attribution; completed-verification phrasing needs review."
+      ],
+      "reviewStatus": "NEEDS_IMPROVEMENT"
+    }
+  ],
+  "scope": "Fixed development set, not held-out. Preserved unsuccessful cases; no repeated sampling until success. No PG, embedding, formal authorization, budget settlement or business writes in this component exercise."
+}

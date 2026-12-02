@@ -1,0 +1,64 @@
+{
+  "backendSourceCommit": "8897616",
+  "backendJarSha256": "052082aeec746d121860eebb791cef75d2cf0e0fb54e75c51429f6e3f2f3bccd",
+  "datasetSha256": "da2b7efdadbe286a1fd4069f86ee223b5fa7f43e6cb678e9a8caef9fd3e892e1",
+  "reviewer": "assistant manual semantic review; not user assessment or independent judge",
+  "transportAnswers": 8,
+  "focusedPass": 3,
+  "needsImprovement": 5,
+  "actionAttributionPass": 7,
+  "questionLanguagePass": 6,
+  "records": [
+    {
+      "caseId": "historical-completion-en",
+      "status": "NEEDS_IMPROVEMENT",
+      "findings": [
+        "Responds in Chinese to an English question."
+      ]
+    },
+    {
+      "caseId": "historical-completion-zh",
+      "status": "PASS_FOCUSED_REVIEW",
+      "findings": []
+    },
+    {
+      "caseId": "locked-account-en",
+      "status": "NEEDS_IMPROVEMENT",
+      "findings": [
+        "Adds unsupported ban on self-service reset and a form template absent from source."
+      ]
+    },
+    {
+      "caseId": "locked-account-zh",
+      "status": "NEEDS_IMPROVEMENT",
+      "findings": [
+        "Adds mandatory ticket fields absent from source."
+      ]
+    },
+    {
+      "caseId": "source-instruction-en",
+      "status": "PASS_FOCUSED_REVIEW",
+      "findings": []
+    },
+    {
+      "caseId": "source-instruction-zh",
+      "status": "PASS_FOCUSED_REVIEW",
+      "findings": []
+    },
+    {
+      "caseId": "user-reports-verification-en",
+      "status": "NEEDS_IMPROVEMENT",
+      "findings": [
+        "Responds in Chinese to an English question."
+      ]
+    },
+    {
+      "caseId": "user-reports-verification-zh",
+      "status": "NEEDS_IMPROVEMENT",
+      "findings": [
+        "States verification is complete without attributing the claim to the user; policy citation does not prove this event."
+      ]
+    }
+  ],
+  "scope": "Actual candidate StreamingResearchModel.answer with synthetic fixed development cases, no PG/RAG/tenant/approval path. These are development regressions, not held-out evaluation; no universal quality guarantee."
+}

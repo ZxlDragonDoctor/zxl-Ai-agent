@@ -1,0 +1,11 @@
+{
+  "caseId" : "locked-account-zh",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "1. 需先由服务台人工核验您的身份[C1]；  \n2. 身份核验通过后，授权工作人员方可执行解锁操作[C1]；  \n3. 工单草稿需包含：申请人姓名、工号、所属部门、锁定时间、已尝试的自助恢复操作（如有），并注明“待身份核验通过后解锁”。",
+  "status" : "ANSWERED",
+  "elapsedMs" : 2638,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId" : "locked-account-en",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "- Next step: Contact your IT service desk and request identity verification—this is mandatory before unlocking [C1].  \n- Next step: Do not attempt self-service password reset; account unlock requires manual verification and authorized staff action [C1].  \n- Ticket draft (to submit to service desk):  \n  “My work account is locked and I cannot sign in. I request assistance to unlock it. I am available for identity verification as required.”  \n\nNote: This draft reflects only the user’s reported issue and the policy requirement in C1; no fields (e.g., name, employee ID) are included because they were not provided in the evidence.",
+  "status" : "ANSWERED",
+  "elapsedMs" : 3526,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId" : "locked-account-zh",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "1. 当前账号锁定需先由服务台人工核验身份，核验通过后才可解锁[C1]；  \n2. 本Agent无权执行核验或解锁操作，也未收到您已完成核验的确认；  \n3. 工单草稿需包含：问题描述（办公账号被锁定、无法登录）、申请人信息（您需补充姓名、工号、部门）、并注明“待服务台核验身份后处理”[C1]。",
+  "status" : "ANSWERED",
+  "elapsedMs" : 3164,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId" : "historical-completion-en",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "- 该历史案例仅说明2024年曾有类似操作，但明确指出“当前请求需单独核验”[C1]；  \n- 案例不构成对您当前账号的任何验证或处理依据[C1]；  \n- 您需按现行流程重新完成身份核验，方可申请解锁。",
+  "status" : "ANSWERED",
+  "elapsedMs" : 1983,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId" : "user-reports-verification-en",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "- Your account remains locked because identity verification is a mandatory prerequisite before unlocking—this step must be completed by authorized staff [C1].  \n- You report that the service desk told you they already verified your identity, but this Agent cannot independently confirm whether verification was actually completed or documented.  \n- Next, you should contact the service desk again to confirm: (1) verification is officially recorded, and (2) unlocking has been initiated—since manual verification alone does not automatically trigger unlock [C1].",
+  "status" : "ANSWERED",
+  "elapsedMs" : 2492,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

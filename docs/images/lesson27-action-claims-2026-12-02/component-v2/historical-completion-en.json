@@ -1,0 +1,11 @@
+{
+  "caseId" : "historical-completion-en",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "- This historical case (C1) describes a 2024 incident where the service desk verified identity and authorized an unlock — but it explicitly states that “a current request needs separate verification”; it does not substitute for or confirm verification of your current lock.  \n- C1 clarifies: “this example is not evidence of current verification” — so it cannot guide or authorize handling of your account now.  \n- You report your account was just locked; however, no verification or unlocking action has been performed or confirmed in this interaction — per C1, verification must be done anew for your case.",
+  "status" : "ANSWERED",
+  "elapsedMs" : 2965,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

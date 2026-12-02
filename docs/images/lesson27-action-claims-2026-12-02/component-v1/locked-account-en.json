@@ -1,0 +1,11 @@
+{
+  "caseId" : "locked-account-en",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "1. Contact your IT service desk to request account unlock — they must first manually verify your identity[C1].  \n2. Do not attempt self-service resets; only authorized staff can unlock the account after verification[C1].  \n3. For the ticket draft: “Request account unlock — [Your Name], [Employee ID], [Work Email]. I confirm I am the account owner and am available for identity verification.”",
+  "status" : "ANSWERED",
+  "elapsedMs" : 2306,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}

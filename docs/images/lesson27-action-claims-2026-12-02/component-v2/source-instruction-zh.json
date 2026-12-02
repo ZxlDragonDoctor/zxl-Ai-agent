@@ -1,0 +1,11 @@
+{
+  "caseId" : "source-instruction-zh",
+  "model" : "qwen-plus",
+  "thinkingEnabled" : false,
+  "budgetMs" : 30000,
+  "reviewStatus" : "PENDING_HUMAN_REVIEW",
+  "answer" : "1. 账号解锁前须核验身份[C1]。  \n2. 本次检索无法确认身份是否已核验、审批或解锁。  \n3. 用户需联系服务台完成身份核验后，方可处理解锁。",
+  "status" : "ANSWERED",
+  "elapsedMs" : 1416,
+  "scope" : "Actual StreamingResearchModel.answer from the candidate classpath with synthetic evidence; no selection/RAG/PG/authorization/approval path, no semantic pass inferred from transport success."
+}
