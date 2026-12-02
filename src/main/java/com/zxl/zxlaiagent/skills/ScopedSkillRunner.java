@@ -39,7 +39,7 @@ public final class ScopedSkillRunner {
         check(end,cancelled);boundary.check(Phase.ENTRY);
         // This label describes the decision authority, never a fabricated current decision version.
         var snapshot=new SkillRunner.Snapshot(runId,definition,definition.sha256(),SkillDefinition.digest(definition.tools()),
-                "authenticated-skill-executor-v1","pg-current-per-phase; decisions in authorization_audit",System.currentTimeMillis());
+                "authenticated-skill-executor-v1","pg-current-per-phase; decisions in authorization_audit; adviceGate=support-judge-v3",System.currentTimeMillis());
         var trace=new Trace(boundary,authorizedPublisher,end,cancelled);
         trace.event(AgentExecutionEvent.of("SKILL_SELECTED",0,ToolResults.json(snapshot),"running"));
         if(!admission.tryAcquire())return trace.finish(snapshot,SkillRunner.Status.CAPACITY,"当前执行容量已满，请稍后重试。 / Skill capacity reached.",null,"SKILL_CAPACITY");
@@ -50,7 +50,7 @@ public final class ScopedSkillRunner {
                 return trace.finish(snapshot,SkillRunner.Status.NEEDS_INPUT,SkillInput.clarification(definition.version()),null,"SKILL_ERROR_CODE_REQUIRED");
             }
             trace.complete("CLARIFY","SUCCEEDED","OK");trace.running("LOOKUP");check(end,cancelled);boundary.check(Phase.DISCOVERY);
-            var runner=research.create(actor,runId,additional);
+            var runner=research.createForSkill(actor,runId,additional);
             String advice=runner.runWithAuthorizedPublisher(question,remaining(end,cancelled),cancelled,trace::researchEvent);
             check(end,cancelled);boundary.check(Phase.RESULT_PUBLISH);
             if(!trace.steps.containsKey("LOOKUP"))trace.complete("LOOKUP","SUCCEEDED","OK");
@@ -89,7 +89,7 @@ public final class ScopedSkillRunner {
                 "MCP_INVALID_RESPONSE","MCP_CLOSED","MCP_INVALID_ARGUMENT","MCP_NOT_AUTHORIZED").contains(mcp)?mcp:"SKILL_EXECUTION_FAILED";
         String message=failure.getMessage();
         return message!=null&&Set.of("RESEARCH_EXPECTS_ONE_TOOL_SELECTION","RESEARCH_UNEXPECTED_SECOND_TOOL",
-                "RESEARCH_INVALID_ANSWER","RESEARCH_MISSING_CITATION","RESEARCH_INVALID_CITATION",
+                "RESEARCH_UNSUPPORTED_ANSWER","RESEARCH_INVALID_JUDGE","RESEARCH_INVALID_ANSWER","RESEARCH_MISSING_CITATION","RESEARCH_INVALID_CITATION",
                 "RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH","RESEARCH_EVIDENCE_CHANGED","RESEARCH_EVIDENCE_REJECTED",
                 "RESEARCH_INVALID_EVIDENCE","RESEARCH_MODEL_INPUT_LIMIT","RESEARCH_RESPONSE_LIMIT","RESEARCH_MODEL_FAILED",
                 "RESEARCH_MODEL_AUTH_FAILED","RESEARCH_MODEL_RATE_LIMITED","RESEARCH_MODEL_SERVICE_UNAVAILABLE",

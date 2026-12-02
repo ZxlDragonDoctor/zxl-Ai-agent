@@ -66,7 +66,7 @@ class FormalSkillRevocationPgTest {
         actor = authentication.login(subject, "synthetic-password", tenant).actor().ref();
         authorization.registerResource(actor, new ResourceRef("conversation", conversationId));
         authorization.registerResource(actor, new ResourceRef("run", runId));
-        when(researchFactory.create(eq(actor), eq(runId), anyList())).thenReturn(research);
+        when(researchFactory.createForSkill(eq(actor), eq(runId), anyList())).thenReturn(research);
     }
 
     @AfterEach

@@ -45,7 +45,15 @@ public final class ScopedResearchFactory {
  }
  /** Package-only seam for deterministic boundary tests; production callers use the explicit permission list. */
  ResearchRunner create(ActorRef actor,OperationBoundary boundary){return build(actor,boundary,List.of(new AuthorizationService.Permission("agent.execute",null)),null);}
- private ResearchRunner build(ActorRef actor,OperationBoundary boundary,List<AuthorizationService.Permission> permissions,String runId){
+ public ResearchRunner createForSkill(ActorRef actor,String runId,List<AuthorizationService.Permission> additional){
+  Objects.requireNonNull(actor);if(runId==null||runId.isBlank())throw new IllegalArgumentException("Trusted run required");
+  if(additional==null||additional.size()>6||additional.stream().anyMatch(Objects::isNull))throw new IllegalArgumentException("Bounded Java permissions required");
+  var permissions=new ArrayList<AuthorizationService.Permission>();permissions.add(new AuthorizationService.Permission("agent.execute",null));permissions.addAll(additional);
+  var required=new ArrayList<>(permissions);required.add(new AuthorizationService.Permission("knowledge.read",null));
+  return build(actor,new ActorBoundary(authorization,actor,List.copyOf(required),runId),List.copyOf(permissions),runId,true);
+ }
+ private ResearchRunner build(ActorRef actor,OperationBoundary boundary,List<AuthorizationService.Permission> permissions,String runId){return build(actor,boundary,permissions,runId,false);}
+ private ResearchRunner build(ActorRef actor,OperationBoundary boundary,List<AuthorizationService.Permission> permissions,String runId,boolean skill){
   Objects.requireNonNull(actor);Objects.requireNonNull(boundary);
   ResearchRunner.Gateway gateway=new ResearchRunner.Gateway(){
    public List<ResearchRunner.Tool> discover(Duration budget,BooleanSupplier cancelled){
@@ -76,6 +84,7 @@ public final class ScopedResearchFactory {
    if(response.status()!=200)throw new SecurityFailure(response.status()==401||response.status()==403?"ACTION_DENIED":"RESOURCE_UNAVAILABLE",response.status()==401?401:response.status()==403?403:404);
    try{return json.readTree(response.body());}catch(java.io.IOException invalid){throw new IllegalStateException("EVIDENCE_GATEWAY_FAILED");}
   };
-  return ResearchRunner.authorized(gateway,budgets==null||!budgets.enabled()?new StreamingResearchModel(streamer,boundary):new StreamingResearchModel(streamer,boundary,()->budgets.call(actor,runId),budgets.router()),new McpEvidenceVerifier(port,boundary),boundary);
+  var model=budgets==null||!budgets.enabled()?new StreamingResearchModel(streamer,boundary):new StreamingResearchModel(streamer,boundary,()->budgets.call(actor,runId),budgets.router());
+  return skill?ResearchRunner.authorizedSkill(gateway,model.forSkillAdvice(),new McpEvidenceVerifier(port,boundary),boundary,model):ResearchRunner.authorized(gateway,model,new McpEvidenceVerifier(port,boundary),boundary);
  }
 }

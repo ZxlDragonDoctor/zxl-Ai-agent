@@ -17,11 +17,11 @@ import java.util.function.*;
 public final class ResearchRunner {
     private static final org.slf4j.Logger LOG=org.slf4j.LoggerFactory.getLogger(ResearchRunner.class);
     private enum Stage { VALIDATION, DISCOVERY, MODEL_SELECTION, TOOL_VALIDATION, TOOL_CALL, TOOL_RESPONSE,
-        EVIDENCE_VERIFICATION, ANSWER_EVIDENCE_VERIFICATION, MODEL_ANSWER, ANSWER_VALIDATION, FINAL_EVIDENCE_VERIFICATION, RESULT_PUBLISH }
+        EVIDENCE_VERIFICATION, ANSWER_EVIDENCE_VERIFICATION, MODEL_ANSWER, ANSWER_VALIDATION, CANDIDATE_JUDGE, FINAL_EVIDENCE_VERIFICATION, RESULT_PUBLISH }
     private static final Set<String> DIAGNOSTIC_CODES=Set.of(
         "RESEARCH_INVALID_REQUEST","RESEARCH_TOOL_ALLOWLIST","RESEARCH_TOOL_SCHEMA_DENIED","RESEARCH_TOOL_SELECTION_DENIED",
         "RESEARCH_RESPONSE_LIMIT","RESEARCH_REMOTE_FAILURE","RESEARCH_INVALID_EVIDENCE","RESEARCH_EVIDENCE_REJECTED",
-        "RESEARCH_MODEL_INPUT_LIMIT","RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH","RESEARCH_INVALID_ANSWER",
+        "RESEARCH_UNSUPPORTED_ANSWER","RESEARCH_INVALID_JUDGE","RESEARCH_MODEL_INPUT_LIMIT","RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH","RESEARCH_INVALID_ANSWER",
         "RESEARCH_INVALID_CITATION","RESEARCH_MISSING_CITATION","RESEARCH_EVIDENCE_CHANGED","RESEARCH_CAPACITY",
         "RESEARCH_MODEL_FAILED","RESEARCH_DEADLINE","RESEARCH_CANCELLED","RESEARCH_EXPECTS_ONE_TOOL_SELECTION","RESEARCH_UNEXPECTED_SECOND_TOOL",
         "RESEARCH_MODEL_AUTH_FAILED","RESEARCH_MODEL_RATE_LIMITED","RESEARCH_MODEL_SERVICE_UNAVAILABLE","RESEARCH_MODEL_HTTP_FAILED","RESEARCH_MODEL_NETWORK_UNAVAILABLE",
@@ -38,6 +38,8 @@ public final class ResearchRunner {
         Selection select(String question,List<Tool> tools,Duration remaining,BooleanSupplier cancelled);
         String answer(String question,List<JsonNode> evidence,Duration remaining,BooleanSupplier cancelled);
     }
+    public interface CandidateJudge { void verifyCandidate(String question,String candidate,List<JsonNode> evidence,Duration remaining,BooleanSupplier cancelled); }
+    private CandidateJudge candidateJudge;
     public interface Verifier { List<JsonNode> verify(List<JsonNode> hits,Duration remaining,BooleanSupplier cancelled); }
     public interface ModelGate { <T> T call(Supplier<T> action); }
     private static final ObjectMapper JSON=new ObjectMapper();
@@ -48,6 +50,9 @@ public final class ResearchRunner {
     private ResearchRunner(Gateway gateway,Model model,Verifier verifier,String allowedTool,OperationBoundary boundary){this.gateway=Objects.requireNonNull(gateway);this.model=Objects.requireNonNull(model);this.verifier=Objects.requireNonNull(verifier);this.allowedTool=allowedTool;this.boundary=Objects.requireNonNull(boundary);}
     /** Formal workflow is pinned to v2; callers cannot choose another allowlist. */
     public static ResearchRunner authorized(Gateway gateway,Model model,Verifier verifier,OperationBoundary boundary){return new ResearchRunner(gateway,model,verifier,FormalKnowledgeMcpProtocol.EXPOSED_NAME,boundary);}
+    public static ResearchRunner authorizedSkill(Gateway gateway,Model model,Verifier verifier,OperationBoundary boundary,CandidateJudge judge){
+        var runner=authorized(gateway,model,verifier,boundary);runner.candidateJudge=Objects.requireNonNull(judge);return runner;
+    }
     public String run(String question,Duration budget,BooleanSupplier cancelled,Consumer<AgentExecutionEvent> events){
         return run(question,budget,cancelled,events,new ModelGate(){public <T>T call(Supplier<T> action){return action.get();}});
     }
@@ -159,6 +164,15 @@ public final class ResearchRunner {
         var matches=java.util.regex.Pattern.compile("\\[C(\\d+)\\]").matcher(answer);boolean cited=false;
         while(matches.find()){int id;try{id=Integer.parseInt(matches.group(1));}catch(NumberFormatException e){throw new IllegalStateException("RESEARCH_INVALID_CITATION");}if(id<1||id>checked.size())throw new IllegalStateException("RESEARCH_INVALID_CITATION");cited=true;}
         if(!cited)throw new IllegalStateException("RESEARCH_MISSING_CITATION");
+        if(candidateJudge!=null){
+            stage.set(Stage.CANDIDATE_JUDGE);
+            bounded(()->{boundary.check(Phase.DEQUEUE);return gate.call(()->{
+                check(end,cancelled);boundary.check(Phase.MODEL_DISPATCH);
+                if(!verifier.verify(checked,remaining(end,cancelled),cancelled).equals(checked))throw new IllegalStateException("RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH");
+                candidateJudge.verifyCandidate(question,answer,checked,remaining(end,cancelled),cancelled);
+                check(end,cancelled);return true;
+            });},end,cancelled);
+        }
         stage.set(Stage.FINAL_EVIDENCE_VERIFICATION);
         if(!verifier.verify(checked,remaining(end,cancelled),cancelled).equals(checked))throw new IllegalStateException("RESEARCH_EVIDENCE_CHANGED");
         check(end,cancelled);

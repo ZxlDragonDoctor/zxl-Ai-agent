@@ -15,7 +15,7 @@ import static org.mockito.ArgumentMatchers.*;
 class FormalSkillTest {
     private static final String PRIVATE_FAILURE = "synthetic-private-provider-body-and-credential";
     @Test void reviewedResearchDiagnosticsRetainOnlyFixedCodeAndNeutralFailure() {
-        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        var runner=runner();when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         for(String code:List.of("RESEARCH_MISSING_CITATION","RESEARCH_INVALID_CITATION","RESEARCH_INVALID_ANSWER",
                 "RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH","RESEARCH_EVIDENCE_CHANGED","RESEARCH_EVIDENCE_REJECTED",
                 "RESEARCH_INVALID_EVIDENCE","RESEARCH_MODEL_INPUT_LIMIT","RESEARCH_RESPONSE_LIMIT","RESEARCH_MODEL_FAILED",
@@ -28,7 +28,7 @@ class FormalSkillTest {
         }
     }
     @Test void onlyReviewedTypedMcpDiagnosticsArePublished() {
-        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        var runner=runner();when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         for(String code:List.of("MCP_NETWORK_FAILURE","MCP_PROTOCOL_FAILURE","MCP_SCHEMA_CHANGED","MCP_INVALID_RESPONSE","MCP_CLOSED","MCP_INVALID_ARGUMENT","MCP_NOT_AUTHORIZED")) {
             for(RuntimeException failure:List.of(new com.zxl.zxlaiagent.knowledge.mcp.FormalKnowledgeMcpClient.Failure(code),
                     new com.zxl.zxlaiagent.knowledge.mcp.KnowledgeMcpClient.Failure(code))) {
@@ -38,7 +38,7 @@ class FormalSkillTest {
         }
     }
     @Test void unknownRawAndWrappedFailuresNeverExposeProviderPayloadsOrBorrowCauseCodes() {
-        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        var runner=runner();when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         for(RuntimeException failure:List.of(new IllegalStateException(PRIVATE_FAILURE),
                 new IllegalStateException("RESEARCH_MISSING_CITATION "+PRIVATE_FAILURE),
                 new IllegalStateException(PRIVATE_FAILURE,new IllegalStateException("RESEARCH_MISSING_CITATION")),
@@ -50,7 +50,7 @@ class FormalSkillTest {
         }
     }
     @Test void citationFailureAfterLookupRetainsVerifyStepWithoutPublishingAdviceOrDraft() {
-        var runner=runner();when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        var runner=runner();when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         doAnswer(invocation->{
             java.util.function.Consumer<AgentExecutionEvent> publisher=invocation.getArgument(3);
             publisher.accept(AgentExecutionEvent.of("TOOL_COMPLETED",1,
@@ -107,7 +107,7 @@ class FormalSkillTest {
     }
     @Test void researchGetsTrustedActorRunAndConversationAndDraftIsNeverCreated() {
         var runner = runner(); var events = new ArrayList<AgentExecutionEvent>();
-        when(factory.create(eq(actor), eq("run"), anyList())).thenAnswer(call -> {
+        when(factory.createForSkill(eq(actor), eq("run"), anyList())).thenAnswer(call -> {
             List<AuthorizationService.Permission> required = call.getArgument(2);
             assertTrue(required.contains(new AuthorizationService.Permission("conversation.readOwn", new ResourceRef("conversation", "conversation"))));
             assertTrue(required.contains(new AuthorizationService.Permission("run.readOwn", new ResourceRef("run", "run"))));
@@ -117,6 +117,8 @@ class FormalSkillTest {
         when(research.runWithAuthorizedPublisher(eq("VPN-401如何处理"), any(), any(), any())).thenReturn("重新登录 [C1]");
         var result = run(runner, "v4", "VPN-401如何处理", events);
         assertEquals(SkillRunner.Status.SUCCEEDED, result.status());
+        assertTrue(result.snapshot().policyVersion().contains("adviceGate=support-judge-v3"));
+        assertEquals("authenticated-skill-executor-v1",result.snapshot().executorVersion());
         assertFalse(result.draft().created()); assertTrue(result.draft().requiresApproval());
         assertEquals("NORMAL", result.draft().priority());
         verify(research).runWithAuthorizedPublisher(anyString(), any(), any(), any());
@@ -139,7 +141,7 @@ class FormalSkillTest {
     }
     @Test void revocationAfterResearchDiscardsAdviceAndDraft() {
         var runner = runner(); var events = new ArrayList<AgentExecutionEvent>();
-        when(factory.create(eq(actor), eq("run"), anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor), eq("run"), anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(), any(), any(), any())).thenAnswer(call -> {
             when(authorization.gateAll(eq(actor), anyList(), any(), anyString(), any()))
                     .thenThrow(new SecurityFailure("ACTION_DENIED", 403));
@@ -161,7 +163,7 @@ class FormalSkillTest {
                 com.zxl.zxlaiagent.tools.model.ToolResult.ok("当前范围没有匹配资料", Map.of("hits", List.of())));
         assertTrue(com.zxl.zxlaiagent.tools.support.ToolResults.read(emptyEvidence).path("data").path("hits").isEmpty());
         when(gateway.call(anyString(), anyString(), any(), any())).thenReturn(emptyEvidence);
-        when(factory.create(eq(actor), eq("run"), anyList())).thenReturn(ResearchRunner.authorized(
+        when(factory.createForSkill(eq(actor), eq("run"), anyList())).thenReturn(ResearchRunner.authorized(
                 gateway, model, verifier, com.zxl.zxlaiagent.security.execution.OperationBoundary.unrestricted()));
         var result = run(runner, "v3", "VPN-401", events);
         assertEquals(SkillRunner.Status.NO_EVIDENCE, result.status()); assertNull(result.draft());
@@ -189,7 +191,7 @@ class FormalSkillTest {
     @Test void cancellationDuringLookupProducesNeutralCancelledTerminalWithoutDraft() {
         var runner=runner(); var events=new ArrayList<AgentExecutionEvent>();
         var cancelled=new java.util.concurrent.atomic.AtomicBoolean();
-        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenAnswer(call->{
             cancelled.set(true);throw new java.util.concurrent.CancellationException("RESEARCH_CANCELLED");
         });
@@ -202,7 +204,7 @@ class FormalSkillTest {
     }
     @Test void deadlineDuringLookupProducesNeutralTimedOutTerminalWithoutDraft() {
         var runner=runner(); var events=new ArrayList<AgentExecutionEvent>();
-        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenAnswer(call->{
             Thread.sleep(1100);return "sensitive-late-answer [C1]";
         });
@@ -215,7 +217,7 @@ class FormalSkillTest {
     }
     @Test void closedPublisherDoesNotEraseLocalCancellationOutcome() {
         var runner=runner();var cancelled=new java.util.concurrent.atomic.AtomicBoolean();
-        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenAnswer(call->{
             cancelled.set(true);throw new java.util.concurrent.CancellationException("RESEARCH_CANCELLED");
         });
@@ -225,7 +227,7 @@ class FormalSkillTest {
     }
     @Test void typedMcpCancellationKeepsCancellationSemantics() {
         var runner=runner();var events=new ArrayList<AgentExecutionEvent>();
-        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any()))
                 .thenThrow(new com.zxl.zxlaiagent.knowledge.mcp.FormalKnowledgeMcpClient.Failure("MCP_CANCELLED"));
         var result=run(runner,"v3","VPN-401",events);
@@ -239,7 +241,7 @@ class FormalSkillTest {
     }
     @Test void v5CompleteSoftwareAndHardwareProduceApprovalOnlyDrafts() {
         var runner=runner();
-        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenReturn("Contact support [C1]");
         for(String question:List.of("SSO-401 无法登录","SSO-401 login failed","键盘损坏")) {
             var result=run(runner,"v5",question,new ArrayList<>());
@@ -250,7 +252,7 @@ class FormalSkillTest {
     }
     @Test void v5RevocationAfterResearchPreventsAdviceAndDraftPublication() {
         var runner=runner(); var events=new ArrayList<AgentExecutionEvent>();
-        when(factory.create(eq(actor),eq("run"),anyList())).thenReturn(research);
+        when(factory.createForSkill(eq(actor),eq("run"),anyList())).thenReturn(research);
         when(research.runWithAuthorizedPublisher(anyString(),any(),any(),any())).thenAnswer(call->{
             when(authorization.gateAll(eq(actor),anyList(),any(),anyString(),any()))
                 .thenThrow(new SecurityFailure("ACTION_DENIED",403));
