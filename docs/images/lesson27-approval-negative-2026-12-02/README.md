@@ -28,3 +28,7 @@
 | 员工读回甲失败历史并展开流程 | 网络失败保留，未伪装成草稿成功 | [失败历史](03-a-retained-model-network-failure.png) |
 
 脚本的6项本地协议/完整性测试通过；干净固定8fb的7类24项审批/认证回归在独立lesson27_policy真实PG通过。其中过期边界使用固定Instant传入真实PG Store，不是正式HTTP等待过期。监听枚举未能取得所有者，但已实际核验PID/启动类、classpath摘要与产物时间、代理配置及TCP/HTTP；不宣称枚举已成功。未改动线上服务、个人掌握或笔记。
+
+## 学习图谱验收
+
+新增“规范、用户自述与执行事实”概念及两个独立证据节点，共152节点/207关系。页面加载时执行ID、端点和先修无环校验；37项图谱测试、生产构建通过（原大分块提示仍存在）。[操作记录](graph-observation.json)及截图覆盖：[课程3D与证据入口](04-course-quality-boundary.png) → [2D筛选并点击新概念](05-concept-filter-and-reader.png) → [资料关系与1跳](06-concept-evidence-relationship.png) → [英文阅读](07-concept-en.png)。来自本地预览，不代表线上已更新；未自动标记已掌握。

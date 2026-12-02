@@ -1,0 +1,12 @@
+{
+  "steps": [
+    "course3D current evidence paths",
+    "2D concept filter and click new node",
+    "reset filters, documented-by relation and1hop",
+    "English concept reader"
+  ],
+  "passed": true,
+  "nodes": 152,
+  "edges": 207,
+  "scope": "Local worktree learning preview; no personal mastery mutation, not production deployment or proof of full quality gate."
+}
