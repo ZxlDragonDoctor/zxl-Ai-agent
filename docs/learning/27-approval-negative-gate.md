@@ -1,10 +1,10 @@
 # 第 27 课审批负例验收边界
 
-使用固定 8fb95a7 的本机服务，预览 5232，业务服务 18561，Docker 专用数据库 lesson27_acceptance。脚本仅读取 target/lesson27-private 的账号配置，结果写入新 negative 时间戳目录。runtime-gate 在登录或模型调用前核实实际监听 PID、进程引用 JAR 的 SHA256，以及本机代理的配置与专用后端地址；不把 runtime.json 元数据直接当成运行证据。角色没有监听或身份不符时立即停止。
+使用固定 8fb95a7 的本机服务，预览 5232，业务服务 18561，Docker 专用数据库 lesson27_acceptance。脚本仅读取 target/lesson27-private 的账号配置，结果写入新 negative 时间戳目录。runtime-gate 在登录或模型调用前核实实际PID、启动类、classpath产物摘要和时间、代理配置及TCP/HTTP，不把runtime.json当运行证据。监听所有者能枚举时检查匹配；枚举缺失时单独报告未证明归属，不据此误报服务停止。角色身份或连接不符时立即停止。
 
 运行 node scripts/lesson27/approval-negative.mjs。LESSON27_NEGATIVE_OUTPUT 可指定已有私有目录，已有 draft 文件的租户不会再调用模型。该恢复方式保留先前结果，尚不能恢复丢失的 HTTP 会话。
 
-设置 LESSON27_PROXY_CONFIG 为启动 5232 的进程实际引用的独立代理配置文件绝对路径。该文件必须明确指向 http://127.0.0.1:18561。脚本不启动服务、不登录线上、不无限重试；每个租户每个独立输出目录最多发起一次模型请求，单次 HTTP 有 95 秒上限，模型定义仍固定 v5/30000ms。新输出目录代表新真实请求，必须先确认本批请求额度，不得借此刷绿。
+LESSON27_PROXY_CONFIG 可指定启动5232进程实际引用的独立代理配置，默认target/mcp-fix-preview.mjs，支持实际相对启动路径。配置必须明确指向http://127.0.0.1:18561并绑定回环。脚本不启动服务、不登录线上、不无限重试；每个租户每个独立输出目录最多发起一次模型请求，单次HTTP有95秒上限，模型定义仍固定v5/30000ms。新目录代表新请求，不能借此刷绿。覆盖缺失会写complete=false并非零退出。
 
 撤销之前先把原 Cookie 与 CSRF 写入私有目录，logout 返回 204 后忽略删除 Cookie 的响应更新，再携带原 Cookie/CSRF 执行。每条 HTTP 请求先记 started，响应或网络失败立即落盘，后续断言失败也保留前面记录；日志只记路由、状态码和脱敏失败阶段。凭据仅留在 target 下，不提交。
 
