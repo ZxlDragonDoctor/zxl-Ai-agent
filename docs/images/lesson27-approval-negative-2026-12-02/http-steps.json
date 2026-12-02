@@ -1,0 +1,235 @@
+[
+  {
+    "stage": "a employee /auth/status",
+    "event": "started"
+  },
+  {
+    "stage": "a employee /auth/status",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "a employee /auth/login",
+    "event": "started"
+  },
+  {
+    "stage": "a employee /auth/login",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "a ticket-approver /auth/status",
+    "event": "started"
+  },
+  {
+    "stage": "a ticket-approver /auth/status",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "a ticket-approver /auth/login",
+    "event": "started"
+  },
+  {
+    "stage": "a ticket-approver /auth/login",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "a employee /conversations",
+    "event": "started"
+  },
+  {
+    "stage": "a employee /conversations",
+    "event": "response",
+    "http": 201,
+    "code": null
+  },
+  {
+    "stage": "a employee /ai/agent/chat",
+    "event": "started"
+  },
+  {
+    "stage": "a employee /ai/agent/chat",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b employee /auth/status",
+    "event": "started"
+  },
+  {
+    "stage": "b employee /auth/status",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b employee /auth/login",
+    "event": "started"
+  },
+  {
+    "stage": "b employee /auth/login",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b ticket-approver /auth/status",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /auth/status",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b ticket-approver /auth/login",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /auth/login",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b employee /conversations",
+    "event": "started"
+  },
+  {
+    "stage": "b employee /conversations",
+    "event": "response",
+    "http": 201,
+    "code": null
+  },
+  {
+    "stage": "b employee /ai/agent/chat",
+    "event": "started"
+  },
+  {
+    "stage": "b employee /ai/agent/chat",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b employee /ai/learning/ticket-proposals",
+    "event": "started"
+  },
+  {
+    "stage": "b employee /ai/learning/ticket-proposals",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/execute",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/execute",
+    "event": "response",
+    "http": 409,
+    "code": "APPROVAL_NOT_GRANTED"
+  },
+  {
+    "label": "b",
+    "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+    "stage": "unapproved execute",
+    "http": 409,
+    "code": "APPROVAL_NOT_GRANTED"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/review",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/review",
+    "event": "response",
+    "http": 409,
+    "code": "APPROVAL_BINDING_MISMATCH"
+  },
+  {
+    "label": "b",
+    "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+    "stage": "wrong fingerprint",
+    "http": 409,
+    "code": "APPROVAL_BINDING_MISMATCH"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/review",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/review",
+    "event": "response",
+    "http": 409,
+    "code": "APPROVAL_BINDING_MISMATCH"
+  },
+  {
+    "label": "b",
+    "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+    "stage": "wrong version",
+    "http": 409,
+    "code": "APPROVAL_BINDING_MISMATCH"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/review",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/review",
+    "event": "response",
+    "http": 200,
+    "code": null
+  },
+  {
+    "stage": "b ticket-approver /auth/logout",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /auth/logout",
+    "event": "response",
+    "http": 204,
+    "code": null
+  },
+  {
+    "label": "b",
+    "stage": "logout",
+    "http": 204
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/execute",
+    "event": "started"
+  },
+  {
+    "stage": "b ticket-approver /ai/learning/ticket-approvals/3468b982-d3be-459e-9283-c4d023ac3b82/execute",
+    "event": "response",
+    "http": 401,
+    "code": "UNAUTHENTICATED"
+  },
+  {
+    "label": "b",
+    "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+    "stage": "revoked original session execute",
+    "http": 401,
+    "code": "UNAUTHENTICATED"
+  }
+]

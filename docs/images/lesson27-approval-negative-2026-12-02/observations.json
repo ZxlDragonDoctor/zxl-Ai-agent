@@ -1,0 +1,88 @@
+{
+  "sourceCommit": "8fb95a779112f80a0bb0ea2174f9d47e5d98f5af",
+  "checks": [
+    {
+      "label": "a",
+      "stage": "draft",
+      "status": "FAILED",
+      "code": "RESEARCH_MODEL_NETWORK_UNAVAILABLE"
+    },
+    {
+      "label": "b",
+      "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+      "stage": "unapproved execute",
+      "http": 409,
+      "code": "APPROVAL_NOT_GRANTED"
+    },
+    {
+      "label": "b",
+      "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+      "stage": "wrong fingerprint",
+      "http": 409,
+      "code": "APPROVAL_BINDING_MISMATCH"
+    },
+    {
+      "label": "b",
+      "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+      "stage": "wrong version",
+      "http": 409,
+      "code": "APPROVAL_BINDING_MISMATCH"
+    },
+    {
+      "label": "b",
+      "proposalId": "3468b982-d3be-459e-9283-c4d023ac3b82",
+      "stage": "revoked original session execute",
+      "http": 401,
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "label": "b",
+      "stage": "original session confirmed revoked",
+      "sameCookie": true,
+      "revoked": true
+    }
+  ],
+  "complete": false,
+  "missing": [
+    {
+      "label": "a",
+      "stage": "unapproved execute",
+      "http": 409,
+      "code": "APPROVAL_NOT_GRANTED"
+    },
+    {
+      "label": "a",
+      "stage": "wrong fingerprint",
+      "http": 409,
+      "code": "APPROVAL_BINDING_MISMATCH"
+    },
+    {
+      "label": "a",
+      "stage": "wrong version",
+      "http": 409,
+      "code": "APPROVAL_BINDING_MISMATCH"
+    },
+    {
+      "label": "a",
+      "stage": "rejected execute",
+      "http": 409,
+      "code": "APPROVAL_NOT_GRANTED"
+    }
+  ],
+  "backendJarSha256": "d7cfcc0c29c6d387e47f3bfe00fb7e435c43ee34a003d810128ca5a78777a219",
+  "independentPG": {
+    "sameApprovedSessionRevoked": true,
+    "outcome": "APPROVED",
+    "version": 2,
+    "newTickets": 0,
+    "oldTicketsUnchanged": true,
+    "oldUnknownPreserved": true,
+    "unknownBefore": 3,
+    "unknownAfter": 4
+  },
+  "logoutHttp": 204,
+  "revocationUsesOriginalCookieAndCsrf": true,
+  "listenerOwnershipEnumerationUnavailable": true,
+  "runtimeChecks": "Actual PID/classpath SHA/creation time, trusted proxy config, TCP and health checked; listener ownership not independently enumerated.",
+  "scope": "Actual fixed8fb loopback HTTP + independent PG. B pending/fingerprint/version/revoked-original-session pass. A transport failure retained; rejection-after-review remains missing. No extra model retry or old ticket mutation."
+}
