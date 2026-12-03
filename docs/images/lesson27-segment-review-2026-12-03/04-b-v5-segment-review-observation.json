@@ -1,0 +1,32 @@
+{
+  "sourceCommit": "d967cfa",
+  "frontendCommit": "45a6f6a",
+  "thinkingEnabled": false,
+  "tenantLabel": "b",
+  "runId": "2af3b167-b219-4576-91db-d3c2006edfd9",
+  "conversationId": "cfdfce54-4cc8-4d40-8b93-34290ecec412",
+  "status": "completed",
+  "skillStatus": "SUCCEEDED",
+  "code": "OK",
+  "version": "v5",
+  "eventTypes": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "SKILL_SELECTED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "TOOL_REQUESTED",
+    "TOOL_STARTED",
+    "TOOL_COMPLETED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_TERMINAL",
+    "STEP_COMPLETED"
+  ],
+  "draftPresent": true,
+  "sameOriginalSkillBudgetMs": 30000
+}

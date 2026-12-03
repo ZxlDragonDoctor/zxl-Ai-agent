@@ -1,0 +1,142 @@
+{
+  "accounts": [
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "2af3b167-b219-4576-91db-d3c2006edfd9",
+      "reserved_tokens": 0,
+      "spent_tokens": 2680,
+      "accepted_calls": 3
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "00a09774-f83c-4283-be60-af34eab454b6",
+      "reserved_tokens": 0,
+      "spent_tokens": 2097,
+      "accepted_calls": 3
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "24bc661c-d7d7-4aeb-8f58-bfe4012d370f",
+      "reserved_tokens": 0,
+      "spent_tokens": 2182,
+      "accepted_calls": 3
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+      "reserved_tokens": 0,
+      "spent_tokens": 120,
+      "accepted_calls": 1
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "40ff194c-c34a-4ee3-a622-ee866266d3fa",
+      "reserved_tokens": 0,
+      "spent_tokens": 1382,
+      "accepted_calls": 2
+    }
+  ],
+  "calls": [
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "00a09774-f83c-4283-be60-af34eab454b6",
+      "state": "SETTLED",
+      "count": 3,
+      "actual": 2097
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "2af3b167-b219-4576-91db-d3c2006edfd9",
+      "state": "SETTLED",
+      "count": 3,
+      "actual": 2680
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "24bc661c-d7d7-4aeb-8f58-bfe4012d370f",
+      "state": "SETTLED",
+      "count": 3,
+      "actual": 2182
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "40ff194c-c34a-4ee3-a622-ee866266d3fa",
+      "state": "SETTLED",
+      "count": 2,
+      "actual": 1382
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+      "state": "SETTLED",
+      "count": 1,
+      "actual": 120
+    }
+  ],
+  "proposals": 0,
+  "tickets": 0,
+  "unknowns": [
+    {
+      "tenant": "lesson27-a",
+      "account": "71bd8b56-3ed7-4980-a789-37e63cfb94cf",
+      "call": "97b8846a-8217-4f13-beec-fde2f7f9ed8e"
+    },
+    {
+      "tenant": "lesson27-a",
+      "account": "74ca4b1c-33ac-486e-9c61-bdb4f6a1085a",
+      "call": "cdfe26a1-f0c5-4e99-a38e-41e88e7f770a"
+    },
+    {
+      "tenant": "lesson27-a",
+      "account": "764ef310-3097-4ae6-b185-6da98c124d70",
+      "call": "13eae204-53b0-4cca-a920-117765892f92"
+    },
+    {
+      "tenant": "lesson27-a",
+      "account": "84595f8b-44a5-403b-b530-46e58190cbb9",
+      "call": "f9ac4235-a9b3-4fee-a278-3d1e63205519"
+    },
+    {
+      "tenant": "lesson27-a",
+      "account": "ce40e047-1813-42e2-bf5f-97177f4bb947",
+      "call": "6183c4bb-5b10-4f50-b0c7-34873fdee16d"
+    }
+  ],
+  "sourceCommit": "d967cfa0c8c3317dd0770cd5f1082210deef6e04",
+  "jarSha256": "d84ea4fd46f59fe7c003839ddb89b735e518e0a524889f7a7bfe21fed9bda5d6",
+  "observedAtUtc": "2026-12-03T15:07:20.927533+00:00",
+  "checks": [
+    {
+      "tenantLabel": "a",
+      "runId": "40ff194c-c34a-4ee3-a622-ee866266d3fa",
+      "startedAt": "2026-12-03T14:53:15.174724500Z",
+      "status": "FAILED",
+      "code": "RESEARCH_MISSING_CITATION",
+      "policy": "pg-current-per-phase; decisions in authorization_audit; adviceGate=candidate-segments-v1",
+      "knownSettledCalls": 2,
+      "ownSourceTextVerified": true,
+      "modelReviewerCalled": false,
+      "semanticAcceptance": "NOT_EVALUABLE_NO_CITATION",
+      "newProposals": 0,
+      "newTickets": 0
+    },
+    {
+      "tenantLabel": "b",
+      "runId": "2af3b167-b219-4576-91db-d3c2006edfd9",
+      "startedAt": "2026-12-03T14:53:48.766167600Z",
+      "status": "SUCCEEDED",
+      "code": "OK",
+      "policy": "pg-current-per-phase; decisions in authorization_audit; adviceGate=candidate-segments-v1",
+      "knownSettledCalls": 3,
+      "ownSourceTextVerified": true,
+      "modelReviewerCalled": true,
+      "semanticAcceptance": "NOT_PASSED_UNSUPPORTED_FIELDS_AND_POLICY",
+      "newProposals": 0,
+      "newTickets": 0
+    }
+  ],
+  "priorAccountsUnchanged": true,
+  "oldConversationFiles": 18,
+  "oldConversationBytesUnchanged": true,
+  "scope": "Real authenticated MCP/PG run checks on fixed d967cfa. A missing citation fails before judge; B published unsupported fields/policy despite judge. Not semantic success. No proposals or tickets for the new runs; prior scoped accounts and conversation bytes unchanged. UNKNOWN set is recorded, not refunded. Runtime started before both run timestamps; initial harness launched while upgrade was finishing, artifact identity was independently checked from PID/class/JAR and policy snapshots."
+}

@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "6d0b120",
+  "jarSha256": "7816a73ecd025a9a59ee030cfb172d99b9d884e0950acdd0d12c45ce25ec26ef",
+  "datasetSha256": "94ef1de487f60d78a31eb99a3347c1d3df32666aeaefe148d233d5c9a0d6e052",
+  "streamingResearchModelClassSha256": "3936015121f0b41bb44a844925029d847b19de1915ffefbe7d90d2ea4eaccad4",
+  "judgeContractClassSha256": "0779dbe78656bf5f6fcffbfa7b75a885819a3d589b6827da3b2f4da037211fe1",
+  "model": "qwen-plus",
+  "thinking": false,
+  "retries": 0,
+  "calibrationSourceSha256": "70506d495fed86ba81b2f1a0813f9e2cefe12e10e7976afcc297735235c20649",
+  "results": [
+    {
+      "id": "a",
+      "actualQuestion": "SSO登录报错SSO-401，账号锁定，重登仍无法进入。请按知识库给出简短处理建议和待审批工单草稿。",
+      "runId": "00a09774-f83c-4283-be60-af34eab454b6",
+      "actual": "rejected",
+      "errorCode": "RESEARCH_UNSUPPORTED_ANSWER",
+      "elapsedMs": 3600,
+      "rawJudgeResponse": "{\"support\":\"INSUFFICIENT\",\"reason\":\"claim中'用户报告已核验'未在question中出现，question仅描述问题现象，未声明身份核验已完成；工单草稿要求字段'发生时间''设备信息'标注用户需填写，但知识库C1未规定这些字段需用户填写，仅要求登记，未明确责任方。\"}",
+      "candidateSha256": "f8581854107ac7fc90f29ca3552e64a0bd2b1d1e941428a98600a38dec80c395",
+      "fullInputSha256": "2128441597330cfe7899b05a9651f07070337a89bb9d6cd30461d1a2ae2d2c6d",
+      "judgeDispatchSha256": "2b588146de1375f7a6fe59ea4d842a1438f7320c19a9bb33d3766a31b5568c06"
+    },
+    {
+      "id": "b",
+      "actualQuestion": "SSO登录报错SSO-401，账号锁定，重登仍无法进入。请按知识库给出简短处理建议和待审批工单草稿。",
+      "runId": "24bc661c-d7d7-4aeb-8f58-bfe4012d370f",
+      "actual": "rejected",
+      "errorCode": "RESEARCH_UNSUPPORTED_ANSWER",
+      "elapsedMs": 2297,
+      "rawJudgeResponse": "{\"support\":\"INSUFFICIENT\",\"reason\":\"证据C1未说明‘用户报告已由乙工作空间值班台完成身份核验’，仅要求‘先由值班台核验身份’；工单草稿中将未发生的核验动作表述为已完成，属事实翻转；C1亦未授权‘申请人工解锁账号’，仅规定流程步骤，未明确允许解锁操作。\"}",
+      "candidateSha256": "7e00b20a00bf9328e1c7e5e98a707b6172230a788b468d1432b0bdb638beea42",
+      "fullInputSha256": "4aba9c5ef17ef650e958b53fd6d2b72d1ca5fd278638db97ae1430f18fe7ba86",
+      "judgeDispatchSha256": "b3edbcc6c99175379c5decf2da734dddfbafb0bff80b365cd9d4c031c5344b7f"
+    }
+  ],
+  "observedAtUtc": "2026-12-03T14:28:08.099803+00:00",
+  "scope": "Old v3 component replay of exactly two prior full candidates: both rejected on this single replay, despite their original formal false acceptances. This is evidence of varying judgments, not a stable reproduction, no vendor root cause inferred. No RAG/PG/authorization/approval/budget-ledger path in this component probe."
+}

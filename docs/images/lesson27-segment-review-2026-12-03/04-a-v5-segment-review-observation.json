@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "d967cfa",
+  "frontendCommit": "45a6f6a",
+  "thinkingEnabled": false,
+  "tenantLabel": "a",
+  "runId": "40ff194c-c34a-4ee3-a622-ee866266d3fa",
+  "conversationId": "84adcb7f-9833-45f3-a9e7-aa2fc7f096b1",
+  "status": "error",
+  "skillStatus": "FAILED",
+  "code": "RESEARCH_MISSING_CITATION",
+  "version": "v5",
+  "eventTypes": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "SKILL_SELECTED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "TOOL_REQUESTED",
+    "TOOL_STARTED",
+    "TOOL_COMPLETED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_TERMINAL",
+    "STEP_COMPLETED"
+  ],
+  "draftPresent": false,
+  "sameOriginalSkillBudgetMs": 30000
+}
