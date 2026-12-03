@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "6d0b120",
+  "frontendCommit": "45a6f6a",
+  "runId": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+  "status": "completed",
+  "eventTypes": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "STEP_COMPLETED"
+  ],
+  "scope": "Actual authenticated employee love-assistant request, no tools requested. Budget must be verified independently in PG."
+}

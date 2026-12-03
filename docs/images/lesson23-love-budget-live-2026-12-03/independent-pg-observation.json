@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "6d0b120af059ed5daf00a0709600c28d212febb1",
+  "jarSha256": "7816a73ecd025a9a59ee030cfb172d99b9d884e0950acdd0d12c45ce25ec26ef",
+  "account": {
+    "tenant_id": "lesson27-a",
+    "account_id": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+    "reserved_tokens": 0,
+    "spent_tokens": 120,
+    "accepted_calls": 1
+  },
+  "calls": [
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+      "state": "SETTLED",
+      "count": 1,
+      "actual": 120
+    }
+  ],
+  "scope": "Actual registered Love Provider, authenticated HTTP and real provider response, followed by independent PG. No tool requests, fallback, cancellation or all-model-entry coverage implied."
+}
