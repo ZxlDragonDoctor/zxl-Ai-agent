@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "13f2782",
+  "frontendCommit": "91f4813+graph-overlay",
+  "thinkingEnabled": false,
+  "pgTicketCounts": [
+    {
+      "stage": "saved draft before proposal",
+      "tickets": 0
+    },
+    {
+      "stage": "proposal pending",
+      "tickets": 0
+    },
+    {
+      "stage": "approved before execution",
+      "tickets": 0
+    },
+    {
+      "stage": "created",
+      "tickets": 1
+    },
+    {
+      "stage": "receipt replay",
+      "tickets": 1
+    }
+  ],
+  "tenantLabel": "a",
+  "conversationId": "538bdc64-0071-42b7-9638-dba6189e79c4",
+  "runId": "0c313cd1-d238-4a6a-9f07-3e4bd4abe8f0",
+  "proposalId": "0c313cd1-d238-4a6a-9f07-3e4bd4abe8f0",
+  "ticketId": "T-d30fea00-152d-4764-a0ae-4a9c93e5cdad",
+  "crossTenantInspect": {
+    "http": 404,
+    "code": "APPROVAL_NOT_FOUND"
+  },
+  "stages": [
+    "stored real v5 draft",
+    "PENDING proposal",
+    "cross-tenant read denied",
+    "independent reviewer inspected",
+    "APPROVED",
+    "ticket created",
+    "same receipt replay"
+  ],
+  "receiptReplayMatches": true,
+  "scope": "Fixed 13f2782 backend with 91f4813 clean metadata-compatible frontend. Current tenant real model+PG positive chain only; original failures and UNKNOWN retained. Not whole lesson27 quality or matrix pass."
+}

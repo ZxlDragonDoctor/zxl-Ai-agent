@@ -1,0 +1,232 @@
+{
+  "sourceCommit": "13f2782d4058fb2e4320fb0a8b874116bedf2d35",
+  "classes": 29,
+  "tests": 143,
+  "postgresTests": 16,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "reports": [
+    {
+      "name": "com.zxl.zxlaiagent.knowledge.gateway.KnowledgeTraceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.multiagent.ExecutionRuntimeIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.multiagent.RuntimeCapacityMetricsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.multiagent.RuntimeCapacityTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.multiagent.ScopedAgentModelTransportTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ModelTransportRecoveryPgTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchAgentIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchCandidateGateTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchDiagnosticsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchDiscoverySnapshotTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchDispatchBoundaryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchFailureClassificationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchJudgeBudgetPgTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchModelCorrelationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchRunnerTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ResearchToolResultTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ScopedResearchAgentPgTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ScopedResearchAgentTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.ScopedResearchTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.SkillReviewModelRoutingTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.StreamingResearchBudgetWiringTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.research.StreamingResearchModelTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.skills.FormalSkillConfigurationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.skills.FormalSkillControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.skills.FormalSkillProviderTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.skills.FormalSkillRevocationPgTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.skills.FormalSkillTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.zxl.zxlaiagent.usage.TokenBudgetLedgerPgTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "ownedFileSha256": {
+    "src/main/java/com/zxl/zxlaiagent/research/ResearchRunner.java": "3fb43e7552652a29f8546ded85ed0609fb0d1254ea4e5bb48920e2b788fbf856",
+    "src/main/java/com/zxl/zxlaiagent/research/ScopedResearchFactory.java": "78d0f84ec62d39b607bbb28ccb973d4904902b262a01c9e39999fcae44241a46",
+    "src/main/java/com/zxl/zxlaiagent/research/StreamingResearchModel.java": "956ab4284d7d78add77558d1b84173cdcd90cf4650d3e809714b3901b1a07793",
+    "src/main/java/com/zxl/zxlaiagent/research/ResearchDiagnosticContext.java": "5a6e754bfcb2ef5ac7a9182714d4111c3a35b36c59eb1743414d4c207dc7c5ce",
+    "src/test/java/com/zxl/zxlaiagent/research/ResearchModelCorrelationTest.java": "4360af0a3a6ce308915370bb5fc69eb137d441a0bb8b8dda6d6f258add62f385"
+  },
+  "red": {
+    "behavior": {
+      "tests": 3,
+      "failures": 3
+    },
+    "formattedLog": {
+      "tests": 1,
+      "failures": 1
+    }
+  },
+  "scope": "Parent isolated source; real PG in dedicated lesson21_correlation, local HTTP model fixtures. Not143 vendor calls or a complete project suite."
+}

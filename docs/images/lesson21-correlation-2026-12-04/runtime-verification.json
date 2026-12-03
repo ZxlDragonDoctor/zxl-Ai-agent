@@ -1,0 +1,26 @@
+{
+  "scope": "Exact process/class/artifact plus TCP and HTTP checks. Does not independently prove per-port listener PID ownership, provider weights, general availability or production deployment.",
+  "jarSha256": "633631fc652140e809725824b54bca435884e6921d668e377de57a3277c9c37b",
+  "roles": {
+    "mcp": {
+      "tcpConnected": true,
+      "artifactAndClassMatched": true,
+      "pid": 34396,
+      "port": 18563
+    },
+    "worker": {
+      "tcpConnected": true,
+      "artifactAndClassMatched": true,
+      "pid": 25460,
+      "port": 18562
+    },
+    "main": {
+      "tcpConnected": true,
+      "artifactAndClassMatched": true,
+      "pid": 5732,
+      "port": 18561
+    }
+  },
+  "sourceCommit": "13f2782d4058fb2e4320fb0a8b874116bedf2d35",
+  "mainHealth": 200
+}

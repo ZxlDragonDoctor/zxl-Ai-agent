@@ -34,9 +34,19 @@ Spring Boot接口收到请求、创建Agent运行、模型排队、发起HTTP、
 
 HTTP测试实际启动本地SSE服务，观察真正DashScopeAgentStreamer的Logback事件：两个caller重叠请求、随后无上下文调用、成功选择/生成/审核三次调用，以及取消与两个工作线程原MDC恢复。工具结果、审核和身份均为夹具；这不是正式MCP、供应商或生产负载证明。真实PG回归使用独立lesson21_correlation数据库，不操作已有演示数据。测试清单192类、CI182类、人工10类只是源码清单，不等于192类均已执行。
 
+集中阅读顺序：先看ResearchModelCorrelationTest的两个重叠HTTP请求，再看ScopedResearchFactory绑定run、ResearchRunner.run作用域和bounded提交包装，最后解释ResearchDiagnosticContext.call为什么保存完整原MDC，却只向新工作传递两项诊断键。使用Java17和项目Maven依赖，可单独复跑无需供应商密钥的控制用例：
+
+```sh
+mvn -Dtest=ResearchModelCorrelationTest,ResearchDiagnosticsTest,ExecutionRuntimeIntegrationTest test
+```
+
+PG用例还需要按第12课准备真实数据库和LESSON12_DB_URL/USER/PASSWORD，不能把上述无PG命令的通过当作PG验证。
+
 本批图谱163节点、223边、28课的唯一性、端点、路径和先修DAG校验通过；37项图谱测试及隔离前端生产构建通过。实际查看3D知识卡→2D筛选/节点点击→documented-by一跳→中英阅读卡截图，未修改个人笔记或掌握状态。页面验收不代表新后端已部署或所有设备动画性能通过。
 
-新修复的真实供应商与运行时日志验收尚未执行，单列记录后续结果。2026-12-04前的甲MODEL_ANSWER网络失败、UNKNOWN预留及日志缺ID现场保留，修复不能倒推旧日志已有可靠关联。
+新产物13f2782已做一次甲租户真实v5请求：三次模型日志与生成handoff均带同一runId，普通会话taskId为null，3次SETTLED共2041 token、预留归零；原run完成草稿→跨租户404→独立账号批准→1条工单→同回执。助手逐条对照来源未发现旧虚构核验表述。22份旧会话字节、旧账户/调用/审批及UNKNOWN保留，见[实际页面、日志与PG证据](../images/lesson21-correlation-2026-12-04/README.md)。
+
+甲的新成功是本批单例，乙前一成功属于旧91f43f4，不能合并成固定新版本的双租户验收。没有新测真实供应商并发/一般可用率/全量质量集或整套W3C Trace；日志关联控制的并发证明来自本地HTTP测试。旧甲MODEL_ANSWER网络失败及UNKNOWN预留现场保留，修复不能倒推旧日志已有可靠关联或确定旧网络根因。
 
 ## 下一课：用关联证据做评估
 
