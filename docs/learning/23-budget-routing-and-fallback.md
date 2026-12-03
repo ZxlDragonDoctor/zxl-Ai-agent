@@ -38,13 +38,13 @@
 
 本课正在分批实现。账本基础、执行路径接入、路由降级、真实模型和页面验收分别记账，不能以基础类测试替代整课完成。下一课是可复现部署与交付：在全新环境中验证固定依赖、数据库迁移、服务就绪和配置检查。
 
-## 首批工程边界
+## 2026-11-19 首批工程边界
 
 `usage/TokenBudgetLedger.java` 与 V8 迁移已实现账户锁内的原子预留、幂等绑定、结算、未知和未发送释放。`dispatch` 仅首次转换返回 true；重放者不能再次取得发送许可，但这不保证供应商网络调用恰好一次。发送后丢失回执须保留 UNKNOWN，后续人工对账流程仍待实现。
 
 accepted_calls 是预留受理次数，释放未发送请求不会退还这个计数；它不是供应商实际请求数量。租户来自可信服务构造参数，复合键隔离不等于已完成 HTTP 身份授权。本批不开放公共账本接口，不自动为用户建立满额账户。
 
-`TokenBudgetLedgerPgTest` 的真实 PG 专项验证两实例争抢、重放冲突、超额实记、UNKNOWN 保留、调用次数限制及独立数据库对象重建；没有用对象重建冒充操作系统进程或数据库重启验收。真实模型执行接入、模型路由、有限降级、usage 缺失的运行恢复与预算交互页面仍待完成。
+`TokenBudgetLedgerPgTest` 的真实 PG 专项验证两实例争抢、重放冲突、超额实记、UNKNOWN 保留、调用次数限制及独立数据库对象重建；没有用对象重建冒充操作系统进程或数据库重启验收。当时真实模型执行接入与有限降级仍待完成；后续接线和证据见下文，UNKNOWN 运维对账与实时预算交互页面仍未完成。
 
 本批专项 4 项及总回归 30 项通过，前端构建和图谱 37 项回归通过。[数据库测试与中英文阅读截图](../images/lesson23-ledger-2026-11-19/README.md)
 
@@ -54,7 +54,7 @@ accepted_calls 是预留受理次数，释放未发送请求不会退还这个�
 
 | 服务端配置 | 默认值与含义 |
 | --- | --- |
-| agent.usage.enabled | false；默认不启用本批可选控制 |
+| agent.usage.enabled | 通用工厂默认 false；正式 application-enterprise.yml 已设为 true |
 | agent.usage.run-token-limit | 20000；每个 run 的预留与已知用量约束 |
 | agent.usage.run-call-limit | 8；受理次数上限，释放未发送调用不退还次数 |
 | agent.usage.call-token-estimate | 4096；每次调用固定估额，尚非上下文精确 token 估算 |
@@ -66,10 +66,10 @@ accepted_calls 是预留受理次数，释放未发送请求不会退还这个�
 
 随后另用独立测试员工完成认证 HTTP 多 Agent 闭环：规划、Research、实际 MCP 空检索、正确拒答及清理均完成，两笔账本分别结算 1027、842，合计 1869 token，预留归零。实际工具事件确认 SKIPPED_EMPTY_INDEX 且无降级，先前空库修正已在新 Worker 的真实链路验证；这不是跨版本模型质量对照。
 
-当前是每 run 配额，不能限制同租户不断新建 run 的周期总消费。默认关闭，尚未覆盖所有 Love/Manus/独立 HttpAnswerModel、embedding 与 reranker 入口，也没有能力注册表路由、持久模型路由审计、供应商账单核对和 UNKNOWN 运维对账流程。token 预留是本地准入约束，实际 usage 超过估额会如实形成超额，不能据此承诺供应商账单绝不会超限。预算实时事件页面及更多取消、降级和业务 HTTP 场景仍待验收。[调用边界与连接池修复导读](23-usage-integration.md)
+截至 2026-12-03，运行配额和共享租户周期配额均已实现，周期双层结算已有真实 HTTP 证据。正式 enterprise 配置默认开启预算；Love Provider 已补可信 actor/run 接线并通过测试，真实供应商验收待补。旧 LoveApp/Manus Controller 不在企业入口扫描范围内。正式 Worker 的独立 HttpAnswerModel 生成/判断、HTTP embedding 与 reranker 尚未记账；能力注册表路由、持久模型路由审计、供应商账单核对和 UNKNOWN 运维对账流程仍未实现。token 预留是本地准入约束，实际 usage 超过估额会如实形成超额，不能据此承诺供应商账单绝不会超限。预算实时事件页面及更多取消、降级和业务 HTTP 场景仍待验收。[调用边界与连接池修复导读](23-usage-integration.md) · [角色型 Agent 修复及测试边界](23-love-budget-boundary.md)
 
 面试练习：模型调用取消后没有返回 usage，为什么不能立即退还全部预算？供应商报告的实际用量高于预留时，你会怎样记录并阻止并发请求继续超支？
 
 ## 租户周期预算续批
 
-已增加按run首次初始化UTC日期归集的共享周期预算，双层原子预留和结算通过真实PG定向回归。旧运行跨日仍属原周期；旧已用但未绑定账户拒绝自动迁移。最终版本真实HTTP链尚未复验，不追认11月20日的历史模型调用覆盖此机制。[知识与配置](23-tenant-period-budget.md) · [验收边界](../images/lesson23-period-2026-11-23/README.md) · [下一课完整任务](24-reproducible-deployment.md)
+已增加按run首次初始化UTC日期归集的共享周期预算，双层原子预留和结算通过真实PG定向回归。旧运行跨日仍属原周期；旧已用但未绑定账户拒绝自动迁移。2026-11-23 已另行验证真实 HTTP 链，两次模型调用合计 2114 token，run 与 UTC 2026-11-22 period 同额结算、预留归零；不追认11月20日历史调用覆盖新机制，也不把单运行实测替代跨运行并发测试。[真实链证据](../images/lesson23-period-live-2026-11-23/README.md) · [知识与配置](23-tenant-period-budget.md) · [首批周期机制验收边界](../images/lesson23-period-2026-11-23/README.md) · [下一课完整任务](24-reproducible-deployment.md)

@@ -18,7 +18,7 @@ BoundedModelRouter 只接受部署配置的主模型和一个不同的备用模�
 
 每次尝试都从 Supplier 领取新的 TokenCallBudget。真实 HTTP 夹具验证了第一次请求体选择主模型并返回 503，第二次请求体选择备用模型，数据库记录两次受理；主调用因无 usage 保留预留，备用调用已知用量独立结算。这不是对真实供应商故障率或模型质量的评估。
 
-## 证据分层
+## 2026-11-20 证据分层
 
 - 最终 90 项 Java 专项及相关回归通过，无失败、错误或跳过。
 - 真实 qwen-plus 直连返回 21 token，PG 中 SETTLED、actual=21。
@@ -28,4 +28,4 @@ BoundedModelRouter 只接受部署配置的主模型和一个不同的备用模�
 
 [原始观察与页面截图](../images/lesson23-usage-2026-11-20/README.md) · [课程配置和未完成范围](23-budget-routing-and-fallback.md)
 
-默认开关仍为 false；本机验收实例显式开启。尚未覆盖所有 Love/Manus/独立回答、embedding 和 reranker 入口；每 run 配额也不能替代租户周期总额、供应商账单、模型能力路由、持久审计或 UNKNOWN 对账。本课继续进行中。
+后续现状（2026-12-03）：共享租户周期预算已实现，2026-11-23 另有真实 HTTP 双层结算 2114 token 的证据，见[周期预算](23-tenant-period-budget.md)。`application-enterprise.yml` 已将预算设为 true，未加载企业配置的通用工厂默认仍为 false。正式 Love Provider 已补可信 actor/run 接线并通过定向测试，真实供应商与页面验收待补；旧 LoveApp/Manus Controller 不在企业入口扫描范围内。正式 Worker 的独立回答/判断、HTTP embedding 和 reranker 尚未接入预算。供应商账单、能力路由、持久审计与 UNKNOWN 运维对账仍未完成，本课保持进行中。[角色入口修复与验证边界](23-love-budget-boundary.md)
