@@ -37,6 +37,18 @@ class EnterpriseBootstrapTest {
   assertEquals("required",properties.getProperty("agent.security.mode"));
   assertEquals(false,properties.getProperty("spring.ai.mcp.client.enabled"));
  }
+ @Test void generationAndReviewDefaultsAreVersionedAndIndependentlyOverridable()throws Exception {
+  var properties=new YamlPropertySourceLoader().load("enterprise",new ClassPathResource("application-enterprise.yml")).get(0);
+  var env=new MockEnvironment();env.getPropertySources().addLast(properties);
+  assertEquals("qwen3.7-plus-2026-05-26",env.getProperty("spring.ai.dashscope.chat.options.model"));
+  assertEquals("qwen3.8-max-0902",env.getProperty("agent.skills.formal.review-model"));
+  env.setProperty("AGENT_MODEL","configured-generation");
+  assertEquals("configured-generation",env.getProperty("spring.ai.dashscope.chat.options.model"));
+  assertEquals("qwen3.8-max-0902",env.getProperty("agent.skills.formal.review-model"));
+  env.setProperty("AGENT_SKILLS_FORMAL_REVIEW_MODEL","configured-review");
+  assertEquals("configured-review",env.getProperty("agent.skills.formal.review-model"));
+  assertEquals("configured-generation",env.getProperty("spring.ai.dashscope.chat.options.model"));
+ }
  @Test void scanRetainsFormalModulesAndNeverRegistersLegacyRagOrTools() {
   try(var context=new AnnotationConfigApplicationContext()) {
    context.getEnvironment().setActiveProfiles("enterprise");context.getEnvironment().getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource("test",java.util.Map.of("agent.security.mode","required")));
