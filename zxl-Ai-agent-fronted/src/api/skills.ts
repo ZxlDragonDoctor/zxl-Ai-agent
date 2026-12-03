@@ -22,7 +22,7 @@ function definition(value: any): value is SkillDefinition {
 }
 function snapshot(value: any): value is SkillSnapshot {
   return !!value && text(value.runId, 100) && definition(value.definition) && value.definitionSha256 === value.definition.sha256 && digest(value.toolSnapshotSha256)
-    && text(value.executorVersion, 100) && text(value.policyVersion, 100)
+    && text(value.executorVersion, 100) && text(value.policyVersion, 512)
     && (Number.isSafeInteger(value.selectedAt) && value.selectedAt > 0 || text(value.selectedAt, 100) && Number.isFinite(Date.parse(value.selectedAt)))
 }
 function step(value: any): value is SkillStep {

@@ -1,9 +1,45 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { readSkillCatalogue, readSkillEvent, skillsRequest, createSkillServiceReader } from '../skills.ts'
 
 const definition = { skillId: 'it-ticket-analysis', version: 'v1', description: 'Analyze IT tickets', steps: ['CLARIFY', 'LOOKUP', 'VERIFY_ADVISE', 'DRAFT'], tools: [{ serverId: 'knowledge', originalName: 'knowledge_lookup_v1', exposedName: 'knowledge__knowledge_lookup_v1', schemaVersion: 'knowledge_lookup_v1', schemaSha256: 'a'.repeat(64), readOnly: true }], outputSchemaVersion: 'ticket-draft-v1', budgetMs: 30000, state: 'ACTIVE', sha256: 'b'.repeat(64) }
 const snapshot = { runId: 'run-one', definition, definitionSha256: definition.sha256, toolSnapshotSha256: 'c'.repeat(64), executorVersion: 'skill-executor-v1', policyVersion: 'teaching-v1', selectedAt: '2026-10-25T00:00:00Z' }
+const longPolicy = JSON.parse(readFileSync(new URL('./fixtures/skill-long-policy-terminal.json', import.meta.url), 'utf8'))
+
+test('persisted model-purpose policy metadata preserves the selected snapshot and approval-only terminal draft', () => {
+  assert.ok(longPolicy.snapshot.policyVersion.length > 100)
+  assert.deepEqual(readSkillEvent('SKILL_SELECTED', JSON.stringify(longPolicy.snapshot)), longPolicy.snapshot)
+  assert.deepEqual(readSkillEvent('SKILL_TERMINAL', JSON.stringify(longPolicy.terminal)), longPolicy.terminal)
+  for (const length of [100, 512]) {
+    const value = structuredClone(longPolicy.terminal); value.snapshot.policyVersion = 'p'.repeat(length)
+    assert.equal(readSkillEvent('SKILL_TERMINAL', JSON.stringify(value))?.draft.requiresApproval, true)
+  }
+  for (const policyVersion of ['', 'p'.repeat(513), 123, null]) {
+    const value = structuredClone(longPolicy.terminal); value.snapshot.policyVersion = policyVersion
+    assert.equal(readSkillEvent('SKILL_SELECTED', JSON.stringify(value.snapshot)), null)
+    assert.equal(readSkillEvent('SKILL_TERMINAL', JSON.stringify(value)), null)
+  }
+})
+
+test('long policy metadata does not relax snapshot, digest, status or draft approval guards', () => {
+  const invalid = [
+    value => { value.snapshot.runId = 'r'.repeat(101) },
+    value => { value.snapshot.executorVersion = 'e'.repeat(101) },
+    value => { value.snapshot.definitionSha256 = '0'.repeat(64) },
+    value => { value.snapshot.toolSnapshotSha256 = 'invalid' },
+    value => { value.snapshot.definition.tools[0].readOnly = false },
+    value => { value.status = 'CREATED' },
+    value => { value.draft.created = true },
+    value => { value.draft.requiresApproval = false },
+    value => { value.draft.schemaVersion = 'ticket-draft-v1' },
+    value => { value.draft.priority = null },
+  ]
+  for (const mutate of invalid) {
+    const value = structuredClone(longPolicy.terminal); mutate(value)
+    assert.equal(readSkillEvent('SKILL_TERMINAL', JSON.stringify(value)), null)
+  }
+})
 test('catalogue preserves actual version availability and refuses malformed tool contracts', () => {
   const value = { defaultVersion: 'v1', versions: [{ definition, enabled: true, isDefault: true }], administrationEnabled: false }
   assert.equal(readSkillCatalogue(value).versions[0].definition.version, 'v1')

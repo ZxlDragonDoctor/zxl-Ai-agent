@@ -1,0 +1,108 @@
+{
+  "snapshot": {
+    "runId": "b3f30d62-69be-4e28-a223-a93714264eb5",
+    "definition": {
+      "skillId": "it-ticket-analysis",
+      "version": "v5",
+      "description": "软件需产品、错误码及故障现象；授权知识查询与待审批草稿 / Software requires product, error code and symptom; authorized evidence and approval-only draft",
+      "steps": [
+        "CLARIFY",
+        "LOOKUP",
+        "VERIFY_ADVISE",
+        "DRAFT"
+      ],
+      "tools": [
+        {
+          "serverId": "knowledge",
+          "originalName": "knowledge_lookup_v2",
+          "exposedName": "knowledge__knowledge_lookup_v2",
+          "schemaVersion": "v2",
+          "schemaSha256": "802b8277912bd1d7db60d72d0abb7090e32a2d8a958beb922d8ccf1a1d454219",
+          "readOnly": true
+        }
+      ],
+      "outputSchemaVersion": "ticket-draft-v2",
+      "budgetMs": 30000,
+      "state": "ACTIVE",
+      "sha256": "e5ed7ef6ff0f8c664c01f30b25523819ebdd6c35ed41a65a6f8e0ffc1ec80072"
+    },
+    "definitionSha256": "e5ed7ef6ff0f8c664c01f30b25523819ebdd6c35ed41a65a6f8e0ffc1ec80072",
+    "toolSnapshotSha256": "d417b3878714738f19f81de8336b524b3c0eacf23ec9762f7aee966529e32bc3",
+    "executorVersion": "authenticated-skill-executor-v1",
+    "policyVersion": "pg-current-per-phase; decisions in authorization_audit; adviceGate=candidate-segments-v1; reviewModel=qwen3.8-max-0902",
+    "selectedAt": 1796312083482
+  },
+  "terminal": {
+    "snapshot": {
+      "runId": "b3f30d62-69be-4e28-a223-a93714264eb5",
+      "definition": {
+        "skillId": "it-ticket-analysis",
+        "version": "v5",
+        "description": "软件需产品、错误码及故障现象；授权知识查询与待审批草稿 / Software requires product, error code and symptom; authorized evidence and approval-only draft",
+        "steps": [
+          "CLARIFY",
+          "LOOKUP",
+          "VERIFY_ADVISE",
+          "DRAFT"
+        ],
+        "tools": [
+          {
+            "serverId": "knowledge",
+            "originalName": "knowledge_lookup_v2",
+            "exposedName": "knowledge__knowledge_lookup_v2",
+            "schemaVersion": "v2",
+            "schemaSha256": "802b8277912bd1d7db60d72d0abb7090e32a2d8a958beb922d8ccf1a1d454219",
+            "readOnly": true
+          }
+        ],
+        "outputSchemaVersion": "ticket-draft-v2",
+        "budgetMs": 30000,
+        "state": "ACTIVE",
+        "sha256": "e5ed7ef6ff0f8c664c01f30b25523819ebdd6c35ed41a65a6f8e0ffc1ec80072"
+      },
+      "definitionSha256": "e5ed7ef6ff0f8c664c01f30b25523819ebdd6c35ed41a65a6f8e0ffc1ec80072",
+      "toolSnapshotSha256": "d417b3878714738f19f81de8336b524b3c0eacf23ec9762f7aee966529e32bc3",
+      "executorVersion": "authenticated-skill-executor-v1",
+      "policyVersion": "pg-current-per-phase; decisions in authorization_audit; adviceGate=candidate-segments-v1; reviewModel=qwen3.8-max-0902",
+      "selectedAt": 1796312083482
+    },
+    "status": "SUCCEEDED",
+    "advice": "1. 乙工作空间需先由值班台核验用户身份，随后提交账号支持工单[C1]。\n2. 工单中应登记错误码（SSO-401）、发生时间及设备信息[C1]。\n3. 处理窗口为工作日14:00至18:00，期间不得收集密码或执行自动解锁[C1]。\n\n引用 / Sources:\n[C1] sso-account-unlock · ad6177c31614a7e41a7a73a2bde926ad111c760f0836100d17150c35e0f8d31e · L1–2",
+    "draft": {
+      "schemaVersion": "ticket-draft-v2",
+      "title": "SSO登录报错SSO-401，账号锁定，重登仍无法进入。请按知识库给出简短处理建议和待审批工单草稿。",
+      "problem": "SSO登录报错SSO-401，账号锁定，重登仍无法进入。请按知识库给出简短处理建议和待审批工单草稿。",
+      "advice": "1. 乙工作空间需先由值班台核验用户身份，随后提交账号支持工单[C1]。\n2. 工单中应登记错误码（SSO-401）、发生时间及设备信息[C1]。\n3. 处理窗口为工作日14:00至18:00，期间不得收集密码或执行自动解锁[C1]。\n\n引用 / Sources:\n[C1] sso-account-unlock · ad6177c31614a7e41a7a73a2bde926ad111c760f0836100d17150c35e0f8d31e · L1–2",
+      "priority": "NORMAL",
+      "created": false,
+      "requiresApproval": true
+    },
+    "steps": [
+      {
+        "step": "CLARIFY",
+        "status": "SUCCEEDED",
+        "elapsedMs": 250,
+        "code": "OK"
+      },
+      {
+        "step": "LOOKUP",
+        "status": "SUCCEEDED",
+        "elapsedMs": 5102,
+        "code": "OK"
+      },
+      {
+        "step": "VERIFY_ADVISE",
+        "status": "SUCCEEDED",
+        "elapsedMs": 7229,
+        "code": "OK"
+      },
+      {
+        "step": "DRAFT",
+        "status": "SUCCEEDED",
+        "elapsedMs": 303,
+        "code": "OK"
+      }
+    ],
+    "code": "OK"
+  }
+}
