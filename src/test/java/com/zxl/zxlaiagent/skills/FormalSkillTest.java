@@ -100,7 +100,9 @@ class FormalSkillTest {
         var events = new ArrayList<AgentExecutionEvent>();
         var result = run(runner(), "v3", "VPN连接失败", events);
         assertEquals(SkillRunner.Status.NEEDS_INPUT, result.status());
-        assertNull(result.draft()); verifyNoInteractions(factory, research);
+        assertNull(result.draft());
+        // Snapshot metadata may read the configured identity; clarification still must not create or run research.
+        verify(factory).candidateReviewModelIdentity(); verifyNoMoreInteractions(factory); verifyNoInteractions(research);
         assertTrue(events.stream().anyMatch(e -> e.type().equals("SKILL_SELECTED")));
         assertFalse(events.toString().contains("session"));
         assertFalse(events.toString().contains("subject"));
@@ -237,7 +239,7 @@ class FormalSkillTest {
         var result=run(runner(),"v5","SSO-401 如何处理",new ArrayList<>());
         assertEquals(SkillRunner.Status.NEEDS_INPUT,result.status()); assertNull(result.draft());
         assertTrue(result.advice().contains("concrete symptom"));
-        verifyNoInteractions(factory,research);
+        verify(factory).candidateReviewModelIdentity(); verifyNoMoreInteractions(factory); verifyNoInteractions(research);
     }
     @Test void v5CompleteSoftwareAndHardwareProduceApprovalOnlyDrafts() {
         var runner=runner();

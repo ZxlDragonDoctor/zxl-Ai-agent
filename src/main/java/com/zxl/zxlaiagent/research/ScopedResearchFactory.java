@@ -18,6 +18,15 @@ public final class ScopedResearchFactory {
  private final FormalKnowledgeMcpClient mcp;private final ScopedKnowledgeClient knowledge;
  private final DashScopeAgentStreamer streamer;private final AuthorizationService authorization;
  private com.zxl.zxlaiagent.usage.ScopedModelBudgetFactory budgets;
+ private com.zxl.zxlaiagent.usage.BoundedModelRouter candidateReviewRouter;
+ private String candidateReviewModel;
+ /** Deployment-only configuration; no browser/model arguments reach this route. No fallback. */
+ public ScopedResearchFactory withCandidateReviewModel(String model){
+  var validated=new com.zxl.zxlaiagent.usage.BoundedModelRouter(model,null);
+  this.candidateReviewRouter=validated;this.candidateReviewModel=model;return this;
+ }
+ /** Nominal configured identity, not a provider receipt or semantic-quality claim. */
+ public String candidateReviewModelIdentity(){return candidateReviewModel==null?"inherited-generation-route":candidateReviewModel;}
  public ScopedResearchFactory withModelBudgets(com.zxl.zxlaiagent.usage.ScopedModelBudgetFactory budgets){this.budgets=Objects.requireNonNull(budgets);return this;}
  private final ObjectMapper json=new ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION).enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
  public ScopedResearchFactory(FormalKnowledgeMcpClient mcp,ScopedKnowledgeClient knowledge,DashScopeAgentStreamer streamer,AuthorizationService authorization){this.mcp=Objects.requireNonNull(mcp);this.knowledge=Objects.requireNonNull(knowledge);this.streamer=Objects.requireNonNull(streamer);this.authorization=Objects.requireNonNull(authorization);}
@@ -85,6 +94,9 @@ public final class ScopedResearchFactory {
    try{return json.readTree(response.body());}catch(java.io.IOException invalid){throw new IllegalStateException("EVIDENCE_GATEWAY_FAILED");}
   };
   var model=budgets==null||!budgets.enabled()?new StreamingResearchModel(streamer,boundary):new StreamingResearchModel(streamer,boundary,()->budgets.call(actor,runId),budgets.router());
-  return skill?ResearchRunner.authorizedSkill(gateway,model.forSkillAdvice(),new McpEvidenceVerifier(port,boundary),boundary,model):ResearchRunner.authorized(gateway,model,new McpEvidenceVerifier(port,boundary),boundary);
+  if(!skill)return ResearchRunner.authorized(gateway,model,new McpEvidenceVerifier(port,boundary),boundary);
+  var judge=candidateReviewRouter==null?model:new StreamingResearchModel(streamer,boundary,
+    ()->budgets==null||!budgets.enabled()?null:budgets.call(actor,runId),candidateReviewRouter);
+  return ResearchRunner.authorizedSkill(gateway,model.forSkillAdvice(),new McpEvidenceVerifier(port,boundary),boundary,judge);
  }
 }

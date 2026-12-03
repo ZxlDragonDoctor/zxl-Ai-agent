@@ -38,6 +38,8 @@ public class FormalKnowledgeGatewayConfiguration {
         if (accounting == null && environment.getProperty("agent.usage.enabled", Boolean.class, false))
             throw new IllegalStateException("SCOPED_USAGE_CONFIGURATION_REQUIRED");
         var factory = new ScopedResearchFactory(mcp, knowledge, streamer, authorization);
+        String reviewModel = environment.getProperty("agent.skills.formal.review-model");
+        if (reviewModel != null) factory.withCandidateReviewModel(reviewModel);
         return accounting == null ? factory : factory.withModelBudgets(accounting);
     }
 }
