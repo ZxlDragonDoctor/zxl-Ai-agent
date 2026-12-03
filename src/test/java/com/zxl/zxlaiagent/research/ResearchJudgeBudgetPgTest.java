@@ -27,7 +27,7 @@ class ResearchJudgeBudgetPgTest {
    var actor=new ActorRef("fixture",tenant,"fixture",1);var factory=new ScopedModelBudgetFactory(db,new ScopedModelBudgetFactory.Policy(true,100,callLimit,20,100,16));factory.initialize(actor,run);
    var server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);var requests=new AtomicInteger();
    server.createContext("/chat/completions",e->{int n=requests.incrementAndGet();e.getRequestBody().readAllBytes();e.getResponseHeaders().set("Content-Type","text/event-stream");e.sendResponseHeaders(200,0);
-    String content=n==3?(truncate?"{":"{\"support\":\"SUPPORTED\",\"reason\":\"fixture verdict\"}"):"answer [C1]";
+    String content=n==3?(truncate?"{":"{\"assessments\":[{\"id\":\"S1\",\"support\":\"SUPPORTED\",\"reason\":\"fixture verdict\"}]}"):"answer [C1]";
     String finish=n==3&&truncate?"":"stop";
     var payload=new HashMap<String,Object>();payload.put("choices",List.of(Map.of("delta",Map.of("content",content),"finish_reason",finish)));if(!finish.isEmpty())payload.put("usage",Map.of("prompt_tokens",2,"completion_tokens",3,"total_tokens",5));
     e.getResponseBody().write(("data: "+ToolResults.json(payload)+"\n\n"+(finish.isEmpty()?"":"data: [DONE]\n\n")).getBytes(java.nio.charset.StandardCharsets.UTF_8));e.close();

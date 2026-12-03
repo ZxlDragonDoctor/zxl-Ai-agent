@@ -117,7 +117,7 @@ class FormalSkillTest {
         when(research.runWithAuthorizedPublisher(eq("VPN-401如何处理"), any(), any(), any())).thenReturn("重新登录 [C1]");
         var result = run(runner, "v4", "VPN-401如何处理", events);
         assertEquals(SkillRunner.Status.SUCCEEDED, result.status());
-        assertTrue(result.snapshot().policyVersion().contains("adviceGate=support-judge-v3"));
+        assertTrue(result.snapshot().policyVersion().contains("adviceGate=candidate-segments-v1"));
         assertEquals("authenticated-skill-executor-v1",result.snapshot().executorVersion());
         assertFalse(result.draft().created()); assertTrue(result.draft().requiresApproval());
         assertEquals("NORMAL", result.draft().priority());

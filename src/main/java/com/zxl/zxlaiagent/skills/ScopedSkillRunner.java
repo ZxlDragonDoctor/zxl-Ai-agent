@@ -39,7 +39,7 @@ public final class ScopedSkillRunner {
         check(end,cancelled);boundary.check(Phase.ENTRY);
         // This label describes the decision authority, never a fabricated current decision version.
         var snapshot=new SkillRunner.Snapshot(runId,definition,definition.sha256(),SkillDefinition.digest(definition.tools()),
-                "authenticated-skill-executor-v1","pg-current-per-phase; decisions in authorization_audit; adviceGate=support-judge-v3",System.currentTimeMillis());
+                "authenticated-skill-executor-v1","pg-current-per-phase; decisions in authorization_audit; adviceGate="+com.zxl.zxlaiagent.knowledge.answer.CandidateReviewContract.VERSION,System.currentTimeMillis());
         var trace=new Trace(boundary,authorizedPublisher,end,cancelled);
         trace.event(AgentExecutionEvent.of("SKILL_SELECTED",0,ToolResults.json(snapshot),"running"));
         if(!admission.tryAcquire())return trace.finish(snapshot,SkillRunner.Status.CAPACITY,"当前执行容量已满，请稍后重试。 / Skill capacity reached.",null,"SKILL_CAPACITY");

@@ -28,10 +28,18 @@ class StreamingResearchBudgetWiringTest {
   var streamer=mock(DashScopeAgentStreamer.class);var boundary=OperationBoundary.unrestricted();
   var budget=mock(ModelCallBudget.class);var requests=new AtomicInteger();
   when(streamer.stream(anyString(),anyList(),any(),any(),any(),same(boundary),same(budget)))
-   .thenReturn(new ChatResponse(List.of(new Generation(new AssistantMessage("{\"support\":\"INSUFFICIENT\",\"reason\":\"private candidate reason\"}")))));
+   .thenReturn(new ChatResponse(List.of(new Generation(new AssistantMessage("{\"assessments\":[{\"id\":\"S1\",\"support\":\"INSUFFICIENT\",\"reason\":\"private candidate reason\"}]}")))));
   var model=new StreamingResearchModel(streamer,boundary,()->{requests.incrementAndGet();return budget;});
   var rejected=assertThrows(IllegalStateException.class,()->model.verifyCandidate("account locked","already verified [C1]",List.of(),Duration.ofSeconds(1),()->false));
   assertEquals("RESEARCH_UNSUPPORTED_ANSWER",rejected.getMessage());assertNull(rejected.getCause());assertEquals(1,requests.get());
+ }
+ @Test void anOverallSupportedVerdictCannotReplaceCompleteSegmentCoverage() {
+  var streamer=mock(DashScopeAgentStreamer.class);var boundary=OperationBoundary.unrestricted();
+  when(streamer.stream(anyString(),anyList(),any(),any(),any(),same(boundary)))
+   .thenReturn(new ChatResponse(List.of(new Generation(new AssistantMessage("{\"support\":\"SUPPORTED\",\"reason\":\"overall impression\"}")))));
+  var model=new StreamingResearchModel(streamer,boundary);
+  var failure=assertThrows(IllegalStateException.class,()->model.verifyCandidate("account locked","Pending verification [C1]\nYou report it is complete [C1]",List.of(),Duration.ofSeconds(1),()->false));
+  assertEquals("RESEARCH_INVALID_JUDGE",failure.getMessage());assertNull(failure.getCause());
  }
  @Test void budgetRefusalBeforeCandidateJudgeDoesNotSendHttp() {
   var streamer=mock(DashScopeAgentStreamer.class);
