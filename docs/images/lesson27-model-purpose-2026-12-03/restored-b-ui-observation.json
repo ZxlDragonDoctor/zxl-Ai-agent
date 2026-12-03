@@ -1,0 +1,19 @@
+{
+  "backendCommit": "91f43f4",
+  "frontendCommit": "91f4813",
+  "runId": "b3f30d62-69be-4e28-a223-a93714264eb5",
+  "conversationId": "761cee0d-e7ee-4c0f-b8a8-60f8e41d41ef",
+  "policyLength": 118,
+  "sameOriginalRun": true,
+  "submitButtonVisible": true,
+  "invalidPolicyEventWarning": false,
+  "postChatRequests": 0,
+  "steps": [
+    "login same tenant employee",
+    "restore original stored run",
+    "expand execution flow",
+    "see structured draft and proposal button",
+    "switch English"
+  ],
+  "scope": "Actual fixed clean frontend restoration, no model rerun and no proposal submitted in this check."
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03T16:33:33.192Z",
+  "passed": true,
+  "nodes": 161,
+  "edges": 219,
+  "steps": [
+    "3D model-purpose source reader",
+    "2D evidence filter",
+    "actual segment evidence node click",
+    "documented-by one-hop includes lesson27",
+    "English segment reader",
+    "English model-purpose evidence reader"
+  ],
+  "scope": "Clean committed 91f4813 frontend plus only owned catalogue/doc changes; local preview5232, not deployment. No personal mastery or notes modified."
+}

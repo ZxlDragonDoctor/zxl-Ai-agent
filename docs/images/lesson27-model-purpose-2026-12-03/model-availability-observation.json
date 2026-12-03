@@ -1,0 +1,10 @@
+{
+  "recordedAtUtc": "2026-12-03T15:23:43.094747+00:00",
+  "officialReference": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model",
+  "accessedDate": "2026-12-03",
+  "modelsListReadOnlyStatus": 200,
+  "reviewIdListed": "qwen3.8-max-0902",
+  "generationIdListed": "qwen3.7-plus-2026-05-26",
+  "actualInvocationsCompleted": true,
+  "scope": "Summarizes read-only /models responses observed in this session and subsequent actual component invocations; no credentials or account-wide model inventory. Listed ID and fixed request name do not independently establish immutable weights, performance or production delivery."
+}

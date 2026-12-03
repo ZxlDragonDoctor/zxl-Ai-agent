@@ -1,0 +1,31 @@
+{
+  "configuredGeneration": "qwen3.7-plus-2026-05-26",
+  "sourceCommit": "91f43f4620d2ddf42bed669efa06bb0a3dfe29a2",
+  "mainHttpHealth": 200,
+  "roles": {
+    "main": {
+      "pid": 29688,
+      "tcpConnected": true,
+      "artifactAndClassMatched": true,
+      "createdAtUtc": "2026-12-03T15:30:20.0468950Z",
+      "port": 18561
+    },
+    "worker": {
+      "pid": 32924,
+      "tcpConnected": true,
+      "artifactAndClassMatched": true,
+      "createdAtUtc": "2026-12-03T15:30:08.6979260Z",
+      "port": 18562
+    },
+    "mcp": {
+      "pid": 15860,
+      "tcpConnected": true,
+      "artifactAndClassMatched": true,
+      "createdAtUtc": "2026-12-03T15:30:14.8989020Z",
+      "port": 18563
+    }
+  },
+  "configuredReview": "qwen3.8-max-0902",
+  "scope": "Process/class/artifact and TCP/HTTP checks before browser operations; configured model IDs are nominal configuration, not independent provider-weight receipts.",
+  "jarSha256": "31f89a1f7342f75c4af6c07f2ef49e6993d10b2b629428c0cdeafc7fbd2a92aa"
+}

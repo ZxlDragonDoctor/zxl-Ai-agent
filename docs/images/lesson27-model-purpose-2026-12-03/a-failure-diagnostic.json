@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "91f43f4620d2ddf42bed669efa06bb0a3dfe29a2",
+  "runId": "a9a070af-66d4-470e-a8c4-4d0c96bcd0d6",
+  "stage": "MODEL_ANSWER",
+  "category": "RESEARCH_MODEL_NETWORK_UNAVAILABLE",
+  "causeTypes": ["java.lang.IllegalStateException", "org.springframework.web.reactive.function.client.WebClientRequestException", "java.io.IOException"],
+  "selectionSettledTokens": 554,
+  "remainingBeforeAnswerMs": 19095,
+  "answerTransportElapsedMs": 1164,
+  "answerFrames": 0,
+  "answerFirstFrameMs": null,
+  "unknownReservationTokens": 4096,
+  "loggedRunId": null,
+  "scope": "Whitelisted values from adjacent timing and failure logs plus real PG during a sequential A/B harness. This failure is in answer generation, not the older selection/20s/SocketException scenario. Missing model-thread MDC correlation prevents treating these adjacent logs as a general concurrent tracing guarantee. No request headers, URLs, raw exceptions or credentials published; network root cause remains unknown."
+}

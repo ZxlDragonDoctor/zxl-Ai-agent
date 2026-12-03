@@ -1,0 +1,9 @@
+{
+  "backendCommit": "91f43f4",
+  "scope": "Clean committed frontend plus exactly the metadata parser fix, no other dirty frontend files.",
+  "frontendCommit": "91f4813",
+  "root": "target/lesson27-policy-parser-clean/zxl-Ai-agent-fronted",
+  "proxyTarget": "http://127.0.0.1:18561",
+  "staticIndexSha256": "22ed0313e0663a8f2ad2a98c6e87c60120fcbce525ec873bc11395c60eb10363",
+  "pid": 37584
+}

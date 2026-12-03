@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "91f43f4",
+  "frontendCommit": "45a6f6a",
+  "thinkingEnabled": false,
+  "tenantLabel": "a",
+  "runId": "a9a070af-66d4-470e-a8c4-4d0c96bcd0d6",
+  "conversationId": "fb58342a-52b6-43eb-848e-5e73d35cdbaf",
+  "status": "error",
+  "skillStatus": "FAILED",
+  "code": "RESEARCH_MODEL_NETWORK_UNAVAILABLE",
+  "version": "v5",
+  "eventTypes": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "SKILL_SELECTED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "TOOL_REQUESTED",
+    "TOOL_STARTED",
+    "TOOL_COMPLETED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_TERMINAL",
+    "STEP_COMPLETED"
+  ],
+  "draftPresent": false,
+  "sameOriginalSkillBudgetMs": 30000
+}
