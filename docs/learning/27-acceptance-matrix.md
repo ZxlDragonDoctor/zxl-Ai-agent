@@ -1,5 +1,35 @@
 # 第27课：固定版本验收矩阵
 
+## 2026-12-04模型用途配置增量：乙小样本闭环，甲生成网络失败
+
+| 层次 | 已有证据 | 边界 |
+| --- | --- | --- |
+| v1正式旧产物 | `d967cfa` 甲缺引用在审核前拒绝/2 SETTLED；乙SUCCEEDED/3 SETTLED但无依据停止重登、工号部门及再次模板，质量FAILED | 不是新用途配置的正式结果；PG零提案/零单，18旧会话与3旧账户不变 |
+| 固定评审模型组件 | 同v1四项改max全部符合助手期望；扩展12项同样符合 | 助手构造与核对，非独立真人标注、非holdout、非一般可靠保证 |
+| 固定生成模型组件 | dated-plus四项中英均ANSWERED，助手原文核对未发现此前伪造字段 | 未替代MCP/PG正式双租户 |
+| 独立配置与测试 | 路由4项、PG3项通过；审核禁止fallback，原三调用/30秒/actor/run预算 | 快照reviewModel为名义配置，不是provider回执；日期ID不保证权重不可变 |
+| 父合并回归 | 首轮102项/2失败保留，两澄清测试仅允许无I/O身份getter后仍禁止其他交互；最终102项（PG14）23:22:39+08全部通过，`target/lesson27-model-purpose-parent-final.log` | 控制回归不证明语义质量 |
+| 新配置甲 | `91f43f4`，run `a9a070af-66d4-470e-a8c4-4d0c96bcd0d6`：MODEL_ANSWER网络失败，selection SETTLED554，answer0帧/1.164秒/发起前余19.095秒，accepted2、UNKNOWN4096，无草稿或提案 | 不是选择阶段/旧20秒SocketException事件；根因未知，正常闭环未验 |
+| 新配置乙 | run `b3f30d62-69be-4e28-a223-a93714264eb5` SUCCEEDED、3SETTLED，助手核对未见旧虚构字段；原run完成提案PENDING→甲跨租户404→独立账号批准→执行1单→同回执重放，PG0/0/0/1/1 | 仅成功小样本，不是第27/22课整套通过 |
+| 新前端与状态保护 | 旧policy上限100拒绝新118；`91f4813`仅有界调整512，fixture先13/2失败后四套19全绿，隔离全121测试及生产构建通过；干净前端恢复原乙run中英按钮，不重发模型；20旧会话/旧账户及UNKNOWN保留 | 不改写首败或以构建替代实际页面 |
+| 第21课日志关联缺口 | 模型时序日志MDC runId=null，本次串行相邻日志与PG辅助归属 | 排队/执行日志关联待补，不足断言整个W3C trace损坏，个人状态不动 |
+
+[模型用途与质量课程](27-model-purpose-quality.md) · [v1独立PG观测](../images/lesson27-segment-review-2026-12-03/independent-pg-observation.json)。旧数据manual/Human-selected命名不等于独立真人标注，详见新课程术语说明。
+
+新批次证据：[甲生成失败诊断](../images/lesson27-model-purpose-2026-12-03/a-failure-diagnostic.json) · [独立PG核对](../images/lesson27-model-purpose-2026-12-03/independent-pg-observation.json) · [乙审批与回执](../images/lesson27-model-purpose-2026-12-03/approval-b-observation.json)。后端`91f43f4`包SHA-256：`31f89a1f7342f75c4af6c07f2ef49e6993d10b2b629428c0cdeafc7fbd2a92aa`，专用review路由`d179518`。原FAILED保留，整课进行中。
+
+## 2026-12-03逐段审核增量：覆盖不是语义真值
+
+| 层次 | 实际结果 | 尚不能证明 |
+| --- | --- | --- |
+| 合同与正式接线 | `b8d54d1`、`7934e57`、`0fd6f48` 实现完整连续段、严格一一覆盖、第三次审核共原run预算/30秒；旧独立v3 SYSTEM逐字兼容 | 每段模型判断正确、整课通过 |
+| 干净自动回归 | 15类93项（真实PG14项）通过；`target/lesson27-segment-parent-green.log`，2026-12-03 22:36:42 | 新产物真实供应商及页面验收 |
+| 旧v3完整候选回放 | 同两份原失败候选各一次，均 INSUFFICIENT，能指出原问题没有用户核验报告 | 原正式误放不存在、稳定复现、供应商内部根因已确定 |
+| 新协议四项组件工具 | `d967cfa` 提供两份原bad完整325/349字符和两项人工原文正对照；原plus四项3匹配、原乙误放；max对照与后续见上方增量 | 独立留出、一般质量、正式MCP/PG全链通过 |
+| 新协议正式甲乙页面 | 旧v1已实际甲缺引用拒绝/乙语义FAILED；新用途配置的甲失败与乙审批/PG/页面结果见上方2026-12-04增量 | 甲正常闭环及整套矩阵仍未通过 |
+
+原始 **FAILED** 与 UNKNOWN 保留。审核覆盖和模型语义分别核对，不因新协议代码或控制测试通过覆盖旧失败。[课程与源码导读](27-segment-review.md) · [旧v3回放原始数据](../images/lesson27-segment-review-2026-12-03/old-v3-full-replay.json)
+
 ## 2026-12-03补验：控制回归与真实质量分开
 
 - `04e62cd`正式Love预算接线干净18项通过，真实Love页面/供应商一次SETTLED/120token/预留归零，见[Love预算](23-love-budget-boundary.md)。第26课HTTP探针8项脚本测试通过，真实供应商网络根因仍未知，见[连接边界](26-http-connection-failure-boundary.md)。
