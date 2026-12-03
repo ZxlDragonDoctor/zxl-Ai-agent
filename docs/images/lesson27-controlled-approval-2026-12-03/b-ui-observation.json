@@ -1,0 +1,12 @@
+{
+  "backendCommit": "a0a97d7",
+  "proposalId": "0c102de0-95bc-47b7-a4e0-65e0e095b687",
+  "approveHttp": 200,
+  "approvedVersion": 2,
+  "logoutHttp": 204,
+  "sameCookieExecuteHttp": 401,
+  "sameCookieExecuteCode": "UNAUTHENTICATED",
+  "scope": "Controlled model in separate lab PG. Actual approve/logout UI then authenticated protocol replay with captured original credentials, no ticket creation.",
+  "originalCookieCapturedFromActualLogoutRequest": true,
+  "captureTimingBoundary": "Headers were retained from the actual outgoing logout request and persisted for replay. No claim that persistence preceded server-side revocation."
+}

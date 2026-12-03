@@ -1,0 +1,10 @@
+{
+  "kind": "read-only-runtime-identity-check",
+  "checks": [
+    {"shell": "Windows PowerShell 5", "exitCode": 0, "verified": true},
+    {"shell": "PowerShell 7", "exitCode": 0, "verified": true}
+  ],
+  "ownershipEnumerationUnavailable": true,
+  "scope": "Existing processes, creation times, artifacts, TCP reachability and health checked; no model calls, restarts or business writes. Listener ownership enumeration unavailable.",
+  "redaction": "Database names, private paths, PIDs and timestamps omitted."
+}

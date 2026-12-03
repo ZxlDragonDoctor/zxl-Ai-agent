@@ -1,0 +1,13 @@
+{
+  "backendCommit": "a0a97d7",
+  "scope": "Controlled model, separate cloned PG and dedicated roles. Real browser review/reject; execute attempt is authenticated HTTP, not a hidden UI button.",
+  "proposalId": "12c2132f-2d04-4549-9b05-c1825c27f615",
+  "pending": true,
+  "rejectHttp": 200,
+  "outcome": "REJECTED",
+  "executeButtonAbsent": true,
+  "forcedExecuteHttp": 409,
+  "forcedExecuteCode": "APPROVAL_NOT_GRANTED",
+  "languageSwitch": "zh-to-en",
+  "noProviderCalls": true
+}

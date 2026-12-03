@@ -1,0 +1,7 @@
+{
+  "kind": "controlled-fixture-v2-not-provider",
+  "counts": {"selection": 2, "answer": 2, "judge": 0, "embeddingAttempts": 2, "rejected": 0},
+  "scope": "Two embedding requests seeded formal imports; the final count remained two after the two keyword workflows. Synthetic usage and vectors do not prove provider availability, judge quality or semantic quality.",
+  "earlierFixture": {"selection": 3, "successfulWorkflows": 0, "scope": "Retained profile mismatch failures, excluded from successful workflows."},
+  "redaction": "Only numeric counters and boundaries retained; requests, credentials and private paths omitted."
+}

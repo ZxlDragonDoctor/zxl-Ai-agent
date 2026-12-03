@@ -1,0 +1,12 @@
+{
+  "kind": "controlled-model-isolated-pg",
+  "proposals": [
+    {"label": "A", "outcome": "REJECTED", "version": 2, "tickets": 0},
+    {"label": "B", "outcome": "APPROVED", "version": 2, "tickets": 0}
+  ],
+  "session": {"revoked": true, "originalReviewerMatched": true},
+  "oldTicketsUnchanged": true,
+  "sourceTicketsUnchanged": true,
+  "scope": "Read-only ticket audit, not independent proof of zero changes to every source table.",
+  "redaction": "Only status, version, counts and boolean checks retained; identifiers and private paths omitted."
+}
