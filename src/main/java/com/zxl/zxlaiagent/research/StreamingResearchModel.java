@@ -103,7 +103,7 @@ public final class StreamingResearchModel implements ResearchRunner.Model, Resea
             }
             // Do not attach provider bodies, headers, request URIs or arbitrary messages as a public cause.
             String safe=code==null?"RESEARCH_MODEL_FAILED":code;
-            LOG.warn("Research model failure category={}, causalTypes={}",safe,String.join(" -> ",causeTypes));
+            LOG.warn("Research model failure category={}, causalTypes={}, runId={}, taskId={}",safe,String.join(" -> ",causeTypes),ResearchDiagnosticContext.runId(),ResearchDiagnosticContext.taskId());
             throw new IllegalStateException(safe);
         }
     }

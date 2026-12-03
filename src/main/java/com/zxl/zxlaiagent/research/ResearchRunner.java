@@ -40,6 +40,9 @@ public final class ResearchRunner {
     }
     public interface CandidateJudge { void verifyCandidate(String question,String candidate,List<JsonNode> evidence,Duration remaining,BooleanSupplier cancelled); }
     private CandidateJudge candidateJudge;
+    private String diagnosticRunId;
+    /** Package-only factory binding; this value is never consulted for authorization. */
+    ResearchRunner withDiagnosticRun(String runId){this.diagnosticRunId=ResearchDiagnosticContext.id(runId);return this;}
     public interface Verifier { List<JsonNode> verify(List<JsonNode> hits,Duration remaining,BooleanSupplier cancelled); }
     public interface ModelGate { <T> T call(Supplier<T> action); }
     private static final ObjectMapper JSON=new ObjectMapper();
@@ -65,6 +68,9 @@ public final class ResearchRunner {
         public void accept(AgentExecutionEvent event){target.accept(event);}
     }
     public String run(String question,Duration budget,BooleanSupplier cancelled,Consumer<AgentExecutionEvent> events,ModelGate gate){
+        return ResearchDiagnosticContext.call(ResearchDiagnosticContext.capture(diagnosticRunId),()->runInDiagnosticScope(question,budget,cancelled,events,gate));
+    }
+    private String runInDiagnosticScope(String question,Duration budget,BooleanSupplier cancelled,Consumer<AgentExecutionEvent> events,ModelGate gate){
         var stage=new java.util.concurrent.atomic.AtomicReference<>(Stage.VALIDATION);
         try{return execute(question,budget,cancelled,events,gate,stage);}
         catch(RuntimeException failure){diagnose(stage.get(),failure);throw failure;}
@@ -156,7 +162,7 @@ public final class ResearchRunner {
             if(!verifier.verify(checked,remaining(end,cancelled),cancelled).equals(checked))throw new IllegalStateException("RESEARCH_EVIDENCE_CHANGED_BEFORE_DISPATCH");
             stage.set(Stage.MODEL_ANSWER);
             var answerBudget = remaining(end,cancelled);
-            LOG.info("Research answer handoff remainingMs={}", answerBudget.toMillis());
+            LOG.info("Research answer handoff remainingMs={}, runId={}, taskId={}", answerBudget.toMillis(),ResearchDiagnosticContext.runId(),ResearchDiagnosticContext.taskId());
             return model.answer(question,checked,answerBudget,cancelled);
         });},end,cancelled);
         stage.set(Stage.ANSWER_VALIDATION);
@@ -191,7 +197,7 @@ public final class ResearchRunner {
             if(current instanceof SecurityFailure&&code==null)code="RESEARCH_AUTHORIZATION_FAILED";
             if(current instanceof CancellationException)code="RESEARCH_CANCELLED";
         }
-        LOG.warn("Research failure stage={}, code={}, exceptionTypes={}",stage,code==null?"RESEARCH_EXECUTION_FAILED":code,String.join(" -> ",types));
+        LOG.warn("Research failure stage={}, code={}, exceptionTypes={}, runId={}, taskId={}",stage,code==null?"RESEARCH_EXECUTION_FAILED":code,String.join(" -> ",types),ResearchDiagnosticContext.runId(),ResearchDiagnosticContext.taskId());
     }
     private void publishToolFailure(Consumer<AgentExecutionEvent> events, Selection choice, long elapsedMs, String code, String message) {
         publish(events, AgentExecutionEvent.tool("TOOL_FAILED", 1, choice.callId(), choice.name(), choice.arguments(),
@@ -205,7 +211,8 @@ public final class ResearchRunner {
     }
     private static <T>T bounded(Supplier<T> action,long end,BooleanSupplier cancelled){
         check(end,cancelled);Future<T> f;
-        try{f=MODELS.submit(()->{check(end,cancelled);return action.get();});}catch(RejectedExecutionException e){throw new IllegalStateException("RESEARCH_CAPACITY");}
+        var correlation=ResearchDiagnosticContext.capture(null);
+        try{f=MODELS.submit(()->ResearchDiagnosticContext.call(correlation,()->{check(end,cancelled);return action.get();}));}catch(RejectedExecutionException e){throw new IllegalStateException("RESEARCH_CAPACITY");}
         try{while(true){check(end,cancelled);try{return f.get(Math.min(50,Math.max(1,remaining(end,cancelled).toMillis())),TimeUnit.MILLISECONDS);}catch(TimeoutException poll){}}}
         catch(InterruptedException e){Thread.currentThread().interrupt();throw new CancellationException("RESEARCH_CANCELLED");}
         catch(ExecutionException e){if(e.getCause() instanceof RuntimeException r)throw r;throw new IllegalStateException("RESEARCH_MODEL_FAILED",e.getCause());}

@@ -94,9 +94,9 @@ public final class ScopedResearchFactory {
    try{return json.readTree(response.body());}catch(java.io.IOException invalid){throw new IllegalStateException("EVIDENCE_GATEWAY_FAILED");}
   };
   var model=budgets==null||!budgets.enabled()?new StreamingResearchModel(streamer,boundary):new StreamingResearchModel(streamer,boundary,()->budgets.call(actor,runId),budgets.router());
-  if(!skill)return ResearchRunner.authorized(gateway,model,new McpEvidenceVerifier(port,boundary),boundary);
+  if(!skill)return ResearchRunner.authorized(gateway,model,new McpEvidenceVerifier(port,boundary),boundary).withDiagnosticRun(runId);
   var judge=candidateReviewRouter==null?model:new StreamingResearchModel(streamer,boundary,
     ()->budgets==null||!budgets.enabled()?null:budgets.call(actor,runId),candidateReviewRouter);
-  return ResearchRunner.authorizedSkill(gateway,model.forSkillAdvice(),new McpEvidenceVerifier(port,boundary),boundary,judge);
+  return ResearchRunner.authorizedSkill(gateway,model.forSkillAdvice(),new McpEvidenceVerifier(port,boundary),boundary,judge).withDiagnosticRun(runId);
  }
 }
