@@ -6,6 +6,8 @@
 
 第27课逐段审核增量：`b8d54d1`/`7934e57`/`0fd6f48`/`d967cfa` 已实现覆盖合同、策略标记、正式第三次调用接线及四项完整候选工具。干净15类93项（含真实PG14项）控制回归通过；截至该93项批次新协议真实模型和页面尚未验收；后续v1实测见上方模型用途增量。旧 v3 同两份完整失败候选各回放一次均为 INSUFFICIENT，与原正式两次误放并存，表明观察到不稳定，不能确认供应商内部根因。原语义 FAILED、第27课进行中及个人状态不变。[逐段审核课程与边界](27-segment-review.md)
 
+2026-12-04第21课补齐：`13f2782`修复普通Research/Skill可信run绑定及模型线程白名单/恢复，父任务143项（PG16）通过。新产物一次甲v5请求的三条模型日志与handoff同runId，3SETTLED共2041token、预留归零，页面独立审批/1单/同回执及跨租户404已核对；22旧会话、旧账户/调用/审批与UNKNOWN保留。乙前批成功在91f43f4，不能合并为同版本双租户；旧网络根因和全量质量/容量/故障矩阵仍未解决。[关联补齐与截图](21-research-log-correlation.md)
+
 ## 长期执行约定
 
 前批真实结果：干净`6d0b120`甲乙v5/30秒第三次judge后仍误放伪造“用户报告已核验”，**语义验收FAILED**，没有提案或审批。见[正式语义门实测](../images/lesson27-semantic-gate-live-2026-12-03/README.md)和[前a0正式实测](../images/lesson27-quality-v2-formal-2026-12-02/README.md)。85项控制回归通过不等于模型质量通过，整课仍进行中。
@@ -40,13 +42,13 @@
 | 18 | 注入防护与运行隔离 | **进行中**。研究回答使用固定证据字段，本地回源有流式字节上限，工具事件复核后发布。已实测一例恶意来源。文件与网络隔离及完整攻击评估待实施 | [任务包](18-prompt-injection-and-runtime-isolation.md) · [实现记录](18-implementation.md) |
 | 19 | 人工审批与业务写入 | **已验收**。真实模型和 MCP 生成草稿，浏览器双人审批，PostgreSQL 写入及回执重放已核对 | [课程](19-human-approval-and-ticket-write.md) · [真实链路截图](../images/lesson19-live-2026-11-13/README.md) |
 | 20 | 执行事件与断线恢复 | **已验收**。正式多 Agent 支持 SSE 自动重连、重启后恢复列表和发布超时后的终态补记 | [课程与工程任务](20-execution-events-and-reconnection.md) |
-| 21 | 日志、指标与追踪 | **已验收**。已验证真实模型用量、JMX 指标快照与 MCP 到 Worker 的 W3C 父子追踪。已验证 Worker 不可用后的工具失败和本地清理。本地 Collector 已接收三段知识链路 span；2026-12-04发现研究模型队列/执行日志MDC runId缺失待补，不据此否定整个W3C trace | [学习任务](21-agent-observability.md) |
+| 21 | 日志、指标与追踪 | **已验收**。已验证真实模型用量、JMX 指标快照与 MCP 到 Worker 的 W3C 父子追踪。已验证 Worker 不可用后的工具失败和本地清理。本地 Collector 已接收三段知识链路 span；2026-12-04发现的研究模型MDC缺口已由13f2782补齐，143项回归和一次真实甲三调用同run日志/审批闭环有证据；不外推供应商并发或整个W3C trace | [学习任务](21-agent-observability.md) |
 | 22 | Agent 评估与持续改进 | **进行中**。30 个固定案例和离线评分器已实现，真实冒烟、证据汇总和报告面板已接通。已实测空召回拒答和模型等待超时。已跑一组真实提示词配对。已实测两道拒答保留题，页面区分实测与缺证据。5 道知识引用题已实测，4 道通过。权限组 5 题、2 道草稿待审批题已有真实证据。空库冗余向量请求已修正，25 项检索测试通过，新 Worker 已有真实 HTTP 无降级拒答证据；保留旧模型与降级失败。全量案例与重复对照待完成 | [课程](22-agent-evaluation.md) |
 | 23 | 预算、路由与降级 | **进行中**。可选开关接入正式多 Agent/Research，真实 HTTP 拒答闭环结算 1869 token；有限主备通过夹具验收。已补运行创建日归集的租户共享周期预算，29项定向回归通过；新周期机制真实HTTP双层结算2114已验证；其他入口与持久审计待补齐 | [课程与边界](23-budget-routing-and-fallback.md) · [调用边界](23-usage-integration.md) |
 | 24 | 可复现部署与交付 | 进行中：低权限容器、真实模型、有序恢复和PG逻辑备份恢复已验证，12表/1024维向量/报告预算匹配；文件卷与PG成对恢复及新写入已验证；兼容小版本A/B回退及数据读写已验证；本地CA HTTPS、Secure Cookie、SSE与可信重启已实测；云端CI通过814项Java/真实PG、115项前端、136项交付工具测试；产物核验见持续集成记录。公网证书续期和完整业务待补齐 | [任务](24-reproducible-deployment.md) · [备份恢复证据](../images/lesson24-recovery-2026-11-23/README.md) · [文件卷恢复](../images/lesson24-paired-recovery-2026-11-23/README.md) · [应用回退](../images/lesson24-release-2026-11-24/README.md) · [HTTPS](../images/lesson24-tls-2026-11-24/README.md) · [CI](24-continuous-integration.md) |
 | 25 | 容量、性能与背压 | 已实现有界负载、双层拒绝指标和单实例租户准入；真实模型小负载、双租户、PG结算、页面和恢复后新任务有证据。拒绝遗留账户已用受守卫事务修复，15项真实PG回归及修复版连续5次HTTP拒绝复验通过，账户/归属无持久残留；旧失败现场保留。本地队列1→4→1单参数对照已完成，不外推生产吞吐/P95或分布式公平配额；完整容量基线仍未声明 | [课程](25-capacity-and-backpressure.md) · [分层证据](../images/lesson25-capacity-2026-11-25/README.md) · [补偿边界](25-rejected-run-budget-cleanup.md) |
 | 26 | 故障演练与恢复 | **进行中**：终态快照工具已实现；正式Worker独立进程与相关回归43项通过。真实HTTPembedding知识页面完成停机→明确错误→原资料恢复→新写入→英文刷新，PG哈希/修订/1024维向量独立核对通过。预算独立进程、PG在途事务和真实HTTP模型流故障分别通过17/21/45项相关回归；主JVM重启终态与双租户页面保持；在途JVM死亡后真实lease到期只补1条interrupted且不退款/重发，17项相关回归通过。旧失败保留；真实供应商故障及综合矩阵仍待补，不把单项恢复外推为整课通过 | [任务](26-failure-drills-and-recovery.md) · [实现](26-implementation.md) · [真实恢复](../images/lesson26-live-2026-11-29/README.md) |
-| 27 | 完整业务链验收 | 进行中：固定8fb版甲乙真实引用→独立审批→各1工单/同回执、来源及账本独立PG核对通过，旧失败/UNKNOWN保留。甲回答含未证实已核验表述待改进；已补乙审批负例及原会话撤销；甲网络失败、拒绝后执行和控制/容量/故障仍待补。两版8题真实组件评估保留未过质量门，不当作PG整链通过；新用途配置102项通过，新甲MODEL_ANSWER网络失败/UNKNOWN4096保留，新乙原run已完成页面独立审批/1单及同回执重放，乙仅成功小样本，甲正常闭环待验 | [矩阵](27-acceptance-matrix.md) · [双租户实测](../images/lesson27-diagnostics-live-2026-12-02/README.md) · [任务](27-enterprise-acceptance.md) · [v5实测](../images/lesson27-v5-live-2026-12-01/README.md) · [安全诊断](27-safe-skill-diagnostics.md) |
+| 27 | 完整业务链验收 | 进行中：固定8fb版甲乙真实引用→独立审批→各1工单/同回执、来源及账本独立PG核对通过，旧失败/UNKNOWN保留。甲回答含未证实已核验表述待改进；已补乙审批负例及原会话撤销；甲网络失败、拒绝后执行和控制/容量/故障仍待补。两版8题真实组件评估保留未过质量门，不当作PG整链通过；新用途配置102项通过，新甲MODEL_ANSWER网络失败/UNKNOWN4096保留，新乙原run已完成页面独立审批/1单及同回执重放，乙仅成功小样本；后续13f2782的甲新单例已完成三调用关联/独立审批/1单及回执，不能合并成固定新版本双租户验收 | [矩阵](27-acceptance-matrix.md) · [双租户实测](../images/lesson27-diagnostics-live-2026-12-02/README.md) · [任务](27-enterprise-acceptance.md) · [v5实测](../images/lesson27-v5-live-2026-12-01/README.md) · [安全诊断](27-safe-skill-diagnostics.md) |
 | 28 | 面试复盘与独立设计 | 完整学习材料及10张源码证据卡已交付；用户独立设计、编码和表达尚未评估，不代表全部工程结项 | [课程](28-interview-and-independent-design.md) · [证据卡](28-interview-evidence-cards.md) |
 
 ## 下一批
