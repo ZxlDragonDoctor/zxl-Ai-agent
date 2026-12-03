@@ -4,6 +4,8 @@
 
 运行 node scripts/lesson27/approval-negative.mjs。LESSON27_NEGATIVE_OUTPUT 可指定已有私有目录，已有 draft 文件的租户不会再调用模型。该恢复方式保留先前结果，尚不能恢复丢失的 HTTP 会话。
 
+复验其他干净候选时，先在 `target/lesson27-private/` 下人工核对并保存只含 `sourceCommit`（完整40位）和 `jarSha256`（64位）的 JSON，再用 `LESSON27_EXPECTED_MANIFEST` 指向它。默认仍固定原8fb产物；显式候选也必须通过同样三角色、端口、PID、启动类、实际文件摘要及代理检查，不能只修改运行记录绕过身份核验。摘要绑定文件，不独立证明源码出处，干净源码构建记录应另存。测试 `candidate-manifest.test.mjs` 覆盖候选不符和角色缺失拒绝。
+
 LESSON27_PROXY_CONFIG 可指定启动5232进程实际引用的独立代理配置，默认target/mcp-fix-preview.mjs，支持实际相对启动路径。配置必须明确指向http://127.0.0.1:18561并绑定回环。脚本不启动服务、不登录线上、不无限重试；每个租户每个独立输出目录最多发起一次模型请求，单次HTTP有95秒上限，模型定义仍固定v5/30000ms。新目录代表新请求，不能借此刷绿。覆盖缺失会写complete=false并非零退出。
 
 撤销之前先把原 Cookie 与 CSRF 写入私有目录，logout 返回 204 后忽略删除 Cookie 的响应更新，再携带原 Cookie/CSRF 执行。每条 HTTP 请求先记 started，响应或网络失败立即落盘，后续断言失败也保留前面记录；日志只记路由、状态码和脱敏失败阶段。凭据仅留在 target 下，不提交。

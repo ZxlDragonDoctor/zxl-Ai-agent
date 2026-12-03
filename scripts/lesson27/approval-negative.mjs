@@ -6,9 +6,12 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {pathToFileURL} from 'node:url'
-export function assertRuntime(runtime){
- assert.equal(runtime.sourceCommit,'8fb95a779112f80a0bb0ea2174f9d47e5d98f5af','fixed artifact required')
- assert.equal(runtime.jarSha256,'d7cfcc0c29c6d387e47f3bfe00fb7e435c43ee34a003d810128ca5a78777a219','fixed artifact hash required')
+const BASELINE={sourceCommit:'8fb95a779112f80a0bb0ea2174f9d47e5d98f5af',jarSha256:'d7cfcc0c29c6d387e47f3bfe00fb7e435c43ee34a003d810128ca5a78777a219'}
+export function assertRuntime(runtime,expected=BASELINE){
+ assert.match(expected.sourceCommit,/^[a-f0-9]{40}$/,'reviewed source commit required')
+ assert.match(expected.jarSha256,/^[a-f0-9]{64}$/,'reviewed artifact hash required')
+ assert.equal(runtime.sourceCommit,expected.sourceCommit,'fixed artifact required')
+ assert.equal(runtime.jarSha256,expected.jarSha256,'fixed artifact hash required')
  assert.deepEqual(Object.keys(runtime.roles??{}).sort(),['main','mcp','worker'],'all three runtime roles required')
  for(const [role,port] of Object.entries({main:18561,worker:18562,mcp:18563})){
   assert.equal(runtime.roles[role].port,port,'dedicated role port required')
@@ -25,7 +28,14 @@ export function coverage(rows){
  return {complete:missing.length===0,missing}
 }
 async function main(){
- const root='target/lesson27-private',runtime=JSON.parse(fs.readFileSync(root+'/runtime.json'));assertRuntime(runtime)
+ const root='target/lesson27-private',runtime=JSON.parse(fs.readFileSync(root+'/runtime.json'))
+ let expected=BASELINE
+ if(process.env.LESSON27_EXPECTED_MANIFEST){
+  const manifest=path.resolve(process.env.LESSON27_EXPECTED_MANIFEST),relative=path.relative(path.resolve(root),manifest)
+  assert.ok(relative&&!relative.startsWith('..'+path.sep)&&relative!=='..'&&!path.isAbsolute(relative),'reviewed manifest must be private and local')
+  expected=JSON.parse(fs.readFileSync(manifest))
+ }
+ assertRuntime(runtime,expected)
  const live=inspectLive(runtime)
  const dir=(process.env.LESSON27_NEGATIVE_OUTPUT ?? path.join(root,'negative-'+new Date().toISOString().replaceAll(/[:.]/g,'-')))
  assert.ok(path.resolve(dir).startsWith(path.resolve(root)+path.sep));
