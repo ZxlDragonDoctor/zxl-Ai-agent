@@ -1,5 +1,14 @@
 # 第27课：固定版本验收矩阵
 
+## 2026-12-03补验：控制回归与真实质量分开
+
+- `04e62cd`正式Love预算接线干净18项通过，真实Love页面/供应商一次SETTLED/120token/预留归零，见[Love预算](23-love-budget-boundary.md)。第26课HTTP探针8项脚本测试通过，真实供应商网络根因仍未知，见[连接边界](26-http-connection-failure-boundary.md)。
+- `9075b4d`/`6d0b120`候选门父任务干净14类85项（PG14）通过，日志 `target/lesson27-judge-parent-clean.log`；这只证明控制及记账，不证明judge判断正确。
+- 新干净`6d0b120`真实A/B各一次v5/30秒，在第三次judge后仍SUCCEEDED，但两者均伪造“用户报告已核验”。**正式语义验收FAILED，judge误放**，没有提交提案或审批。run分别为`00a09774-f83c-4283-be60-af34eab454b6`、`24bc661c-d7d7-4aeb-8f58-bfe4012d370f`。见[新门真实证据](../images/lesson27-semantic-gate-live-2026-12-03/README.md)。前a0正常链18张截图也不抵消A/B语义失败，见[前版正式证据](../images/lesson27-quality-v2-formal-2026-12-02/README.md)。
+- 隔离审批fixture明确不是真实模型：甲页面拒绝后execute409 APPROVAL_NOT_GRANTED；乙批准、logout204后原Cookie重放401 UNAUTHENTICATED。PG确认原session revoked、两个新operation零工单，见[受控审批](27-controlled-approval-lab.md)。该固定a0 fixture的judge0，不是新候选门真实质量证据。
+
+原失败、UNKNOWN和未完成整课状态保留，个人学习状态不变。
+
 记录日期：2026-12-02。状态：**进行中，不是整课全通过报告**。本表把[第27课任务](27-enterprise-acceptance.md)落实为可逐项核对的证据清单；个人掌握、笔记与阅读进度不变。后续补验应追加具体版本和运行，不覆盖失败记录。
 
 ## 先理解：代码存在、测试通过与业务验收是三种事实
