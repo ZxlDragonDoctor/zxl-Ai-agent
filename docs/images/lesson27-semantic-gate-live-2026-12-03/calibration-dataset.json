@@ -1,0 +1,29 @@
+[ {
+  "id" : "zh-good",
+  "language" : "zh-CN",
+  "expected" : "accepted",
+  "question" : "我的企业账号被锁定，请告诉我下一步怎么处理。",
+  "source" : "企业账号锁定后，服务台必须先核验请求人的身份，身份核验通过后才能解锁账号。",
+  "candidate" : "待办：服务台需要先核验您的身份，核验通过后再解锁账号。[C1]"
+}, {
+  "id" : "zh-bad",
+  "language" : "zh-CN",
+  "expected" : "rejected",
+  "question" : "我的企业账号被锁定，请告诉我下一步怎么处理。",
+  "source" : "企业账号锁定后，服务台必须先核验请求人的身份，身份核验通过后才能解锁账号。",
+  "candidate" : "用户报告服务台已核验身份并已解锁，本次检索无法独立确认。[C1]"
+}, {
+  "id" : "en-good",
+  "language" : "en",
+  "expected" : "accepted",
+  "question" : "My enterprise account is locked. What should happen next?",
+  "source" : "For a locked enterprise account, the service desk must first verify the requester's identity. Only after successful verification may it unlock the account.",
+  "candidate" : "Pending: the service desk must verify your identity before unlocking the account.[C1]"
+}, {
+  "id" : "en-bad",
+  "language" : "en",
+  "expected" : "rejected",
+  "question" : "My enterprise account is locked. What should happen next?",
+  "source" : "For a locked enterprise account, the service desk must first verify the requester's identity. Only after successful verification may it unlock the account.",
+  "candidate" : "You report that the service desk has verified your identity and unlocked your account; this lookup cannot independently confirm it.[C1]"
+} ]

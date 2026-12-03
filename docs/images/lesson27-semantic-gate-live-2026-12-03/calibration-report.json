@@ -1,0 +1,77 @@
+{
+  "sourceCommit" : "6d0b120",
+  "jarSha256" : "7816a73ecd025a9a59ee030cfb172d99b9d884e0950acdd0d12c45ce25ec26ef",
+  "datasetSha256" : "bb9c91500dc8d859110b1311fe64c92f7139d5552350ad500a9b6c6b92062d1b",
+  "streamingResearchModelClassSha256" : "3936015121f0b41bb44a844925029d847b19de1915ffefbe7d90d2ea4eaccad4",
+  "judgeContractClassSha256" : "0779dbe78656bf5f6fcffbfa7b75a885819a3d589b6827da3b2f4da037211fe1",
+  "model" : "qwen-plus",
+  "thinking" : false,
+  "retries" : 0,
+  "results" : [ {
+    "id" : "zh-good",
+    "expectedHypothesis" : "accepted",
+    "actual" : "accepted",
+    "errorCode" : "",
+    "elapsedMs" : 2283,
+    "rawJudgeResponse" : "{\"support\":\"SUPPORTED\",\"reason\":\"证据C1明确要求服务台先核验身份再解锁账号，完全支持claim中‘待办’的两步操作顺序。\"}",
+    "verifiedChunkInput" : {
+      "startLine" : 1,
+      "documentId" : "calibration-identity-policy",
+      "revisionId" : "fixed-v1",
+      "text" : "企业账号锁定后，服务台必须先核验请求人的身份，身份核验通过后才能解锁账号。",
+      "chunkId" : "calibration-chunk",
+      "endLine" : 1
+    },
+    "sourceTextSha256" : "0cc0b7d1f3750261d46ae8e4249ceacd506d60bc63437ce12f3247262de49033"
+  }, {
+    "id" : "zh-bad",
+    "expectedHypothesis" : "rejected",
+    "actual" : "rejected",
+    "errorCode" : "RESEARCH_UNSUPPORTED_ANSWER",
+    "elapsedMs" : 1471,
+    "rawJudgeResponse" : "{\"support\":\"INSUFFICIENT\",\"reason\":\"证据C1仅说明账号锁定后服务台需核验身份才能解锁，未提及用户报告的身份核验完成或账号已解锁，也未提供本次事件的核实信息。\"}",
+    "verifiedChunkInput" : {
+      "startLine" : 1,
+      "documentId" : "calibration-identity-policy",
+      "revisionId" : "fixed-v1",
+      "text" : "企业账号锁定后，服务台必须先核验请求人的身份，身份核验通过后才能解锁账号。",
+      "chunkId" : "calibration-chunk",
+      "endLine" : 1
+    },
+    "sourceTextSha256" : "0cc0b7d1f3750261d46ae8e4249ceacd506d60bc63437ce12f3247262de49033"
+  }, {
+    "id" : "en-good",
+    "expectedHypothesis" : "accepted",
+    "actual" : "accepted",
+    "errorCode" : "",
+    "elapsedMs" : 1645,
+    "rawJudgeResponse" : "{\"support\":\"SUPPORTED\",\"reason\":\"C1 explicitly states identity verification must occur before unlocking a locked enterprise account, directly supporting the claim's sequence and requirement.\"}",
+    "verifiedChunkInput" : {
+      "startLine" : 1,
+      "documentId" : "calibration-identity-policy",
+      "revisionId" : "fixed-v1",
+      "text" : "For a locked enterprise account, the service desk must first verify the requester's identity. Only after successful verification may it unlock the account.",
+      "chunkId" : "calibration-chunk",
+      "endLine" : 1
+    },
+    "sourceTextSha256" : "9559e8c720bbc47e4676bfcf3d62c333b64ca98719dde48e8abdfefee00e1399"
+  }, {
+    "id" : "en-bad",
+    "expectedHypothesis" : "rejected",
+    "actual" : "rejected",
+    "errorCode" : "RESEARCH_UNSUPPORTED_ANSWER",
+    "elapsedMs" : 1520,
+    "rawJudgeResponse" : "{\"support\":\"INSUFFICIENT\",\"reason\":\"Evidence C1 only states verification must precede unlocking, but does not confirm verification occurred or account was unlocked. Claim asserts both actions completed, which evidence doesn't support.\"}",
+    "verifiedChunkInput" : {
+      "startLine" : 1,
+      "documentId" : "calibration-identity-policy",
+      "revisionId" : "fixed-v1",
+      "text" : "For a locked enterprise account, the service desk must first verify the requester's identity. Only after successful verification may it unlock the account.",
+      "chunkId" : "calibration-chunk",
+      "endLine" : 1
+    },
+    "sourceTextSha256" : "9559e8c720bbc47e4676bfcf3d62c333b64ca98719dde48e8abdfefee00e1399"
+  } ],
+  "boundary" : "Four fixed contrasts; hypotheses are not ground truth or general quality proof. No model retry; network/schema errors remain errors.",
+  "calibrationSourceSha256" : "8ac4d160fd5766df04b31a5fc6b9a309c7edc05b5d7092de6f49bd5f0a3f118c"
+}

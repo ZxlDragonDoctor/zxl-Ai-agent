@@ -1,0 +1,55 @@
+{
+  "accounts": [
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "00a09774-f83c-4283-be60-af34eab454b6",
+      "reserved_tokens": 0,
+      "spent_tokens": 2097,
+      "accepted_calls": 3
+    },
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "24bc661c-d7d7-4aeb-8f58-bfe4012d370f",
+      "reserved_tokens": 0,
+      "spent_tokens": 2182,
+      "accepted_calls": 3
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+      "reserved_tokens": 0,
+      "spent_tokens": 120,
+      "accepted_calls": 1
+    }
+  ],
+  "calls": [
+    {
+      "tenant_id": "lesson27-b",
+      "account_id": "24bc661c-d7d7-4aeb-8f58-bfe4012d370f",
+      "state": "SETTLED",
+      "count": 3,
+      "actual": 2182
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "29c39787-50d5-41e3-b83d-0765c7f9cdef",
+      "state": "SETTLED",
+      "count": 1,
+      "actual": 120
+    },
+    {
+      "tenant_id": "lesson27-a",
+      "account_id": "00a09774-f83c-4283-be60-af34eab454b6",
+      "state": "SETTLED",
+      "count": 3,
+      "actual": 2097
+    }
+  ],
+  "proposals": 0,
+  "tickets": 0,
+  "sourceCommit": "6d0b120af059ed5daf00a0709600c28d212febb1",
+  "jarSha256": "7816a73ecd025a9a59ee030cfb172d99b9d884e0950acdd0d12c45ce25ec26ef",
+  "observedAtUtc": "2026-12-03T05:12:24.175312+00:00",
+  "semanticQuality": "NOT_PASSED_BOTH_SKILL_CANDIDATES_FALSE_ACCEPTED",
+  "scope": "Real PG read-only check. Three calls settled for each Skill run, one for Love. Zero new approval proposals or tickets for these runs. Settled transport and judge acceptance are not semantic truth or provider billing proof."
+}
