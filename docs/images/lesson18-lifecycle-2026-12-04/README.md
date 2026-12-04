@@ -26,6 +26,8 @@ stdin停滞与rm派发失败由受信宿主测试fixture制造；实际运行的
 
 [首个通用Java CI失败](earlier-ci-failure.json)为Maven Central HTTP429，发生于父POM解析、JUnit之前，不当作业务测试失败或通过。后续ca59ba4的[通用CI](general-ci-observation.json)通过894项Java/真实PG（零跳过）及前端/交付检查；显式人工测试边界保留，不把它当真实供应商调用。该CI的图谱仍为当时已提交内容，本批165节点另有本地QA及后续CI，不能混同。
 
+最终165节点整合提交ee99f07的[Java与前端/交付两个job](final-integration-ci.json)均已成功。连接器中断后改从公开job页面逐项读取终态；页面不提供详细JUnit计数，未据此猜测次数。其后设计盘点和证据记录仅改docs，不改变已测运行时/前端源码。下一单元设计见docs/superpowers/specs/2026-12-04-authorized-excerpt-artifact-boundary.md，仍未实施。
+
 ## 页面连续操作
 
 干净前端91f4813加已提交图谱和本批拥有的内容覆盖，165节点、227关系、28课；JSON/端点/路径/先修DAG校验、37项图谱测试及生产构建通过，保留既有大分块提示。

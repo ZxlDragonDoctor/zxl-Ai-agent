@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "ee99f071c930f370561c0f0ce3a4f94966af7307",
+  "workflowRun": 47274962693,
+  "jobs": [
+    {
+      "id": 144846373255,
+      "name": "enterprise-java",
+      "conclusion": "success",
+      "observedDuration": "5m47s",
+      "url": "https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/47274962693/job/144846373255"
+    },
+    {
+      "id": 144846372889,
+      "name": "frontend-and-delivery",
+      "conclusion": "success",
+      "observedDuration": "46s",
+      "url": "https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/47274962693/job/144846372889"
+    }
+  ],
+  "observation": "Public GitHub job pages after connector transport interruption and anonymous API rate limiting; both terminal job states read directly.",
+  "detailedTestCount": null,
+  "scope": "Final165-node catalogue integration status. Detailed earlier ca59ba4 Java894 counts remain in separate report; do not infer counts from public status pages. Subsequent documentation-only commits do not change tested runtime/frontend sources."
+}
