@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "ca59ba4",
+  "workflowRun": 47273505693,
+  "javaJob": 144841711409,
+  "frontendJob": 144841711691,
+  "conclusion": "success",
+  "java": {
+    "tests": 894,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "Exact ca59ba4 general CI; includes real PostgreSQL tests and fixture transports, excludes10 explicitly manual Java source classes. Does not verify real supplier calls or the later owned165-node catalogue overlay, which has separate local QA and subsequent CI."
+}

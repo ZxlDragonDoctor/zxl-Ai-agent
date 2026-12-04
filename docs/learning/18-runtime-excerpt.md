@@ -13,7 +13,7 @@ docker build -t zxl-lesson18-excerpt:local scripts/lesson18-runtime
 
 运行时先将固定标签解析为本地镜像 ID，再用该 ID 创建容器，禁用自动拉取。输入限 8 KiB，摘录限 240 字符，标准输出限 2 KiB。容器配额为 1 CPU、128 MiB 内存和 32 个进程。运行等待上限为 10 秒。
 
-本机 Docker CLI 29.7.2 可用。Docker Desktop 4.89.0 启动时无法重命名 `sailor-ingest.sock`，Linux 引擎管道未建立。真实启动器返回退出码 1，标准输出为空。
+2026-11-13首批本机 Docker CLI 29.7.2 可用。Docker Desktop 4.89.0 启动时无法重命名 `sailor-ingest.sock`，Linux 引擎管道未建立。真实启动器返回退出码 1，标准输出为空。2026-12-04本地Linux引擎已可连接，但固定镜像拉取在Docker Hub令牌端点超时，仍未记本地正向通过；Linux CI与本地负例分开记录。
 
 五项单测覆盖 UTF-8 输入和限额、启动参数和超时清理、镜像缺失、清理失败与配置不符。Docker 调用相关单测使用替身。镜像构建固定为已在 Linux 运行记录中验证的 `python:3.12-alpine` 摘要。
 
@@ -24,3 +24,5 @@ GitHub Actions 的 Ubuntu 24.04 任务使用固定摘要构建镜像。真实 Do
 桥接网络的对照容器连接到专用临时监听器。隔离容器尝试连接同一监听器时收到 `ENETUNREACH`，监听器没有收到新连接。160 MiB 合成内存探针退出码为 137，cgroup 的 `oom_kill` 计数增加 1。摘录进程随后正常完成，容器也已清理。CPU 与进程数仅核对配置和实际配额。[Linux 实测日志](https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/43268012367/job/131356698575)
 
 [图谱验收截图](../images/lesson18-runtime-excerpt-2026-11-13/README.md)
+
+2026-12-04在同一固定worker上增加[有界生命周期控制](18-worker-lifecycle.md)：共享准入、原期限、并发取消、清理失败记录与恢复围栏。启动器CLI仍只接受stdin文本，不增加任意命令或路径能力。旧5项mock测试已升级清理不存在确认，新控制测试与实际Docker检查的结果在新课程单元分层维护。

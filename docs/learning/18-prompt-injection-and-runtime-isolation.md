@@ -33,7 +33,7 @@
 | `knowledge/answer/AnswerService.java` | `untrustedSource()` 对若干显式越权句式做正则隔离；回答与引用复核 | 只覆盖已知句式，不能视为语义检测；新增保留集和正常引用对照，不靠堆正则宣称防御完成 |
 | `research/StreamingResearchModel.java` | 问题与 `untrustedEvidenceData` 用 JSON 传入，回答阶段不提供工具 | 固定结构和版本，覆盖伪造消息边界/工具请求；回答文本仍可能被资料诱导，须独立评估 |
 | `research/ResearchRunner.java` | 单次受控工具选择、严格参数、结果/输入限额、来源复核、共享截止时间 | 结果来源标签、审计脱敏、实际调用计数；发布完整工具结果也要检查，不只保护最终回答 |
-| `research/McpEvidenceVerifier.java` | 固定 loopback 原文地址、禁重定向、原文版本与位置核对、局部正则 | 当前 `ofByteArray()` 后才查 1 MiB，是分配后检查；需在读取过程中限制字节，不能称为内存防火墙 |
+| `research/McpEvidenceVerifier.java` | 固定 loopback 原文地址、禁重定向、原文版本与位置核对、局部正则；已补读取过程中1 MiB限额、慢流/编码/取消检查 | 本地回源已有分项测试；正式授权回源走独立客户端，不能用本地路径代替其验收，也不称为通用内存防火墙 |
 | `knowledge/mcp/KnowledgeLookupTool.java`、`tools/support/StructuredMcpToolCallback.java` | 只读契约、未知字段拒绝、结构化结果与有界执行 | 复用第十七课实际身份传播，模型不得选择票据、租户、URL、SQL、路径或预算 |
 | `skills/SkillRunner.java`、`SkillDefinition.java`、`SkillExecutionPolicy.java` | 定义/工具快照、范围交集、四步执行、只生成草稿 | 新增安全规则版本和运行配置摘要；外部资料、工具错误和模型输出不能修改快照与权限 |
 | `tools/TerminalOperationTool.java` | 宿主 `cmd.exe /c`，30 秒等待、输出截断与终止子进程 | 这不是独立沙箱；正式 Agent 不得直接获得该能力，保留受限教学 profile 的边界说明 |

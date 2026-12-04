@@ -1,0 +1,11 @@
+{
+  "engine": "linux",
+  "fixedImagePresent": false,
+  "imageBuild": "FAILED_REGISTRY_AUTH_ENDPOINT_NETWORK_TIMEOUT",
+  "cliExit": 1,
+  "stdoutEmpty": true,
+  "state": "FAILED",
+  "outcome": "IMAGE_UNAVAILABLE",
+  "cleanup": "VERIFIED",
+  "scope": "Actual local daemon reachable, fixed image unavailable; refusal without worker creation or host fallback. Earlier red mock control records explicitly recovered against absent exact container names. Not a positive container lifecycle test."
+}

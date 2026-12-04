@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "dda4a47",
+  "workflowRun": 47271913142,
+  "jobId": 144836278280,
+  "result": "FAILED_BEFORE_JUNIT",
+  "phase": "Maven parent POM resolution",
+  "dependency": "org.springframework.boot:spring-boot-starter-parent:3.4.6",
+  "repository": "https://repo.maven.apache.org/maven2",
+  "httpStatus": 429,
+  "surefireReportsPresent": false,
+  "source": "Decoded authenticated GitHub job logs plus missing-report annotation",
+  "scope": "External dependency rate limit; not a failed business assertion. Preserve this first failure, do not count it as executed Java or PG tests."
+}

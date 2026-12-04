@@ -36,10 +36,12 @@ docker build -t zxl-lesson18-excerpt:local scripts/lesson18-runtime
 python -B scripts/lesson18-runtime/check_lifecycle.py
 ```
 
-本地Linux Docker引擎可连接，但首次固定摘要镜像构建因Docker Hub匿名令牌端点网络连接超时失败，镜像不存在，不能称本地真实生命周期通过。Linux CI新增真实check_lifecycle：保持固定worker等待stdin EOF，实际触发10秒超时和并发取消；受控阻断rm派发后确认真实容器留下，再恢复清理并运行正常任务。实际结果待运行后补记；原check_docker的网络、只读根、OOM等检查继续保留。
+本地Linux Docker引擎可连接，但首次固定摘要镜像构建因Docker Hub匿名令牌端点网络连接超时失败，镜像不存在，不能称本地真实生命周期通过。实际CLI缺镜像负例拒绝输出、无宿主回退。Linux CI ca59ba4的18项测试、原网络/只读根/OOM检查及新check_lifecycle均已通过：保持固定worker等待stdin EOF，实际触发默认10秒超时（本次10.052秒包含收尾）；确认容器不存在，并以engine宿主/proc的PID及启动时间确认原worker进程集合退出。并发取消甲时乙原进程仍在，释放乙输入后正常完成；受控阻断rm派发确认真实容器留下、payload被抑制，重试后仍FAILED，随后正常任务通过。见[本批实际验收记录](../images/lesson18-lifecycle-2026-12-04/README.md)。
+
+首个通用Java CI dda4a47在父POM解析时遭Maven Central HTTP429，未执行JUnit，保留失败。后续ca59ba4通用CI通过894项Java/真实PG、零跳过及前端/交付检查；这是新运行，不改写首败，也不把源码清单数当作运行数或称为供应商质量验收。本批165节点图谱另有本地QA与后续CI。
 
 ## 尚未覆盖与下一单元
 
-生产Java入口、主体/运行归属的artifact ID、产物下载、路径/链接/并发替换矩阵、54例独立注入评估，以及完整页面取消/迟到结果链尚未完成。不要把固定文本工具实验写成任意代码沙箱，或把所有请求都拒绝当成攻击防御通过。
+生产Java入口、主体/运行归属的artifact ID、产物下载、路径/链接/并发替换矩阵、锁元数据回收/磁盘配额、54例独立注入评估，以及完整页面取消/迟到结果链尚未完成。死队首回归使用遗留WAITING记录夹具，不是完整控制进程硬杀恢复实测；CPU/进程数只核对配额，未触发耗尽。不要把固定文本工具实验写成任意代码沙箱，或把所有请求都拒绝当成攻击防御通过。
 
 下一单元在[第18课完整任务](18-prompt-injection-and-runtime-isolation.md)中继续实现授权产物边界；[第19课](19-human-approval-and-ticket-write.md)解释业务写入为什么另需审批。参考：[Docker强制删除](https://docs.docker.com/reference/cli/docker/container/rm/)及[容器资源约束](https://docs.docker.com/engine/containers/resource_constraints/)，2026-12-04核对；具体控制仍以项目实测为准。

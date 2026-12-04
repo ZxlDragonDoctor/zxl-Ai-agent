@@ -1,0 +1,56 @@
+{
+  "runId": 47273505836,
+  "jobId": 144841575267,
+  "sourceCommit": "ca59ba45990b4bd18480963910198131063742db",
+  "conclusion": "success",
+  "unitSummary": [
+    "Ran 18 tests in 1.049s",
+    "OK"
+  ],
+  "isolationObservations": [
+    "Container observations: {\"cpuMax\": [\"100000\", \"100000\"], \"interfaces\": [\"lo\"], \"memoryMax\": 134217728, \"outboundErrno\": 101, \"pidsMax\": 32, \"rootWrite\": \"EROFS\"}",
+    "Memory probe: exit=137, oom_kill delta=1.",
+    "Network probe: bridge control reached the listener; isolated worker did not.",
+    "Real Docker launcher: Unicode excerpt, pre-start configuration check and cleanup passed."
+  ],
+  "lifecycle": {
+    "engine": "linux",
+    "scope": "Real fixed worker and production attach polling. Stdin stall and rm-dispatch failure are host fault fixtures. No arbitrary worker command, file mounts, model, PG or artifact authorization is tested.",
+    "checks": [
+      {
+        "case": "default-ten-second-timeout",
+        "outcome": "TIMED_OUT",
+        "cleanup": "VERIFIED",
+        "containerAbsent": true,
+        "originalWorkerProcessesGone": true,
+        "workerProcessCount": 1,
+        "elapsedMs": 10052
+      },
+      {
+        "case": "cancel-alpha-while-beta-running",
+        "alpha": "CANCELLED",
+        "beta": "SUCCEEDED",
+        "betaStillRunningAfterAlphaCleanup": true,
+        "alphaWorkerProcessesGone": true,
+        "betaOriginalProcessAliveAfterAlphaCleanup": true,
+        "bothWorkerProcessSetsGone": true,
+        "bothContainersAbsent": true
+      },
+      {
+        "case": "rm-dispatch-fault-and-retry",
+        "realContainerRemained": true,
+        "payloadSuppressed": true,
+        "retryContainerAbsent": true,
+        "finalState": "FAILED"
+      },
+      {
+        "case": "subsequent-normal-task",
+        "outcome": "SUCCEEDED",
+        "active": 0,
+        "waiting": 0,
+        "cleanupRequired": 0
+      }
+    ]
+  },
+  "scope": "Exact Linux CI source; host stdin stall and rm-dispatch fault fixtures. Original worker process identities are independently checked via engine-host procfs with PID start times; no model, PG, authorized artifact download, CPU exhaustion, fork exhaustion or full prompt-injection matrix proof."
+}

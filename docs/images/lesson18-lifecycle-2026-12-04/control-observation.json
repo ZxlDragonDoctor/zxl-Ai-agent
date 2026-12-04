@@ -1,0 +1,23 @@
+{
+  "runtimeSourceCommit": "ca59ba4",
+  "localTests": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "red": {
+    "originalBehaviorFailures": 3,
+    "recoveryRaceFailures": 2,
+    "fixtureConnectionCleanupError": 1,
+    "nonzeroCreateFailure": 1
+  },
+  "fileSha256": {
+    "runtime_control.py": "1751f491940fee3bdcb6be350f3b6c026e31672a75577db57fd78ad4762105e1",
+    "run_excerpt.py": "e07fe7229b5c7a5b02059c0fb89fd0dc9456b2480b30e7909bdbc425f1749768",
+    "test_runtime.py": "2d15e0eac7d59245488646c53cb76d554fd927ad76973080f880459b3ab7a8fc",
+    "test_control.py": "7d60f4d9ec4e42ec98b4c3ba633459bfa7cac5f65abcf122b383c34f4eb1838e",
+    "test_lifecycle.py": "f458b34f3fae08a00cb4c4ce36d6410dbf582f57ee941b7e2733c51be7cf4a1b",
+    "check_lifecycle.py": "16b4652e9a33f65d937af581e1af0be91c65ddc04d1d0cf9562c276273bcf452",
+    "check_docker.py": "b68bc55316737e5618b5d8e97aa76c2fb3bf186698e884d548a6f9e90fb8a48a"
+  },
+  "scope": "Local unit/control tests; cross-process SQLite and OS lock behavior real, Docker effects replaced in unit tests. Docker proof is separate exact-source CI report; no supplier or PG calls."
+}

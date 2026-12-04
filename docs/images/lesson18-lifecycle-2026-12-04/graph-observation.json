@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04T05:33:31.987Z",
+  "passed": true,
+  "nodes": 165,
+  "edges": 227,
+  "steps": [
+    "3D concept card",
+    "2D evidence filter and graph-node click",
+    "documented-by one-hop includes lesson18",
+    "English evidence card",
+    "English concept filter and card"
+  ],
+  "scope": "Local clean frontend91f4813 plus current owned catalogue/doc overlay. Graph content and interaction only, not a production runtime/artifact UI, provider test or pixel/performance certification. No personal mastery or notes changed."
+}
