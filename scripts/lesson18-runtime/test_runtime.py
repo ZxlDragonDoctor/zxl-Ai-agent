@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import os
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -22,6 +24,15 @@ def inspect_result(image, *, network="none", mounts=None):
     }]).encode())
 
 class ExcerptTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.environment = patch.dict(os.environ, {'LESSON18_RUNTIME_DB': str(Path(self.tmp.name, 'control.sqlite3').resolve())})
+        self.environment.start()
+
+    def tearDown(self):
+        self.environment.stop()
+        self.tmp.cleanup()
+
     def test_unicode_prefix_and_input_limit(self):
         command = [sys.executable, str(Path(__file__).with_name("excerpt.py"))]
         text = "甲" * 241
@@ -34,7 +45,7 @@ class ExcerptTest(unittest.TestCase):
 
     def test_fixed_isolation_and_cleanup_after_timeout(self):
         image = "sha256:" + "a" * 64
-        with patch.object(run_excerpt, "docker", side_effect=[result(image.encode()), result(), inspect_result(image), result()]) as cli:
+        with patch.object(run_excerpt, "docker", side_effect=[result(image.encode()), result(), inspect_result(image), result(), result()]) as cli:
             with patch.object(run_excerpt, "attach_worker", side_effect=subprocess.TimeoutExpired("docker", 10)):
                 with self.assertRaises(subprocess.TimeoutExpired):
                     run_excerpt.run_excerpt(b"lesson input")
@@ -55,20 +66,21 @@ class ExcerptTest(unittest.TestCase):
 
     def test_cleanup_failure_suppresses_successful_excerpt(self):
         image = "sha256:" + "a" * 64
-        with patch.object(run_excerpt, "docker", side_effect=[result(image.encode()), result(), inspect_result(image), result(status=1)]):
+        with patch.object(run_excerpt, "docker", side_effect=[result(image.encode()), result(), inspect_result(image), result(status=1), result(status=1)]):
             with patch.object(run_excerpt, "attach_worker", return_value=b'{"excerpt":"sample","truncated":false}'):
-                with self.assertRaisesRegex(RuntimeError, "could not be removed"):
+                with self.assertRaisesRegex(RuntimeError, "CLEANUP_REQUIRED"):
                     run_excerpt.run_excerpt(b"sample")
 
     def test_effective_network_or_mount_mismatch_prevents_start(self):
         image = "sha256:" + "a" * 64
         for inspection in (inspect_result(image, network="bridge"), inspect_result(image, mounts=[{"Type": "volume"}])):
-            with patch.object(run_excerpt, "docker", side_effect=[result(image.encode()), result(), inspection, result()]) as cli:
+            with patch.object(run_excerpt, "docker", side_effect=[result(image.encode()), result(), inspection, result(), result()]) as cli:
                 with patch.object(run_excerpt, "attach_worker") as attach:
                     with self.assertRaises(RuntimeError):
                         run_excerpt.run_excerpt(b"sample")
                     attach.assert_not_called()
-                self.assertEqual(cli.call_args_list[-1].args[:2], ("rm", "--force"))
+                self.assertEqual(cli.call_args_list[-2].args[:2], ("rm", "--force"))
+                self.assertEqual(cli.call_args_list[-1].args[:2], ("container", "ls"))
 
 
 if __name__ == "__main__":

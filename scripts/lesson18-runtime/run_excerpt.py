@@ -1,14 +1,14 @@
 """Run the fixed lesson worker in Docker. The host only transports text."""
 
 import json
-from contextlib import suppress
 import re
 import subprocess
 import sys
 import threading
-import uuid
+import signal
 
 from excerpt import EXCERPT_LIMIT, INPUT_LIMIT
+from runtime_control import Deadline, RuntimeControl, RuntimeFailure
 
 IMAGE = "zxl-lesson18-excerpt:local"
 TIMEOUT = 10
@@ -21,8 +21,8 @@ def docker(*arguments, timeout=TIMEOUT):
         ["docker", *arguments], stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout, check=False,
     )
 
-def verify_container(name, image_id):
-    inspected = docker("container", "inspect", name)
+def verify_container(name, image_id, deadline=None):
+    inspected = docker("container", "inspect", name, timeout=deadline.remaining() if deadline else TIMEOUT)
     if inspected.returncode:
         raise RuntimeError("The worker configuration could not be verified.")
     containers = json.loads(inspected.stdout)
@@ -48,71 +48,126 @@ def verify_container(name, image_id):
         raise RuntimeError("The worker configuration did not match the isolation policy.")
 
 
-def attach_worker(name, data):
+def write_input(stream, data):
+    """Fixed transport writer; a host-only seam for stalled-stdin fault checks."""
+    try:
+        with stream:
+            stream.write(data)
+    except OSError:
+        pass
+
+
+def attach_worker(name, data, deadline=None):
+    deadline = deadline or Deadline(TIMEOUT)
     command = ["docker", "start", "--attach", "--interactive", name]
-    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL) as process:
-        output = bytearray()
+    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    output = bytearray()
 
-        def send_input():
+    def read_output():
+        output.extend(process.stdout.read(OUTPUT_LIMIT + 1))
+        if len(output) > OUTPUT_LIMIT and process.poll() is None:
+            process.kill()
+
+    sender = threading.Thread(target=write_input, args=(process.stdin, data), daemon=True)
+    receiver = threading.Thread(target=read_output, daemon=True)
+    sender.start(); receiver.start()
+    try:
+        while process.poll() is None:
+            remaining = deadline.remaining()
             try:
-                with process.stdin:
-                    process.stdin.write(data)
-            except OSError:
+                process.wait(timeout=min(.05, remaining))
+            except subprocess.TimeoutExpired:
                 pass
-
-        def read_output():
-            output.extend(process.stdout.read(OUTPUT_LIMIT + 1))
-            if len(output) > OUTPUT_LIMIT:
-                process.kill()
-
-        sender = threading.Thread(target=send_input)
-        receiver = threading.Thread(target=read_output)
-        sender.start()
-        receiver.start()
+        status = process.returncode
+    finally:
+        maintenance = deadline.maintenance()
         try:
-            status = process.wait(timeout=TIMEOUT)
-        finally:
             if process.poll() is None:
                 process.kill()
-                process.wait()
-            sender.join()
-            receiver.join()
-        if status or len(output) > OUTPUT_LIMIT:
-            raise RuntimeError("The worker returned an invalid response.")
-        return bytes(output)
+            process.wait(timeout=min(1, maintenance.remaining()))
+            sender.join(timeout=min(1, maintenance.remaining()))
+            receiver.join(timeout=min(1, maintenance.remaining()))
+            if sender.is_alive() or receiver.is_alive():
+                raise RuntimeFailure('TRANSPORT_STOP_UNCONFIRMED')
+        except subprocess.TimeoutExpired:
+            raise RuntimeFailure('TRANSPORT_STOP_UNCONFIRMED') from None
+        finally:
+            # Do not take a pipe lock held by a stuck I/O thread on an error path.
+            if not sender.is_alive() and process.stdin and not process.stdin.closed:
+                process.stdin.close()
+            if not receiver.is_alive():
+                process.stdout.close()
+    deadline.remaining()
+    if status or len(output) > OUTPUT_LIMIT:
+        raise RuntimeFailure('INVALID_RESPONSE')
+    return bytes(output)
 
 
-def run_excerpt(data):
+def cleanup_container(name, maintenance=None):
+    # A CLI exit/kill or rm acknowledgement alone does not prove container absence.
+    maintenance = maintenance or Deadline(5)
+    try:
+        docker("rm", "--force", name, timeout=maintenance.remaining())
+        listed = docker("container", "ls", "-a", "--filter", "name=^/"+name+"$", "--format", "{{.Names}}", timeout=maintenance.remaining())
+        return listed.returncode == 0 and not listed.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired, RuntimeFailure):
+        return False
+
+
+def run_excerpt(data, *, cancelled=lambda: False, control=None):
     if len(data) > INPUT_LIMIT or not data.decode("utf-8").strip():
         raise ValueError("A nonempty UTF-8 input of at most 8192 bytes is required.")
-    inspected = docker("image", "inspect", "--format", "{{.Id}}", IMAGE)
-    image_id = inspected.stdout.decode("ascii").strip()
-    if inspected.returncode or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
-        raise RuntimeError("The fixed local worker image is unavailable.")
-    name = "zxl-lesson18-excerpt-" + uuid.uuid4().hex
+    deadline = Deadline(TIMEOUT, cancelled)
+    control = control or RuntimeControl()
+    run, name = control.admit(deadline)
+    creation_attempted = False
+    payload, failure, outcome = None, None, 'FAILED'
     try:
+        inspected = docker("image", "inspect", "--format", "{{.Id}}", IMAGE, timeout=deadline.remaining())
+        deadline.remaining()
+        image_id = inspected.stdout.decode("ascii").strip()
+        if inspected.returncode or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
+            raise RuntimeFailure('IMAGE_UNAVAILABLE')
+        creation_attempted = True
         created = docker(
             "create", "--name", name, "--pull", "never", "--interactive",
             "--network", "none", "--read-only", "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges", "--user", "65534:65534",
             "--memory", "128m", "--memory-swap", "128m", "--cpus", "1",
-            "--pids-limit", "32", "--log-driver", "none", image_id,
+            "--pids-limit", "32", "--log-driver", "none", image_id, timeout=deadline.remaining(),
         )
+        deadline.remaining()
         if created.returncode:
             raise RuntimeError("The restricted worker could not be created.")
-        verify_container(name, image_id)
-        payload = json.loads(attach_worker(name, data))
+        verify_container(name, image_id, deadline)
+        deadline.remaining()
+        def unique(pairs):
+            value = {}
+            for key, item in pairs:
+                if key in value:
+                    raise RuntimeFailure('INVALID_RESPONSE')
+                value[key] = item
+            return value
+        payload = json.loads(attach_worker(name, data, deadline), object_pairs_hook=unique)
+        deadline.remaining()
         if (not isinstance(payload, dict) or set(payload) != {"excerpt", "truncated"}
                 or not isinstance(payload["excerpt"], str) or len(payload["excerpt"]) > EXCERPT_LIMIT
                 or type(payload["truncated"]) is not bool):
             raise RuntimeError("The worker returned an invalid response.")
-    except BaseException:
-        with suppress(OSError, subprocess.TimeoutExpired):
-            docker("rm", "--force", name, timeout=5)
-        raise
-    if docker("rm", "--force", name, timeout=5).returncode:
-        raise RuntimeError("The restricted worker could not be removed.")
+        outcome = 'SUCCEEDED'
+    except BaseException as error:
+        failure = error
+        outcome = error.code if isinstance(error, RuntimeFailure) else 'TIMED_OUT' if isinstance(error, subprocess.TimeoutExpired) else 'FAILED'
+    cleaned = not creation_attempted or cleanup_container(name, deadline.maintenance())
+    if isinstance(failure, RuntimeFailure) and failure.code == 'TRANSPORT_STOP_UNCONFIRMED':
+        cleaned = False
+    final = control.finish(run, outcome, cleaned, deadline)
+    if not cleaned:
+        raise RuntimeFailure('CLEANUP_REQUIRED') from None
+    if final != 'SUCCEEDED':
+        if failure is not None:
+            raise failure
+        raise RuntimeFailure(final)
     return payload
 
 
@@ -121,7 +176,12 @@ def main():
         sys.stderr.write("This lab reads text from stdin and accepts no arguments.\n")
         return 2
     try:
-        payload = run_excerpt(sys.stdin.buffer.read(INPUT_LIMIT + 1))
+        cancelled = threading.Event()
+        def cancel(signum, frame):
+            cancelled.set()
+        signal.signal(signal.SIGINT, cancel)
+        signal.signal(signal.SIGTERM, cancel)
+        payload = run_excerpt(sys.stdin.buffer.read(INPUT_LIMIT + 1), cancelled=cancelled.is_set)
     except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired):
         sys.stderr.write("Restricted excerpt worker failed.\n")
         return 1
