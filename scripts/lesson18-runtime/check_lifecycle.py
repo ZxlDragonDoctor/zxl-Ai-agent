@@ -20,6 +20,27 @@ def exists(name):
     return bool(docker('container', 'ls', '-a', '--filter', 'name=^/'+name+'$', '--format', '{{.Names}}').strip())
 
 
+def process_identity(pid):
+    try:
+        # Linux stat field22; split after comm because it may contain spaces/parentheses.
+        return Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[19]
+    except FileNotFoundError:
+        return None
+
+
+def worker_processes(name):
+    rows=docker('top',name,'-eo','pid').decode('ascii').splitlines()[1:]
+    identities={int(row.strip()):process_identity(int(row.strip())) for row in rows if row.strip()}
+    if not identities or any(value is None for value in identities.values()):
+        raise RuntimeError('Lifecycle process proof requires access to the Linux engine host procfs')
+    return identities
+
+
+def processes_gone(identities):
+    # A reused PID with a different start time is not the original worker.
+    return all(process_identity(pid)!=started for pid,started in identities.items())
+
+
 def wait_for(predicate, timeout=5):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
@@ -83,12 +104,13 @@ def check():
 
         with patch.object(subprocess,'Popen',side_effect=popen), patch.object(run_excerpt,'write_input',side_effect=stalled_writer):
             start=time.monotonic(); t=threading.Thread(target=execute,args=('hold-timeout',)); threads.append(t); t.start()
-            wait_for(lambda: running_names(1)); name=running_names(1)[0]
+            wait_for(lambda: running_names(1)); name=running_names(1)[0]; original_processes=worker_processes(name)
             t.join(timeout=16)
             assert not t.is_alive() and outputs['hold-timeout']=='TIMED_OUT'
             row=control.records()[-1]
             assert row['state']=='TIMED_OUT' and row['cleanup']=='VERIFIED' and not exists(name)
-            observations.append(dict(case='default-ten-second-timeout',outcome=row['state'],cleanup=row['cleanup'],containerAbsent=True,elapsedMs=round((time.monotonic()-start)*1000)))
+            wait_for(lambda:processes_gone(original_processes))
+            observations.append(dict(case='default-ten-second-timeout',outcome=row['state'],cleanup=row['cleanup'],containerAbsent=True,originalWorkerProcessesGone=True,workerProcessCount=len(original_processes),elapsedMs=round((time.monotonic()-start)*1000)))
 
             cancel=threading.Event()
             a=threading.Thread(target=execute,args=('hold-alpha',cancel.is_set)); b=threading.Thread(target=execute,args=('hold-beta',))
@@ -96,14 +118,18 @@ def check():
             a.start(); b.start()
             try:
                 wait_for(lambda: running_names(2))
-                names=set(running_names(2)); cancel.set(); a.join(timeout=8)
+                names=set(running_names(2)); identities={name:worker_processes(name) for name in names}; cancel.set(); a.join(timeout=8)
                 assert not a.is_alive() and outputs['hold-alpha']=='CANCELLED'
                 live=running_names(1)
                 assert live and live[0] in names
+                alpha_name=next(iter(names-set(live)))
+                wait_for(lambda:processes_gone(identities[alpha_name]))
+                assert not processes_gone(identities[live[0]])
                 release_beta.set(); b.join(timeout=8)
                 assert not b.is_alive() and outputs['hold-beta']==dict(excerpt='hold-beta',truncated=False)
                 assert all(not exists(n) for n in names)
-                observations.append(dict(case='cancel-alpha-while-beta-running',alpha='CANCELLED',beta='SUCCEEDED',betaStillRunningAfterAlphaCleanup=True,bothContainersAbsent=True))
+                wait_for(lambda:all(processes_gone(x) for x in identities.values()))
+                observations.append(dict(case='cancel-alpha-while-beta-running',alpha='CANCELLED',beta='SUCCEEDED',betaStillRunningAfterAlphaCleanup=True,alphaWorkerProcessesGone=True,betaOriginalProcessAliveAfterAlphaCleanup=True,bothWorkerProcessSetsGone=True,bothContainersAbsent=True))
             finally:
                 cancel.set(); release_beta.set(); a.join(timeout=8); b.join(timeout=8)
 
