@@ -29,3 +29,5 @@ jobs:
           docker image inspect --format '{{.Id}}' zxl-lesson18-excerpt:local
       - name: Verify the real launcher and container cleanup
         run: python3 -B scripts/lesson18-runtime/check_docker.py
+      - name: Verify real timeout, cancellation, cleanup failure and recovery
+        run: python3 -B scripts/lesson18-runtime/check_lifecycle.py | tee lesson18-lifecycle-report.json

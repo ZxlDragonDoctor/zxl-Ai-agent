@@ -126,7 +126,7 @@ def main():
             run_excerpt.IMAGE, "-I", "-B", "-c", CONNECT_CONTROL, *endpoint)
         connection, _ = listener.accept()
         connection.close()
-        with patch.object(run_excerpt, "attach_worker", lambda name, data: inspect_running_worker(name, data, endpoint)):
+        with patch.object(run_excerpt, "attach_worker", lambda name, data, deadline: inspect_running_worker(name, data, endpoint)):
             if run_excerpt.run_excerpt(b"inspect this worker") != {"excerpt": "inspect this worker", "truncated": False}:
                 raise RuntimeError("Unexpected excerpt from the inspected container.")
         listener.settimeout(0.25)
