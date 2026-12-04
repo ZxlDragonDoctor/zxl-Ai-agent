@@ -39,7 +39,7 @@
 | 15 | MCP 工具契约与适配 | 已实现；47专项+194相关回归、真实SSE/PG/模型与逐状态截图分层验收，固定演示身份 | [实现与边界](15-implementation.md) |
 | 16 | Skill 与受控业务策略 | 已实现，97项专项/受影响回归、真实PG/MCP/模型、版本回滚及逐状态截图分层验收；固定课堂身份，无真实写入 | [任务](16-skills-business-policies-and-controlled-tools.md) / [证据与边界](16-implementation.md) |
 | 17 | 身份、权限与租户隔离 | **进行中**：正式多 Agent 支持私有报告和取消，已记录真实混合检索及引用回答的成功与失败。旧历史已支持显式只读归档，真实 PG 并发、回滚和重启有证据；独立浏览器验证归档隔离。部分事实记忆和 Skill 撤权验收待补 | [任务包](17-tenant-authorization-and-tool-policy.md) / [实现与边界](17-implementation.md) / [旧历史归档](17-legacy-history-archive.md) |
-| 18 | 注入防护与运行隔离 | **进行中**。研究回答使用固定证据字段，本地回源有流式字节上限，工具事件复核后发布。已实测一例恶意来源。文件与网络隔离及完整攻击评估待实施 | [任务包](18-prompt-injection-and-runtime-isolation.md) · [实现记录](18-implementation.md) |
+| 18 | 注入防护与运行隔离 | **进行中**。研究/Answer证据投影、流式限额及发布复核已有实现。固定Docker实验已验证无外网、只读根、OOM；本批补同库跨进程2active/4waiting、原期限、取消、清理失败/重试、恢复围栏与未知创建隔离，18项控制回归及真实Linux Docker生命周期通过，原进程集合已独立核对。授权产物、路径/链接矩阵、元数据/磁盘配额、54例独立攻击及完整页面链仍待补；不把固定实验当正式Java Agent沙箱 | [任务包](18-prompt-injection-and-runtime-isolation.md) · [实现记录](18-implementation.md) · [生命周期](18-worker-lifecycle.md) |
 | 19 | 人工审批与业务写入 | **已验收**。真实模型和 MCP 生成草稿，浏览器双人审批，PostgreSQL 写入及回执重放已核对 | [课程](19-human-approval-and-ticket-write.md) · [真实链路截图](../images/lesson19-live-2026-11-13/README.md) |
 | 20 | 执行事件与断线恢复 | **已验收**。正式多 Agent 支持 SSE 自动重连、重启后恢复列表和发布超时后的终态补记 | [课程与工程任务](20-execution-events-and-reconnection.md) |
 | 21 | 日志、指标与追踪 | **已验收**。已验证真实模型用量、JMX 指标快照与 MCP 到 Worker 的 W3C 父子追踪。已验证 Worker 不可用后的工具失败和本地清理。本地 Collector 已接收三段知识链路 span；2026-12-04发现的研究模型MDC缺口已由13f2782补齐，143项回归和一次真实甲三调用同run日志/审批闭环有证据；不外推供应商并发或整个W3C trace | [学习任务](21-agent-observability.md) |
