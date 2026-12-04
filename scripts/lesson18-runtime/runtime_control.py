@@ -1,5 +1,6 @@
 """Trusted host control state, not worker data or authorization."""
 import os
+from contextlib import contextmanager
 from pathlib import Path
 import re
 import sqlite3
@@ -71,6 +72,67 @@ class RuntimeControl:
                     connection.close()
             time.sleep(min(.01, deadline.remaining()))
 
+    @contextmanager
+    def _operation_lock(self, run, deadline):
+        if not isinstance(run,str) or not re.fullmatch('[0-9a-f]{32}',run):
+            raise RuntimeFailure('INVALID_RUN')
+        folder=self.path.parent/(self.path.name+'.locks')
+        folder.mkdir(parents=True,exist_ok=True)
+        handle=open(str(folder/(run+'.lock')),'a+b')
+        if handle.tell()==0:
+            handle.write(b'0'); handle.flush()
+        locked=False
+        try:
+            while not locked:
+                deadline.remaining(); handle.seek(0)
+                try:
+                    if os.name=='nt':
+                        import msvcrt
+                        msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+                    elif os.name=='posix':
+                        import fcntl
+                        fcntl.flock(handle.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+                    else:
+                        raise RuntimeFailure('STATE_UNAVAILABLE')
+                    locked=True
+                except OSError:
+                    time.sleep(min(.01,deadline.remaining()))
+            yield
+        finally:
+            if locked:
+                handle.seek(0)
+                if os.name=='nt':
+                    import msvcrt
+                    msvcrt.locking(handle.fileno(),msvcrt.LK_UNLCK,1)
+                else:
+                    import fcntl
+                    fcntl.flock(handle.fileno(),fcntl.LOCK_UN)
+            handle.close()
+
+    def dispatch_create(self, run, action, deadline):
+        # The OS lock spans durable intent, actual create and acknowledgement.
+        # Recovery takes the same lock before declaring the run stopped.
+        with self._operation_lock(run,deadline):
+            row=self.row(run)
+            if row['state']!='ACTIVE' or row['cleanup']!='PENDING':
+                raise RuntimeFailure('OWNER_INTERRUPTED')
+            self._tx(lambda c:c.execute("UPDATE runtime_run SET cleanup='DISPATCHING' WHERE run_id=?",(run,)),deadline)
+            try:
+                result=action()
+            except BaseException:
+                self._tx(lambda c:c.execute("UPDATE runtime_run SET cleanup='UNCERTAIN' WHERE run_id=?",(run,)))
+                raise
+            acknowledged=getattr(result,'returncode',None)==0
+            self._tx(lambda c:c.execute('UPDATE runtime_run SET cleanup=? WHERE run_id=?',('PENDING' if acknowledged else 'UNCERTAIN',run)))
+            return result
+
+    def dispatch_start(self, run, action, deadline):
+        with self._operation_lock(run,deadline):
+            if self.row(run)['state']!='ACTIVE':
+                raise RuntimeFailure('OWNER_INTERRUPTED')
+            deadline.remaining()
+            return action()
+
     def admit(self, deadline):
         run = uuid.uuid4().hex
         name = PREFIX + run
@@ -87,6 +149,7 @@ class RuntimeControl:
             while True:
                 deadline.remaining()
                 def claim(c):
+                    c.execute("UPDATE runtime_run SET state='TIMED_OUT',outcome='TIMED_OUT' WHERE state='WAITING' AND expires<=?", (time.time(),))
                     row = c.execute('SELECT state,outcome,seq FROM runtime_run WHERE run_id=?', (run,)).fetchone()
                     if row['state'] != 'WAITING':
                         raise RuntimeFailure(row['outcome'] or 'STATE_UNAVAILABLE')
@@ -106,24 +169,26 @@ class RuntimeControl:
 
     def finish(self, run, outcome, cleaned, deadline=None):
         def update(c):
-            row = c.execute('SELECT state FROM runtime_run WHERE run_id=?', (run,)).fetchone()
+            row = c.execute('SELECT state,cleanup FROM runtime_run WHERE run_id=?', (run,)).fetchone()
             if row is None or row['state'] != 'ACTIVE':
                 raise RuntimeFailure('STATE_UNAVAILABLE')
             final = outcome
-            if final == 'SUCCEEDED' and cleaned:
+            uncertain=row['cleanup'] in ('DISPATCHING','UNCERTAIN')
+            verified=cleaned and not uncertain
+            if final == 'SUCCEEDED' and verified:
                 try:
                     deadline.remaining()
                 except RuntimeFailure as failure:
                     final = failure.code
-            if not cleaned:
-                state, cleanup = 'CLEANUP_REQUIRED', 'REQUIRED'
+            if not verified:
+                state, cleanup = 'CLEANUP_REQUIRED', 'UNCERTAIN' if uncertain else 'REQUIRED'
                 if final == 'SUCCEEDED':
                     final = 'CLEANUP_REQUIRED'
             else:
                 state = final if final in ('SUCCEEDED', 'CANCELLED', 'TIMED_OUT') else 'FAILED'
                 cleanup = 'VERIFIED'
             c.execute('UPDATE runtime_run SET state=?,outcome=?,cleanup=? WHERE run_id=?', (state, final, cleanup, run))
-            return final
+            return 'CREATE_UNCONFIRMED' if uncertain else final
         return self._tx(update)
 
     def row(self, run):
@@ -140,11 +205,17 @@ class RuntimeControl:
         return self._tx(lambda c: [dict(r) for r in c.execute('SELECT * FROM runtime_run ORDER BY seq')])
 
     def retry_cleanup(self, run, cleanup):
+        with self._operation_lock(run,Deadline(5)):
+            self._retry_cleanup(run,cleanup)
+
+    def _retry_cleanup(self, run, cleanup):
         if not isinstance(run, str) or not re.fullmatch('[0-9a-f]{32}', run):
             raise RuntimeFailure('INVALID_RUN')
         row = self.row(run)
         if row['state'] != 'CLEANUP_REQUIRED' or row['name'] != PREFIX + run:
             raise RuntimeFailure('INVALID_RUN')
+        if row['cleanup'] in ('DISPATCHING','UNCERTAIN'):
+            raise RuntimeFailure('CREATE_UNCONFIRMED')
         if not cleanup(row['name']):
             raise RuntimeFailure('CLEANUP_REQUIRED')
         def close(c):
@@ -157,12 +228,18 @@ class RuntimeControl:
         This may interrupt a still-live owner. Its later finish must fail, so a
         recovered run cannot publish success or reuse the old container identity.
         """
+        with self._operation_lock(run,Deadline(5)):
+            self._recover_interrupted(run,cleanup)
+
+    def _recover_interrupted(self, run, cleanup):
         row = self.row(run)
         if row['name'] != PREFIX + run or row['state'] != 'ACTIVE':
             raise RuntimeFailure('INVALID_RUN')
+        if row['cleanup'] in ('DISPATCHING','UNCERTAIN'):
+            raise RuntimeFailure('CREATE_UNCONFIRMED')
         def mark(c):
             changed = c.execute("UPDATE runtime_run SET state='CLEANUP_REQUIRED',outcome='INTERRUPTED',cleanup='REQUIRED' WHERE run_id=? AND state='ACTIVE'", (run,)).rowcount
             if changed != 1:
                 raise RuntimeFailure('INVALID_RUN')
         self._tx(mark)
-        self.retry_cleanup(run, cleanup)
+        self._retry_cleanup(run, cleanup)

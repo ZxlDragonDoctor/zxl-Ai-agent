@@ -60,7 +60,8 @@ def write_input(stream, data):
 def attach_worker(name, data, deadline=None):
     deadline = deadline or Deadline(TIMEOUT)
     command = ["docker", "start", "--attach", "--interactive", name]
-    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    start=lambda:subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    process = deadline.start_transport(start) if hasattr(deadline,'start_transport') else start()
     output = bytearray()
 
     def read_output():
@@ -128,19 +129,23 @@ def run_excerpt(data, *, cancelled=lambda: False, control=None):
         image_id = inspected.stdout.decode("ascii").strip()
         if inspected.returncode or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
             raise RuntimeFailure('IMAGE_UNAVAILABLE')
-        creation_attempted = True
-        created = docker(
+        def create():
+            nonlocal creation_attempted
+            creation_attempted = True
+            return docker(
             "create", "--name", name, "--pull", "never", "--interactive",
             "--network", "none", "--read-only", "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges", "--user", "65534:65534",
             "--memory", "128m", "--memory-swap", "128m", "--cpus", "1",
             "--pids-limit", "32", "--log-driver", "none", image_id, timeout=deadline.remaining(),
-        )
+            )
+        created=control.dispatch_create(run,create,deadline)
         deadline.remaining()
         if created.returncode:
             raise RuntimeError("The restricted worker could not be created.")
         verify_container(name, image_id, deadline)
         deadline.remaining()
+        deadline.start_transport=lambda action:control.dispatch_start(run,action,deadline)
         def unique(pairs):
             value = {}
             for key, item in pairs:

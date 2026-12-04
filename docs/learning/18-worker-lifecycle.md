@@ -18,13 +18,17 @@
 
 所有状态仅使用宿主生成UUID和固定容器名前缀。未确认清理时CLEANUP_REQUIRED继续占active名额、抑制结果；retry_cleanup只能处理已有受控记录。确认删除后仍保留原取消/超时/失败，不改成成功。硬杀控制进程不会自动释放ACTIVE；受信维护者可显式recover_interrupted，它可能中断仍存活的旧owner，旧owner随后不得发布成功。不是租户开放API。
 
+独立审查补出两个竞态：恢复释放后旧owner仍可能create，死亡的队首等待者可能挡住已有活等待者。两者已实际复现后修复：每run使用Windows msvcrt/Linux flock跨进程操作锁，创建/启动与恢复共用；创建前持久化DISPATCHING意图，创建成功ACK后才回PENDING。claim事务也清理过期WAITING，不依赖新请求触发。OS锁不靠时间自动抢占，硬退出时由内核释放；这些是宿主控制记录，未挂载进worker。
+
+创建命令抛异常或返回非零时均为UNCERTAIN，即使当前列表为空也不退款。可能存在迟到的daemon创建，普通retry_cleanup/recover_interrupted返回CREATE_UNCONFIRMED并保留名额；需要停服务/引擎后管理员核对。本批没有自动解决这种外部提交未知状态的恢复API，也不把清理一次空列表当成确定性证明。
+
 worker镜像、入口、无挂载/无网络、只读根、非root及资源配额沿原实验不变。本单元没有worker输出文件，不能据此证明文件路径、兄弟运行产物或下载授权。
 
 ## 自动测试与边界
 
 旧实现实际出现3项行为失败：各phase累计超过原期限仍成功、迟到输出仍成功、rm返回后未核对容器不存在。新增并发检查又发现未知清理ID泄露原始TypeError，补固定INVALID_RUN；显式中断恢复API也先写失败用例再实现。
 
-当前14项单元/受控回归通过：原5项加3项生命周期、6项控制测试。六个独立spawn进程证明2active/4waiting共享和第7个拒绝；排队取消/超期证明零Docker调用；两个并发任务取消甲不影响乙；清理失败保留名额、重试后不改写原失败及后续正常工作。Docker调用在这些单元测试中是替身，不能作真实隔离证明。
+首轮14项通过后，独立审查补出上述两竞态；新闩锁用例实际2失败，另一个测试未关闭SQLite连接导致清理error，修正测试连接释放。非零创建ACK误退款另先出现1项失败。当前18项单元/受控回归通过：原5项、3项生命周期及10项控制测试。六个独立spawn进程证明2active/4waiting共享和第7个拒绝；排队取消/超期证明零Docker调用；两个并发任务取消甲不影响乙；清理失败保留名额、重试后不改写原失败、恢复后旧owner不能创建、死队首清理与未知create不退款。Docker调用在这些单元测试中是替身，不能作真实隔离证明。
 
 ```sh
 python -B -m unittest discover -s scripts/lesson18-runtime -v

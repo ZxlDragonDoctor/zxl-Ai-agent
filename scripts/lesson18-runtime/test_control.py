@@ -2,6 +2,7 @@ import multiprocessing
 import os
 from pathlib import Path
 import queue
+import subprocess
 import tempfile
 import threading
 import time
@@ -145,6 +146,75 @@ class ControlTest(unittest.TestCase):
         self.assertFalse(a.is_alive()); self.assertFalse(b.is_alive()); self.assertEqual(names,set())
         self.assertEqual(outputs, {'alpha':'CANCELLED','beta':{'excerpt':'beta','truncated':False}})
         self.assertEqual({r['state'] for r in self.control.records()}, {'CANCELLED','SUCCEEDED'})
+
+    def test_interrupted_owner_cannot_create_after_recovery_released_its_slot(self):
+        image='sha256:'+'a'*64; entered=threading.Event(); resume=threading.Event(); creates=[]; failures=[]
+        def cli(*args, **kwargs):
+            if args[:2]==('image','inspect'):
+                entered.set(); resume.wait(3); return result(image.encode())
+            if args[0]=='create': creates.append(args[2]); return result()
+            if args[:2]==('container','inspect'): return inspect_result(image)
+            return result()
+        def owner():
+            try: run_excerpt.run_excerpt(b'old-owner',control=self.control)
+            except RuntimeFailure as error: failures.append(error.code)
+        with patch.object(run_excerpt,'docker',side_effect=cli), patch.object(run_excerpt,'attach_worker',return_value=b'{"excerpt":"old","truncated":false}'):
+            thread=threading.Thread(target=owner); thread.start()
+            try:
+                self.assertTrue(entered.wait(2)); run=self.control.records()[0]['run_id']
+                self.control.recover_interrupted(run,lambda name:True)
+                newer=[self.control.admit(Deadline(4))[0] for _ in range(2)]
+                resume.set(); thread.join(timeout=3)
+                self.assertFalse(thread.is_alive()); self.assertEqual(creates,[])
+                for new in newer: self.control.finish(new,'FAILED',True)
+            finally: resume.set(); thread.join(timeout=3)
+
+    def test_dead_waiter_head_expires_without_any_new_admission(self):
+        # A killed waiter cannot run its own finally; emulate its durable WAITING row.
+        held=[self.control.admit(Deadline(5))[0] for _ in range(2)]
+        import sqlite3
+        with sqlite3.connect(self.path) as c:
+            c.execute("INSERT INTO runtime_run(run_id,name,state,cleanup,expires) VALUES (?,?, 'WAITING','NONE',?)",('d'*32,'zxl-lesson18-excerpt-'+'d'*32,time.time()+.12))
+        c.close()
+        claimed=[]; done=threading.Event()
+        def live():
+            try:
+                deadline=Deadline(.8); run,_=self.control.admit(deadline); claimed.append(run); self.control.finish(run,'SUCCEEDED',True,deadline)
+            except RuntimeFailure as error: claimed.append(error.code)
+            finally: done.set()
+        thread=threading.Thread(target=live); thread.start()
+        until(lambda: sum(r['state']=='WAITING' for r in self.control.records())==2)
+        for run in held:self.control.finish(run,'FAILED',True)
+        self.assertTrue(done.wait(2)); thread.join(timeout=1)
+        self.assertEqual(len(claimed),1); self.assertNotEqual(claimed[0],'TIMED_OUT')
+
+    def test_unknown_create_acknowledgement_is_not_refunded_by_empty_listing(self):
+        image='sha256:'+'a'*64
+        def cli(*args, **kwargs):
+            if args[:2]==('image','inspect'):return result(image.encode())
+            if args[0]=='create':raise subprocess.TimeoutExpired('docker',.1)
+            return result()
+        with patch.object(run_excerpt,'docker',side_effect=cli):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                run_excerpt.run_excerpt(b'unknown-create',control=self.control)
+        row=self.control.records()[0]
+        self.assertEqual(row['state'],'CLEANUP_REQUIRED');self.assertEqual(row['cleanup'],'UNCERTAIN')
+        with self.assertRaisesRegex(RuntimeFailure,'CREATE_UNCONFIRMED'):
+            self.control.retry_cleanup(row['run_id'],lambda name:True)
+        self.assertEqual(self.control.row(row['run_id'])['state'],'CLEANUP_REQUIRED')
+
+    def test_nonzero_create_exit_is_also_unknown_not_absence(self):
+        image='sha256:'+'a'*64
+        def cli(*args, **kwargs):
+            if args[:2]==('image','inspect'):return result(image.encode())
+            if args[0]=='create':return result(status=1)
+            return result()
+        with patch.object(run_excerpt,'docker',side_effect=cli):
+            with self.assertRaises(RuntimeError):run_excerpt.run_excerpt(b'nonzero-create',control=self.control)
+        row=self.control.records()[0]
+        self.assertEqual(row['state'],'CLEANUP_REQUIRED');self.assertEqual(row['cleanup'],'UNCERTAIN')
+        with self.assertRaisesRegex(RuntimeFailure,'CREATE_UNCONFIRMED'):
+            self.control.retry_cleanup(row['run_id'],lambda name:True)
 
 
 if __name__ == '__main__': unittest.main()
