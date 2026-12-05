@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "origin": "http://127.0.0.1:5235",
+  "build": "HEAD archive plus owned catalogue and lesson18 link doc; existing locked node_modules junction, no dirty UI overlaid",
+  "checks": [
+    {
+      "operation": "Search prompt injection and open lesson18",
+      "expected": "Engineering in-progress, layered evidence and open UI/54-case boundaries; personal progress unchanged",
+      "actual": "Passed: engineering implementation/review in progress, personal Not started and 0/28",
+      "screenshot": "zh-card.png"
+    },
+    {
+      "operation": "Switch to English and read evidence card",
+      "expected": "Equivalent bilingual evidence and boundaries",
+      "actual": "Passed: full UI flow and 54-case matrix remain unverified",
+      "screenshot": "en-card.png"
+    },
+    {
+      "operation": "Search Owned artifacts and select checkpoint",
+      "expected": "New evidence card and incoming documented-by lesson18 relation",
+      "actual": "Passed: two nodes/one relation, open boundaries readable; restored Chinese afterward",
+      "screenshot": "en-checkpoint.png"
+    }
+  ],
+  "validator": "166 nodes,228 edges,lesson18 in-progress; IDs/endpoints/prerequisite cycle checks via validateCatalogue",
+  "limitations": [
+    "Independent public preview has no backend: existing secure-workspace REQUEST_FAILED banner remains; graph/card works.",
+    "No business UI end-to-end, model invocation, service or PG restart validated here.",
+    "Separate preview origin; no mastery/note fields modified."
+  ],
+  "productionBuild": "Passed; existing chunk-size warning only"
+}
