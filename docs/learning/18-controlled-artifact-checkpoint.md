@@ -42,6 +42,8 @@ Docker Desktop Linux 引擎恢复后，按仓库 Dockerfile 的固定 Python 基
 
 ## 统一对话接线
 
+真实整链增量发现：容器已清理但发布时撤权，worker 的失败帧曾丢失清理事实。现仅在 `authority.confirmCleanup` 成功后记录局部确认标志，并在拒绝发布的失败帧中传递；清理确认写入失败仍为 false。专用 HTTP 回归先失败后通过，且没有恢复正文或绕过发布授权；相关真实 Docker/PG/HTTP 共13项通过，详见 `docs/images/lesson18-artifact-integration-2026-12-06/README.md`。
+
 `IsolatedExcerptProvider` 通过现有类型注册表进入统一对话，不新建页面；仅接受当前认证身份和服务器运行上下文，不接受 Skill 配置。`ArtifactCoordinator` 在保存结果后才发 TOOL_COMPLETED，七字段元数据使用 `artifact-excerpt-v1`，助手回复只提示授权读取。排队和开始事件来自真实 runtime callback，无模型调用。协调器及 Provider 的6项离线测试通过，日志 `target/artifact-provider-green.log`；页面尚待实际联调截图。
 
 正式入口仅在 `agent.security.mode=required` 且 `agent.artifact.enabled=true` 注册，必须显式配置 `agent.artifact.worker-origin=http://127.0.0.1:端口`。主应用支持专用 artifact 凭据，也兼容现有内部凭据；独立 `ArtifactRuntimeWorker` 当前从 `LESSON17_INTERNAL_SERVICE_TOKEN` 读取凭据，部署必须确保两端实际值一致，不把密钥写入仓库。worker使用 `AGENT_ARTIFACT_WORKER_PORT`、`AGENT_ARTIFACT_RUNTIME_DIR`、`AGENT_ARTIFACT_PYTHON` 和独立 `LESSON18_RUNTIME_DB`；其 PG 启动只 VALIDATE，需提前显式应用 V10/V11。

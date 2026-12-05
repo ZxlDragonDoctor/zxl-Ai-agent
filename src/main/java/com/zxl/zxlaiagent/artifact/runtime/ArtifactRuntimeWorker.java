@@ -21,7 +21,7 @@ public final class ArtifactRuntimeWorker implements AutoCloseable {
  public synchronized int start(int port)throws IOException{if(server!=null)throw new IllegalStateException();server=HttpServer.create(new InetSocketAddress(InetAddress.getByName("127.0.0.1"),port),16);server.createContext(PATH,this::handle);server.setExecutor(threads);server.start();return server.getAddress().getPort();}
  private static String header(HttpExchange exchange,String name){var values=exchange.getRequestHeaders().get(name);return values!=null&&values.size()==1?values.get(0):null;}
  private void handle(HttpExchange exchange)throws IOException{
-  Registered registered=null;boolean streaming=false,reserved=false;
+  Registered registered=null;boolean streaming=false,reserved=false,cleanupConfirmed=false;
   try{
    if(!equalSecret(header(exchange,"X-Internal-Service-Token"),token)||exchange.getRequestHeaders().containsKey("Cookie"))throw new SecurityFailure("SERVICE_UNAUTHENTICATED",401);
    if(!"POST".equals(exchange.getRequestMethod())||exchange.getRequestURI().getRawQuery()!=null)throw new IllegalArgumentException("INVALID_ARTIFACT_REQUEST");
@@ -39,7 +39,7 @@ public final class ArtifactRuntimeWorker implements AutoCloseable {
    exchange.getResponseHeaders().set("Content-Type","application/x-ndjson; charset=utf-8");exchange.getResponseHeaders().set("Cache-Control","no-store");exchange.sendResponseHeaders(200,0);streaming=true;
    var output=exchange.getResponseBody();var active=registered;
    var outcome=supervisor.execute(request,admission.input(),active.job(),go->authority.dispatch(admission.actor(),request,go),type->{try{frame(output,request,type,Map.of());}catch(IOException disconnected){active.job().cancel();}});
-   if(outcome.cleanupConfirmed())authority.confirmCleanup(request);
+   if(outcome.cleanupConfirmed()){authority.confirmCleanup(request);cleanupConfirmed=true;}
    if(outcome.success()&&!active.job().cancelled()){
     authority.checkPublish(admission.actor(),request);
     if(active.job().cancelled())frame(output,request,"FAILED",Map.of("code","CANCELLED","cleanupConfirmed",outcome.cleanupConfirmed()));
@@ -48,7 +48,7 @@ public final class ArtifactRuntimeWorker implements AutoCloseable {
   }catch(Exception failure){
    if(registered!=null)registered.job().cancel();
    if(!streaming){int status=failure instanceof SecurityFailure security?security.status():400;byte[] body=JSON.writeValueAsBytes(Map.of("code",status==401?"SERVICE_UNAUTHENTICATED":"ARTIFACT_RUNTIME_REJECTED"));exchange.getResponseHeaders().set("Content-Type","application/json");exchange.sendResponseHeaders(status,body.length);exchange.getResponseBody().write(body);}
-   else if(registered!=null){try{frame(exchange.getResponseBody(),registered.request(),"FAILED",Map.of("code","ARTIFACT_RUNTIME_FAILED","cleanupConfirmed",false));}catch(IOException ignored){}}
+   else if(registered!=null){try{frame(exchange.getResponseBody(),registered.request(),"FAILED",Map.of("code","ARTIFACT_RUNTIME_FAILED","cleanupConfirmed",cleanupConfirmed));}catch(IOException ignored){}}
   }finally{if(registered!=null)jobs.remove(registered.request().executionId(),registered);if(reserved)capacity.release();exchange.close();}
  }
  private static void frame(OutputStream output,Request request,String type,Map<String,Object> fields)throws IOException{var row=new LinkedHashMap<String,Object>();row.put("type",type);row.put("executionId",request.executionId());row.put("inputSha256",request.inputSha256());row.putAll(fields);output.write(JSON.writeValueAsBytes(row));output.write('\n');output.flush();}

@@ -45,4 +45,12 @@ class ArtifactRuntimeWorkerTest {
   URI uri=start();var unauth=http.send(HttpRequest.newBuilder(uri).POST(HttpRequest.BodyPublishers.ofString("{}")).build(),HttpResponse.BodyHandlers.ofString());assertEquals(401,unauth.statusCode());
   var node=ArtifactRuntimeProtocol.JSON.valueToTree(request());((com.fasterxml.jackson.databind.node.ObjectNode)node).put("rawinput","never accepted");var response=http.send(post(uri,ArtifactRuntimeProtocol.JSON.writeValueAsBytes(node)),HttpResponse.BodyHandlers.ofString());assertEquals(400,response.statusCode());verifyNoInteractions(authority);
  }
+ @Test void revokedPublishKeepsAlreadyConfirmedCleanupButNeverResultBody()throws Exception{
+  var request=request();var actor=new ActorRef("subject","tenant","session",1);when(authority.admit(anyString(),any(),eq(request))).thenReturn(new ArtifactRuntimeAuthority.Admission(actor,"fixture".getBytes(StandardCharsets.UTF_8)));doAnswer(c->{((Runnable)c.getArgument(2)).run();return null;}).when(authority).dispatch(eq(actor),eq(request),any());doThrow(new com.zxl.zxlaiagent.security.SecurityFailure("ACTION_DENIED",403)).when(authority).checkPublish(actor,request);
+  String response=http.send(post(start(),ArtifactRuntimeProtocol.JSON.writeValueAsBytes(request)),HttpResponse.BodyHandlers.ofString()).body();var last=ArtifactRuntimeProtocol.JSON.readTree(response.lines().reduce((a,b)->b).orElseThrow());assertEquals("FAILED",last.path("type").asText());assertTrue(last.path("cleanupConfirmed").asBoolean());assertFalse(response.contains("fixture"));verify(authority).confirmCleanup(request);
+ }
+ @Test void failedCleanupPersistenceDoesNotFabricateConfirmation()throws Exception{
+  var request=request();var actor=new ActorRef("subject","tenant","session",1);when(authority.admit(anyString(),any(),eq(request))).thenReturn(new ArtifactRuntimeAuthority.Admission(actor,"fixture".getBytes(StandardCharsets.UTF_8)));doAnswer(c->{((Runnable)c.getArgument(2)).run();return null;}).when(authority).dispatch(eq(actor),eq(request),any());doThrow(new IllegalStateException("unavailable")).when(authority).confirmCleanup(request);
+  String response=http.send(post(start(),ArtifactRuntimeProtocol.JSON.writeValueAsBytes(request)),HttpResponse.BodyHandlers.ofString()).body();var last=ArtifactRuntimeProtocol.JSON.readTree(response.lines().reduce((a,b)->b).orElseThrow());assertEquals("FAILED",last.path("type").asText());assertFalse(last.path("cleanupConfirmed").asBoolean());assertFalse(response.contains("fixture"));verify(authority,never()).checkPublish(any(),any());
+ }
 }
