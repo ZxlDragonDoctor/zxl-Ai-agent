@@ -115,15 +115,21 @@ def cleanup_container(name, maintenance=None):
         return False
 
 
-def run_excerpt(data, *, cancelled=lambda: False, control=None):
+def run_excerpt(data, *, cancelled=lambda: False, control=None, on_registered=None,
+                before_create=None, budget_ms=None):
     if len(data) > INPUT_LIMIT or not data.decode("utf-8").strip():
         raise ValueError("A nonempty UTF-8 input of at most 8192 bytes is required.")
-    deadline = Deadline(TIMEOUT, cancelled)
+    if budget_ms is not None and (type(budget_ms) is not int or not 1 <= budget_ms <= 10000):
+        raise ValueError("A bounded execution budget is required.")
+    deadline = Deadline(TIMEOUT if budget_ms is None else budget_ms / 1000, cancelled)
     control = control or RuntimeControl()
-    run, name = control.admit(deadline)
+    run, name = control.admit(deadline, on_registered=on_registered) if on_registered is not None else control.admit(deadline)
     creation_attempted = False
     payload, failure, outcome = None, None, 'FAILED'
     try:
+        if before_create is not None:
+            before_create(deadline)
+        deadline.remaining()
         inspected = docker("image", "inspect", "--format", "{{.Id}}", IMAGE, timeout=deadline.remaining())
         deadline.remaining()
         image_id = inspected.stdout.decode("ascii").strip()
