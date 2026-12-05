@@ -37,3 +37,7 @@
 Docker Desktop Linux 引擎恢复后，按仓库 Dockerfile 的固定 Python 基础镜像摘要实际构建摘录器，运行包含中文和241个表情的文本。断言前240个 Unicode 码点完全相同且截断标记为 true；控制库最终为 SUCCEEDED / VERIFIED，实际 inspect 对应容器得到不存在。脱敏证据见 `docs/verification/lesson18/2026-12-06-fixed-worker.json`。
 
 这次证明的是固定摘录器和清理行为，尚不证明主应用 HTTP→控制服务→PG结果→页面按钮整链，也没有执行完整攻击矩阵或模型调用。
+
+## 统一对话接线
+
+`IsolatedExcerptProvider` 通过现有类型注册表进入统一对话，不新建页面；仅接受当前认证身份和服务器运行上下文，不接受 Skill 配置。`ArtifactCoordinator` 在保存结果后才发 TOOL_COMPLETED，七字段元数据使用 `artifact-excerpt-v1`，助手回复只提示授权读取。排队和开始事件来自真实 runtime callback，无模型调用。协调器及 Provider 的6项离线测试通过，日志 `target/artifact-provider-green.log`；页面尚待实际联调截图。

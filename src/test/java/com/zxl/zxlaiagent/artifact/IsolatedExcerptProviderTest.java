@@ -1,0 +1,14 @@
+package com.zxl.zxlaiagent.artifact;
+import com.zxl.zxlaiagent.conversation.agent.*;
+import com.zxl.zxlaiagent.security.*;
+import com.zxl.zxlaiagent.security.execution.OperationBoundary;
+import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.messages.UserMessage;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+class IsolatedExcerptProviderTest {
+ @Test void declaresSingleFormalProviderAndRejectsUnboundOrModelOptions(){var coordinator=mock(ArtifactCoordinator.class);var p=new IsolatedExcerptProvider(coordinator);assertEquals("isolated-excerpt",p.definition().id());assertEquals(List.of("artifact.create"),p.executionPermissions());assertThrows(SecurityFailure.class,p::create);assertThrows(IllegalArgumentException.class,()->p.create(new ActorRef("s","t","session",1),new AgentRunOptions("arbitrary","v1")));var agent=p.create(new ActorRef("s","t","session",1),AgentRunOptions.NONE);assertEquals(1,agent.getMaxSteps());agent.setRunId(UUID.randomUUID().toString());agent.setConversationId(UUID.randomUUID().toString());agent.restoreMessages(List.of(new UserMessage("text")));assertThrows(SecurityFailure.class,agent::step);verifyNoInteractions(coordinator);}
+ @Test void malformedUnicodeCannotBecomeReplacementBytes(){var coordinator=mock(ArtifactCoordinator.class);var agent=new IsolatedExcerptProvider(coordinator).create(new ActorRef("s","t","session",1),AgentRunOptions.NONE);agent.bindOperationBoundary(OperationBoundary.unrestricted());agent.setRunId(UUID.randomUUID().toString());agent.setConversationId(UUID.randomUUID().toString());agent.restoreMessages(List.of(new UserMessage("bad\ud800")));assertThrows(IllegalArgumentException.class,agent::step);verifyNoInteractions(coordinator);}
+ @Test void boundProviderPassesTrustedRunAndPublishesOnlyFixedAssistantText(){var coordinator=mock(ArtifactCoordinator.class);var actor=new ActorRef("s","t","session",1);var run=UUID.randomUUID();when(coordinator.execute(eq(actor),eq(run),any(),eq(java.time.Duration.ofSeconds(30)),any(),any(),any())).thenReturn(new ArtifactCoordinator.Result(ArtifactCoordinator.Status.SUCCEEDED,"OK",null,null));var agent=new IsolatedExcerptProvider(coordinator).create(actor,AgentRunOptions.NONE);agent.bindOperationBoundary(OperationBoundary.unrestricted());agent.setRunId(run.toString());agent.setConversationId(UUID.randomUUID().toString());agent.restoreMessages(List.of(new UserMessage("正文secret😀")));String text=agent.step();assertFalse(text.contains("secret"));assertFalse(agent.getMessageList().get(agent.getMessageList().size()-1).getText().contains("正文"));verify(coordinator).execute(eq(actor),eq(run),argThat(bytes->java.util.Arrays.equals(bytes,"正文secret😀".getBytes(java.nio.charset.StandardCharsets.UTF_8))),eq(java.time.Duration.ofSeconds(30)),any(),any(),any());}
+}
