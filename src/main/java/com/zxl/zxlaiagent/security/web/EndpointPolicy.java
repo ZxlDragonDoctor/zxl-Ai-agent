@@ -14,6 +14,7 @@ public final class EndpointPolicy {
     private static final Pattern CONVERSATION = Pattern.compile("/conversations/(" + UUID + ")");
     private static final Pattern RUN = Pattern.compile("/ai/multiagent/runs/(" + UUID + ")(/cancel|/events(?:/stream)?)?");
     private static final Pattern DOCUMENT = Pattern.compile("/ai/learning/knowledge/documents/[A-Za-z0-9][A-Za-z0-9._-]{0,119}");
+    private static final Pattern ARTIFACT = Pattern.compile("/ai/learning/artifacts/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})");
     private static final Pattern TICKET_APPROVAL = Pattern.compile("/ai/learning/ticket-approvals/" + UUID + "(?:/(review|execute))?");
     public static String servletPath(String contextPath, String requestUri) {
         if (contextPath == null || requestUri == null || !requestUri.startsWith(contextPath)) return "";
@@ -35,6 +36,9 @@ public final class EndpointPolicy {
                 || ("POST".equals(method) && "/auth/login".equals(path)))
             return new Requirement(true, false, null, null, null, "POST".equals(method));
         if ("POST".equals(method) && "/auth/logout".equals(path)) return allow(method, null);
+        var artifact = ARTIFACT.matcher(path);
+        if (artifact.matches() && Set.of("GET", "DELETE").contains(method))
+            return own(method, "GET".equals(method) ? "artifact.readOwn" : "artifact.deleteOwn", "artifact", artifact.group(1));
         if ("POST".equals(method) && "/ai/learning/ticket-proposals".equals(path))
             return allow(method, "ticket.propose");
         if ("GET".equals(method) && "/agent-types".equals(path)) return allow(method, "agent.execute");

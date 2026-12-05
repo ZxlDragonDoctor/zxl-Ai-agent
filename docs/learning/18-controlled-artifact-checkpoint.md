@@ -41,3 +41,7 @@ Docker Desktop Linux 引擎恢复后，按仓库 Dockerfile 的固定 Python 基
 ## 统一对话接线
 
 `IsolatedExcerptProvider` 通过现有类型注册表进入统一对话，不新建页面；仅接受当前认证身份和服务器运行上下文，不接受 Skill 配置。`ArtifactCoordinator` 在保存结果后才发 TOOL_COMPLETED，七字段元数据使用 `artifact-excerpt-v1`，助手回复只提示授权读取。排队和开始事件来自真实 runtime callback，无模型调用。协调器及 Provider 的6项离线测试通过，日志 `target/artifact-provider-green.log`；页面尚待实际联调截图。
+
+正式入口仅在 `agent.security.mode=required` 且 `agent.artifact.enabled=true` 注册，必须显式配置 `agent.artifact.worker-origin=http://127.0.0.1:端口`。主应用支持专用 artifact 凭据，也兼容现有内部凭据；独立 `ArtifactRuntimeWorker` 当前从 `LESSON17_INTERNAL_SERVICE_TOKEN` 读取凭据，部署必须确保两端实际值一致，不把密钥写入仓库。worker使用 `AGENT_ARTIFACT_WORKER_PORT`、`AGENT_ARTIFACT_RUNTIME_DIR`、`AGENT_ARTIFACT_PYTHON` 和独立 `LESSON18_RUNTIME_DB`；其 PG 启动只 VALIDATE，需提前显式应用 V10/V11。
+
+GET／DELETE `/api/ai/learning/artifacts/{artifactId}?runId={runId}` 每次检查当前身份和同运行归属，DELETE 额外检查 CSRF。读取响应为有界 UTF-8，附 no-store/nosniff，不接受客户端路径。配置、控制器和安全过滤回归共19项通过（`target/lesson18-controller-clean-green.log`），路由开放前的两项行为失败保留于 `target/lesson18-controller-policy-red.log`。该验证不等于线上部署已更新。
