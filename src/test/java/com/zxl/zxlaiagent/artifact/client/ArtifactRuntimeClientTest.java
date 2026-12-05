@@ -57,4 +57,12 @@ class ArtifactRuntimeClientTest {
   assertTrue(queued.await(2,TimeUnit.SECONDS));cancelled.set(true);var failure=future.get(3,TimeUnit.SECONDS);assertEquals(ArtifactGateway.FailureCode.CANCELLED,failure.code());assertFalse(failure.cleanupConfirmed());assertTrue(stopped.await(2,TimeUnit.SECONDS));assertEquals(1,requests.get());
  }
  @Test void rejectsNonLoopbackOriginBeforeNetwork(){assertThrows(IllegalArgumentException.class,()->new ArtifactRuntimeClient(URI.create("http://example.com:80"),token,tickets));}
+ @Test void invalidIdentifiersCannotConsumeGlobalCapacity()throws Exception {
+  var gateway=client();
+  for(int i=0;i<8;i++)assertThrows(IllegalArgumentException.class,()->gateway.execute(actor,
+    new ArtifactGateway.Work(null,work.runId(),work.inputId(),work.inputSha256(),input),
+    Duration.ofSeconds(5),OperationBoundary.unrestricted(),s->{}));
+  server.createContext(ArtifactRuntimeProtocol.PATH,x->{try{response(x,"");}catch(Exception e){throw new RuntimeException(e);}});server.start();
+  assertTrue(gateway.execute(actor,work,Duration.ofSeconds(5),OperationBoundary.unrestricted(),s->{}).cleanupConfirmed());
+ }
 }

@@ -45,7 +45,8 @@ public final class ArtifactRuntimeClient implements ArtifactGateway {
 
     @Override public Reply execute(ActorRef actor,Work work,Duration budget,OperationBoundary local,Consumer<Stage> stages) {
         Objects.requireNonNull(actor);Objects.requireNonNull(local);Objects.requireNonNull(stages);
-        if(work==null || work.input()==null || work.input().length<1 || work.input().length>8192
+        if(work==null || work.executionId()==null || work.runId()==null || work.inputId()==null
+                || work.input()==null || work.input().length<1 || work.input().length>8192
                 || !sha(work.input()).equals(work.inputSha256()) || budget==null
                 || budget.compareTo(Duration.ofMillis(100))<0 || budget.compareTo(Duration.ofSeconds(30))>0)
             throw new IllegalArgumentException("Invalid bounded artifact work");
