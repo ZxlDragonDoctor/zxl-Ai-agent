@@ -37,6 +37,10 @@ jobs:
       LESSON12_DB_PASSWORD: enterprise_ci_only
       LESSON17_INTERNAL_SERVICE_TOKEN: CI-only-not-production-aB9_xY7-kL5_mN3-pQ1-rS8_tU6-vW4-zC2
       AGENT_DB_SCHEMA_MODE: migrate
+      LESSON18_REAL_DOCKER_TEST: 'true'
+      LESSON18_RUNTIME_DIRECTORY: ${{ github.workspace }}/scripts/lesson18-runtime
+      LESSON18_RUNTIME_DB: ${{ github.workspace }}/target/lesson18-ci-control/control.sqlite3
+      AGENT_ARTIFACT_PYTHON: python3
     steps:
       - name: Check out the tested revision
         run: |
@@ -58,6 +62,11 @@ jobs:
           cache: maven
       - name: Check test inventory and explicit manual boundaries
         run: node scripts/lesson24/java-test-inventory.mjs --check
+      - name: Build the fixed excerpt image for real Java integration
+        run: |
+          test "$(docker info --format '{{.OSType}}')" = linux
+          docker build --pull -t zxl-lesson18-excerpt:local scripts/lesson18-runtime
+          mkdir -p target/lesson18-ci-control
       - name: Test and package enterprise Java with real PostgreSQL
         run: mvn -B -ntp -Penterprise-ci verify
       - name: Record tested Java artifact and Surefire counts
