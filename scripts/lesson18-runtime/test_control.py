@@ -27,6 +27,13 @@ def process_lease(path, release, events):
         events.put(('error', failure.code))
 
 
+def process_hold_lock(path, run, ready, release):
+    with RuntimeControl(path)._operation_lock(run, Deadline(5)):
+        ready.set()
+        # Do not kill a process while it owns a multiprocessing Condition lock.
+        time.sleep(4)
+
+
 def until(predicate, timeout=4):
     end = time.monotonic() + timeout
     while time.monotonic() < end:
@@ -202,6 +209,131 @@ class ControlTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeFailure,'CREATE_UNCONFIRMED'):
             self.control.retry_cleanup(row['run_id'],lambda name:True)
         self.assertEqual(self.control.row(row['run_id'])['state'],'CLEANUP_REQUIRED')
+
+    def test_lock_metadata_is_bounded_after_terminal_runs_and_late_owner_cannot_dispatch(self):
+        old = None
+        for _ in range(40):
+            run, _ = self.control.admit(Deadline(5))
+            with self.control._operation_lock(run, Deadline(2)):
+                pass
+            self.control.finish(run, 'FAILED', True)
+            old = old or run
+        files = list(Path(self.path + '.locks').glob('*'))
+        self.assertLessEqual(len(files), 32, 'terminal run locks must not accumulate')
+        action = lambda: self.fail('late owner dispatched')
+        with self.assertRaises(RuntimeFailure):
+            self.control.dispatch_create(old, action, Deadline(2))
+
+    def test_registration_callback_sees_committed_waiting_and_cancellation_terminates_it(self):
+        seen=[]; cancelled=threading.Event()
+        def registered(run,name):
+            row=RuntimeControl(self.path).row(run)
+            self.assertEqual(row['state'],'WAITING'); self.assertEqual(row['name'],name)
+            seen.append(run); cancelled.set()
+        with patch.object(run_excerpt,'docker') as cli:
+            with self.assertRaisesRegex(RuntimeFailure,'CANCELLED'):
+                self.control.admit(Deadline(2,cancelled.is_set),on_registered=registered)
+            cli.assert_not_called()
+        self.assertEqual(self.control.row(seen[0])['state'],'CANCELLED')
+
+    def test_registration_callback_exception_does_not_leave_waiting_head(self):
+        seen=[]
+        def broken(run,name):
+            seen.append(run); raise ValueError('private callback')
+        with self.assertRaises(ValueError):
+            self.control.admit(Deadline(2),on_registered=broken)
+        self.assertEqual(self.control.row(seen[0])['state'],'FAILED')
+        run,_=self.control.admit(Deadline(2))
+        self.assertEqual(self.control.row(run)['state'],'ACTIVE')
+
+    def test_invalid_or_missing_quota_fails_closed(self):
+        for value in ('', '0', '-1', 'unlimited', '999999999999'):
+            with patch.dict(os.environ, {'LESSON18_RUNTIME_DB_MAX_BYTES': value}):
+                with self.assertRaises(RuntimeFailure):
+                    RuntimeControl(self.path).records()
+
+    def test_gc_retains_unconfirmed_records_and_removes_only_verified_terminal_history(self):
+        active, _ = self.control.admit(Deadline(4))
+        unknown, _ = self.control.admit(Deadline(4))
+        self.control._tx(lambda c: c.execute("UPDATE runtime_run SET cleanup='UNCERTAIN' WHERE run_id=?", (unknown,)))
+        def seed(c):
+            for i in range(1005):
+                run = '%032x' % i
+                c.execute("INSERT INTO runtime_run(run_id,name,state,cleanup,expires) VALUES (?,?,'FAILED','VERIFIED',0)", (run, 'zxl-lesson18-excerpt-'+run))
+            # Even a malformed terminal state must not GC unknown dispatch metadata.
+            c.execute("INSERT INTO runtime_run(run_id,name,state,cleanup,expires) VALUES (?,?,'FAILED','DISPATCHING',0)", ('f'*32, 'zxl-lesson18-excerpt-'+'f'*32))
+        self.control._tx(seed)
+        with self.assertRaisesRegex(RuntimeFailure, 'TIMED_OUT'):
+            self.control.admit(Deadline(.06))
+        rows = self.control.records()
+        self.assertEqual(self.control.row(active)['state'], 'ACTIVE')
+        self.assertEqual(self.control.row(unknown)['cleanup'], 'UNCERTAIN')
+        self.assertEqual(self.control.row('f'*32)['cleanup'], 'DISPATCHING')
+        self.assertEqual(sum(r['state']=='FAILED' and r['cleanup']=='VERIFIED' for r in rows), 1000)
+        with self.assertRaises(RuntimeFailure):
+            self.control.dispatch_create('0'*32, lambda: self.fail('GC revived old owner'), Deadline(1))
+
+    def test_cross_process_stripe_survives_hard_owner_exit_without_unlink(self):
+        run, _ = self.control.admit(Deadline(5))
+        context = multiprocessing.get_context('spawn')
+        ready, release = context.Event(), context.Event()
+        child = context.Process(target=process_hold_lock, args=(self.path,run,ready,release))
+        child.start()
+        try:
+            self.assertTrue(ready.wait(4))
+            with self.assertRaisesRegex(RuntimeFailure, 'TIMED_OUT'):
+                with self.control._operation_lock(run, Deadline(.08)): self.fail('split OS lock')
+            child.terminate(); child.join(timeout=3)
+            with self.control._operation_lock(run, Deadline(2)): pass
+            self.assertEqual(len(list(Path(self.path+'.locks').glob('*'))), 1)
+            self.assertEqual(self.control.row(run)['state'], 'ACTIVE', 'owner death must not refund capacity')
+        finally:
+            if child.is_alive(): child.terminate()
+            child.join(timeout=3)
+
+    def test_legacy_locks_unknown_sidecars_and_policy_change_are_not_silently_migrated(self):
+        self.control.records()
+        folder = Path(self.path+'.locks'); folder.mkdir()
+        old = folder/('a'*32+'.lock'); old.write_bytes(b'0')
+        with self.assertRaisesRegex(RuntimeFailure, 'STATE_MIGRATION_REQUIRED'): self.control.records()
+        self.assertTrue(old.exists())
+        old.unlink()  # test fixture only; production deliberately has no online migration.
+        sidecar = Path(self.path+'-wal'); sidecar.write_bytes(b'unknown')
+        with self.assertRaisesRegex(RuntimeFailure, 'STATE_UNAVAILABLE'): self.control.records()
+        sidecar.unlink()
+        with patch.dict(os.environ, {'LESSON18_RUNTIME_DB_MAX_BYTES': '65536'}):
+            with self.assertRaisesRegex(RuntimeFailure, 'STATE_QUOTA_MISMATCH'): RuntimeControl(self.path).records()
+        self.assertEqual(self.control.records(), [])
+
+    def test_sqlite_full_does_not_refund_active_or_unknown_cleanup(self):
+        with patch.dict(os.environ, {'LESSON18_RUNTIME_DB_MAX_BYTES': '65536'}):
+            control = RuntimeControl(self.path)
+            active, _ = control.admit(Deadline(3))
+            unknown, _ = control.admit(Deadline(3))
+            control._tx(lambda c: c.execute("UPDATE runtime_run SET cleanup='UNCERTAIN' WHERE run_id=?", (unknown,)))
+            with self.assertRaises(RuntimeFailure):
+                control._tx(lambda c: c.execute("UPDATE runtime_run SET outcome=? WHERE run_id=?", ('x'*200000,active)))
+            self.assertEqual(control.row(active)['state'], 'ACTIVE')
+            self.assertEqual(control.row(unknown)['cleanup'], 'UNCERTAIN')
+            self.assertLessEqual(Path(self.path).stat().st_size, 65536)
+            with self.assertRaisesRegex(RuntimeFailure, 'TIMED_OUT'):
+                control.admit(Deadline(.06))
+
+    def test_delete_journal_has_bounded_live_bytes_and_no_disk_temp_or_spill(self):
+        run, _ = self.control.admit(Deadline(3))
+        observed = []
+        def rewrite(c):
+            self.assertEqual(c.execute('PRAGMA journal_mode').fetchone()[0], 'delete')
+            self.assertEqual(c.execute('PRAGMA cache_spill').fetchone()[0], 0)
+            self.assertEqual(c.execute('PRAGMA temp_store').fetchone()[0], 2)
+            c.execute("UPDATE runtime_run SET outcome='probe' WHERE run_id=?", (run,))
+            journal = Path(self.path+'-journal')
+            observed.append(journal.stat().st_size)
+            self.assertLessEqual(observed[-1], self.control.journal_max_bytes)
+        self.control._tx(rewrite)
+        self.assertTrue(observed and observed[0] > 0)
+        self.assertFalse(Path(self.path+'-journal').exists())
+        self.assertEqual(self.control.row(run)['state'], 'ACTIVE')
 
     def test_nonzero_create_exit_is_also_unknown_not_absence(self):
         image='sha256:'+'a'*64

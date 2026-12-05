@@ -1,14 +1,18 @@
 """Trusted host control state, not worker data or authorization."""
 import os
+import hashlib
 from contextlib import contextmanager
 from pathlib import Path
 import re
 import sqlite3
+import stat
 import time
 import uuid
 
 PREFIX = 'zxl-lesson18-excerpt-'
 ACTIVE = ('ACTIVE', 'CLEANUP_REQUIRED')
+LOCK_STRIPES = 16
+DEFAULT_DB_MAX_BYTES = 4 * 1024 * 1024
 
 
 class RuntimeFailure(RuntimeError):
@@ -44,8 +48,58 @@ class RuntimeControl:
         self.path = Path(configured) if configured else Path(__file__).resolve().parents[2] / 'target/lesson18-runtime/control.sqlite3'
         if not self.path.is_absolute():
             raise RuntimeFailure('STATE_UNAVAILABLE')
+        self.path = self.path.resolve()
+        try:
+            self.db_max_bytes = int(os.environ.get('LESSON18_RUNTIME_DB_MAX_BYTES', str(DEFAULT_DB_MAX_BYTES)))
+        except ValueError:
+            raise RuntimeFailure('INVALID_STATE_QUOTA') from None
+        if not 65536 <= self.db_max_bytes <= 64 * 1024 * 1024 or self.db_max_bytes % 4096:
+            raise RuntimeFailure('INVALID_STATE_QUOTA')
+        # DB <= max; DELETE journal <= 2*max + sector/header allowance.
+        # Fixed lock slots also consume filesystem allocation, not just one byte.
+        # This is a managed-file envelope, not an OS/filesystem quota or inode quota.
+        self.journal_max_bytes = 2 * self.db_max_bytes + 65536
+        self.managed_max_bytes = 3 * self.db_max_bytes + 131072
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            raise RuntimeFailure('STATE_UNAVAILABLE') from None
+
+    def _check_files(self):
+        """No WAL, unknown sidecars, legacy lock migration or external file writers."""
+        try:
+            total = 0
+            for file in self.path.parent.glob(self.path.name + '*'):
+                if file == Path(str(self.path) + '.locks'):
+                    if file.is_symlink() or not file.is_dir():
+                        raise RuntimeFailure('STATE_UNAVAILABLE')
+                    for lock in file.iterdir():
+                        if re.fullmatch('[0-9a-f]{32}\\.lock', lock.name):
+                            # Offline migration only: stop all old owners before retiring these.
+                            raise RuntimeFailure('STATE_MIGRATION_REQUIRED')
+                        if (not re.fullmatch('stripe-(0[0-9]|1[0-5])\\.lock', lock.name)
+                                or lock.is_symlink() or not lock.is_file() or lock.stat().st_size > 1):
+                            raise RuntimeFailure('STATE_UNAVAILABLE')
+                        total += 4096
+                elif file == self.path or file == Path(str(self.path) + '-journal'):
+                    limit = self.db_max_bytes if file == self.path else self.journal_max_bytes
+                    try:
+                        metadata = file.lstat()
+                    except FileNotFoundError:
+                        # Another writer may have just committed its DELETE journal.
+                        continue
+                    if not stat.S_ISREG(metadata.st_mode):
+                        raise RuntimeFailure('STATE_UNAVAILABLE')
+                    size = metadata.st_size
+                    if size > limit:
+                        raise RuntimeFailure('STATE_QUOTA')
+                    total += size
+                else:
+                    raise RuntimeFailure('STATE_UNAVAILABLE')
+            if total > self.managed_max_bytes:
+                raise RuntimeFailure('STATE_QUOTA')
+        except FileNotFoundError:
+            raise RuntimeFailure('STATE_UNAVAILABLE') from None
         except OSError:
             raise RuntimeFailure('STATE_UNAVAILABLE') from None
 
@@ -55,12 +109,30 @@ class RuntimeControl:
             deadline.remaining()
             connection = None
             try:
+                self._check_files()
                 connection = sqlite3.connect(str(self.path), timeout=min(.05, deadline.remaining()), isolation_level=None)
                 connection.row_factory = sqlite3.Row
+                # Every connection enforces the same persisted deployment policy.
+                if connection.execute('PRAGMA journal_mode').fetchone()[0].lower() != 'delete':
+                    raise RuntimeFailure('STATE_UNAVAILABLE')
+                connection.execute('PRAGMA cache_spill=OFF')
+                connection.execute('PRAGMA temp_store=MEMORY')
+                if (connection.execute('PRAGMA cache_spill').fetchone()[0] != 0
+                        or connection.execute('PRAGMA temp_store').fetchone()[0] != 2):
+                    raise RuntimeFailure('STATE_UNAVAILABLE')
+                page_size = connection.execute('PRAGMA page_size').fetchone()[0]
+                pages = self.db_max_bytes // page_size
+                if connection.execute('PRAGMA max_page_count=%d' % pages).fetchone()[0] != pages:
+                    raise RuntimeFailure('STATE_QUOTA')
                 connection.execute('BEGIN IMMEDIATE')
+                connection.execute('CREATE TABLE IF NOT EXISTS runtime_policy (singleton INTEGER PRIMARY KEY CHECK(singleton=1), db_max_bytes INTEGER NOT NULL)')
+                connection.execute('INSERT OR IGNORE INTO runtime_policy VALUES (1,?)', (self.db_max_bytes,))
+                if connection.execute('SELECT db_max_bytes FROM runtime_policy WHERE singleton=1').fetchone()[0] != self.db_max_bytes:
+                    raise RuntimeFailure('STATE_QUOTA_MISMATCH')
                 connection.execute('CREATE TABLE IF NOT EXISTS runtime_run (seq INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT UNIQUE NOT NULL, name TEXT NOT NULL, state TEXT NOT NULL, outcome TEXT, cleanup TEXT NOT NULL, expires REAL NOT NULL)')
                 value = action(connection)
                 connection.commit()
+                self._check_files()
                 return value
             except sqlite3.OperationalError as error:
                 if 'locked' not in str(error).lower():
@@ -77,10 +149,14 @@ class RuntimeControl:
         if not isinstance(run,str) or not re.fullmatch('[0-9a-f]{32}',run):
             raise RuntimeFailure('INVALID_RUN')
         folder=self.path.parent/(self.path.name+'.locks')
+        self._check_files()
         folder.mkdir(parents=True,exist_ok=True)
-        handle=open(str(folder/(run+'.lock')),'a+b')
-        if handle.tell()==0:
-            handle.write(b'0'); handle.flush()
+        # Stable, bounded lock identity. Never unlink: old waiters keep the same inode.
+        stripe = int.from_bytes(hashlib.sha256(run.encode('ascii')).digest()[:8], 'big') % LOCK_STRIPES
+        descriptor=os.open(str(folder/('stripe-%02d.lock' % stripe)),os.O_CREAT|os.O_RDWR,0o600)
+        handle=os.fdopen(descriptor,'r+b',buffering=0)
+        if os.fstat(handle.fileno()).st_size==0:
+            handle.write(b'0')
         locked=False
         try:
             while not locked:
@@ -133,7 +209,7 @@ class RuntimeControl:
             deadline.remaining()
             return action()
 
-    def admit(self, deadline):
+    def admit(self, deadline, on_registered=None):
         run = uuid.uuid4().hex
         name = PREFIX + run
         def register(c):
@@ -143,9 +219,11 @@ class RuntimeControl:
             if waiting >= 4:
                 raise RuntimeFailure('CAPACITY')
             c.execute("INSERT INTO runtime_run(run_id,name,state,cleanup,expires) VALUES (?,?,'WAITING','NONE',?)", (run, name, time.time()+deadline.remaining()))
-            c.execute("DELETE FROM runtime_run WHERE state NOT IN ('WAITING','ACTIVE','CLEANUP_REQUIRED') AND seq IN (SELECT seq FROM runtime_run WHERE state NOT IN ('WAITING','ACTIVE','CLEANUP_REQUIRED') ORDER BY seq DESC LIMIT -1 OFFSET 1000)")
+            c.execute("DELETE FROM runtime_run WHERE seq IN (SELECT seq FROM runtime_run WHERE state IN ('SUCCEEDED','FAILED','CANCELLED','TIMED_OUT') AND cleanup IN ('VERIFIED','NONE') ORDER BY seq DESC LIMIT -1 OFFSET 1000)")
         self._tx(register, deadline)
         try:
+            if on_registered is not None:
+                on_registered(run, name)
             while True:
                 deadline.remaining()
                 def claim(c):
@@ -163,8 +241,9 @@ class RuntimeControl:
                 if self._tx(claim, deadline):
                     return run, name
                 time.sleep(min(.02, deadline.remaining()))
-        except RuntimeFailure as failure:
-            self._tx(lambda c: c.execute("UPDATE runtime_run SET state=?,outcome=? WHERE run_id=? AND state='WAITING'", (failure.code, failure.code, run)))
+        except BaseException as failure:
+            code = failure.code if isinstance(failure, RuntimeFailure) else 'FAILED'
+            self._tx(lambda c: c.execute("UPDATE runtime_run SET state=?,outcome=? WHERE run_id=? AND state='WAITING'", (code, code, run)))
             raise
 
     def finish(self, run, outcome, cleaned, deadline=None):
