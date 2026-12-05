@@ -1,0 +1,10 @@
+{
+  "actualDocker": true,
+  "imageId": "sha256:d03ff421e40c396998661cad2d0b3aa94ada8a2633617097a598f1447feaecde",
+  "unicodeCodepointPrefixMatches": true,
+  "truncated": true,
+  "state": "SUCCEEDED",
+  "cleanup": "VERIFIED",
+  "containerRemoved": true,
+  "scope": "fixed worker only; not HTTP Provider end-to-end"
+}
