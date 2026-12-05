@@ -72,4 +72,17 @@ class ArtifactControllerTest {
   filter.doFilter(request,response,(q,s)->fail("delete reached controller"));
   assertEquals(403,response.getStatus());verifyNoInteractions(service,authorization);
  }
+ @Test void productionInterceptorRegistrationAllowsOnlyReviewedArtifactHandler()throws Exception {
+  class Registry extends org.springframework.web.servlet.config.annotation.InterceptorRegistry {
+   java.util.List<Object> entries(){return getInterceptors();}
+  }
+  var registry=new Registry();new FormalSecurityConfiguration(new org.springframework.mock.env.MockEnvironment()).addInterceptors(registry);
+  var mvc=org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(controller).setControllerAdvice(new WebSecurityAdvice())
+   .addInterceptors(registry.entries().toArray(new org.springframework.web.servlet.HandlerInterceptor[0])).build();
+  var principal=new AuthenticatedActor(actor.subjectId(),actor.tenantId(),actor.sessionId(),1,"employee",1);
+  mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/ai/learning/artifacts/"+id)
+    .param("runId",run.toString()).requestAttr(AuthenticatedRequest.ACTOR,principal))
+   .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNoContent());
+  verify(service).delete(actor,run,id);
+ }
 }

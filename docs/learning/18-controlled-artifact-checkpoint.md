@@ -49,3 +49,9 @@ Docker Desktop Linux 引擎恢复后，按仓库 Dockerfile 的固定 Python 基
 正式入口仅在 `agent.security.mode=required` 且 `agent.artifact.enabled=true` 注册，必须显式配置 `agent.artifact.worker-origin=http://127.0.0.1:端口`。主应用支持专用 artifact 凭据，也兼容现有内部凭据；独立 `ArtifactRuntimeWorker` 当前从 `LESSON17_INTERNAL_SERVICE_TOKEN` 读取凭据，部署必须确保两端实际值一致，不把密钥写入仓库。worker使用 `AGENT_ARTIFACT_WORKER_PORT`、`AGENT_ARTIFACT_RUNTIME_DIR`、`AGENT_ARTIFACT_PYTHON` 和独立 `LESSON18_RUNTIME_DB`；其 PG 启动只 VALIDATE，需提前显式应用 V10/V11。
 
 GET／DELETE `/api/ai/learning/artifacts/{artifactId}?runId={runId}` 每次检查当前身份和同运行归属，DELETE 额外检查 CSRF。读取响应为有界 UTF-8，附 no-store/nosniff，不接受客户端路径。配置、控制器和安全过滤回归共19项通过（`target/lesson18-controller-clean-green.log`），路由开放前的两项行为失败保留于 `target/lesson18-controller-policy-red.log`。该验证不等于线上部署已更新。
+
+## 为什么接口测试通过，页面读取仍会被拒绝
+
+2026-12-06 页面真实读取返回 `AUTHORIZATION_INTEGRATION_PENDING`（503）。本项目有三道不同检查：路由层确认当前身份和动作权限；MVC 拦截器只允许已经审查的控制器；业务服务再确认产物和运行归属。此前只补了第一道与第三道，遗漏了正式 MVC 注册名单。直接调用控制器的测试不能证明它通过实际应用的拦截器。
+
+补充用真实 `FormalSecurityConfiguration.addInterceptors` 注册的 MVC 回归，先复现预期204实际503，再只将 `ArtifactController` 加入精确名单，保持其他控制器默认拒绝。控制器8项和拦截器4项共12项通过，并独立打包成功，日志为 `target/lesson18-handler-red.log`、`target/lesson18-handler-green.log`。页面连续操作仍需单独验收，不能由这些测试替代。

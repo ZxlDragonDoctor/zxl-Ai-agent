@@ -65,6 +65,7 @@ public class FormalSecurityConfiguration implements WebMvcConfigurer {
                 FormalConversationController.class, SecurityHealthController.class,
                 FormalAgentChatController.class, FormalKnowledgeGatewayController.class, FormalAgentTypeController.class, FormalMcpController.class, FormalSkillController.class,
                 FormalTicketApprovalController.class,
+                com.zxl.zxlaiagent.artifact.ArtifactController.class,
                 FormalTicketProposalController.class, com.zxl.zxlaiagent.multiagent.security.FormalMultiAgentController.class)));
         registry.addInterceptor(new PreparedAgentStreamInterceptor());
     }
