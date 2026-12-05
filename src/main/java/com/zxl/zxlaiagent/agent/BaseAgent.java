@@ -67,7 +67,10 @@ public abstract class BaseAgent {
     private String runId;
     @Setter(AccessLevel.NONE)
     private String failureMessage;
+    @Getter(AccessLevel.NONE)
     private final AtomicBoolean streamClosed = new AtomicBoolean(false);
+    @Getter(AccessLevel.NONE) @Setter(AccessLevel.NONE) @lombok.ToString.Exclude
+    private final transient Object localAdmissionMonitor = new Object();
     private final AtomicBoolean completionNotified = new AtomicBoolean(false);
     @Getter(AccessLevel.NONE) @Setter(AccessLevel.NONE)
     private transient OperationBoundary operationBoundary = OperationBoundary.unrestricted();
@@ -95,6 +98,28 @@ public abstract class BaseAgent {
 
     protected final OperationBoundary operationBoundary() { return operationBoundary; }
     protected final boolean hasOperationBoundary() { return operationBoundaryBound; }
+
+    /** Local cancellation only, never a second PostgreSQL authorization gate.
+     * A short caller-owned transaction/commit may run here; never remote waits.
+     * The first admission wins: a close already admitted rejects later writes,
+     * while a close waiting behind an admitted commit cannot undo that commit.
+     */
+    protected final OperationBoundary localExecutionBoundary() {
+        return new OperationBoundary() {
+            public void check(Phase phase) { start(phase, () -> null); }
+            public <T> T start(Phase phase, java.util.function.Supplier<T> operation) {
+                synchronized (localAdmissionMonitor) {
+                    if (streamClosed.get() || Thread.currentThread().isInterrupted())
+                        throw new CancellationException("RUN_CANCELLED");
+                    return operation.get();
+                }
+            }
+        };
+    }
+
+    private void closeOutputStream() {
+        synchronized (localAdmissionMonitor) { streamClosed.compareAndSet(false, true); }
+    }
 
     protected void emitExecutionEvent(AgentExecutionEvent event) {
         event = event.withIdentity(conversationId, runId);
@@ -128,13 +153,13 @@ public abstract class BaseAgent {
             operationBoundary.start(Phase.RESULT_PUBLISH, () -> { PUBLICATIONS.execute(task); return null; });
             task.get(2, TimeUnit.SECONDS);
         } catch (InterruptedException error) {
-            Thread.currentThread().interrupt(); task.cancel(true); streamClosed.set(true);
+            Thread.currentThread().interrupt(); task.cancel(true); closeOutputStream();
             throw new CancellationException("输出接收已停止");
         } catch (ExecutionException error) {
             if (error.getCause() instanceof RuntimeException runtime) throw runtime;
             throw new IllegalStateException("输出发布失败", error.getCause());
         } catch (TimeoutException | RejectedExecutionException error) {
-            task.cancel(true); PUBLICATIONS.remove(task); streamClosed.set(true);
+            task.cancel(true); PUBLICATIONS.remove(task); closeOutputStream();
             throw new CancellationException("输出接收超时或繁忙");
         }
     }
@@ -204,7 +229,7 @@ public abstract class BaseAgent {
         java.util.concurrent.atomic.AtomicReference<PreparedAgentStream> reference = new java.util.concurrent.atomic.AtomicReference<>();
         PreparedAgentStream emitter = new PreparedAgentStream(300000L,
                 () -> executeStream(userPrompt, reference.get()), () -> {
-                    streamClosed.set(true);
+                    closeOutputStream();
                     failRun(AgentEndReason.OUTPUT_INTERRUPTED);
                     failureMessage = "输出连接未就绪，执行未启动";
                     try { notifyCompletion(); } finally { cleanup(); }
@@ -214,14 +239,14 @@ public abstract class BaseAgent {
             try {
                 emitter.send(SseEmitter.event().name("agent").data(event, MediaType.APPLICATION_JSON));
             } catch (IOException e) {
-                streamClosed.set(true);
+                closeOutputStream();
                 throw new CancellationException("输出连接已关闭");
             }
         };
         // 输出关闭只发出信号。完成保存、资源清理与释放执行权均由工作线程负责。
-        emitter.onTimeout(() -> streamClosed.set(true));
-        emitter.onError(error -> streamClosed.set(true));
-        emitter.onCompletion(() -> streamClosed.set(true));
+        emitter.onTimeout(() -> closeOutputStream());
+        emitter.onError(error -> closeOutputStream());
+        emitter.onCompletion(() -> closeOutputStream());
         return emitter;
     }
 
@@ -245,7 +270,7 @@ public abstract class BaseAgent {
                 if (streamClosed.get()) failRun(AgentEndReason.OUTPUT_INTERRUPTED);
                 else completeRun();
             } catch (CancellationException e) {
-                streamClosed.set(true);
+                closeOutputStream();
                 failRun(AgentEndReason.OUTPUT_INTERRUPTED);
                 failureMessage = "输出接收已停止，请核对工具实际执行结果";
             } catch (Exception e) {
@@ -261,11 +286,11 @@ public abstract class BaseAgent {
                                 ? "达到最大执行步数，执行已停止" : failureMessage;
                         emitExecutionEvent(AgentExecutionEvent.terminal(currentStep, detail, endReason));
                     } catch (Exception sendFailure) {
-                        streamClosed.set(true);
+                        closeOutputStream();
                     }
                 }
                 // A rejected terminal must still release the HTTP response without sending its detail.
-                streamClosed.set(true);
+                closeOutputStream();
                 if (!operationBoundaryBound) {
                     try { emitter.complete(); } finally { cleanup(); }
                 }

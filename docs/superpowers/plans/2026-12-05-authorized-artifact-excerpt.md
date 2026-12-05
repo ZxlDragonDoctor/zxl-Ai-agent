@@ -30,3 +30,5 @@
 - [ ] 按权限存储、运行控制、适配入口、前端、课程证据分别提交及push，检查远程CI。
 
 该单元不替代第18课全部文件挂载/链接/canary和54例独立注入矩阵，也不把隔离实验称为任意代码沙箱。生产容器交付继续由第24课覆盖，实际本批部署版本/限制如实记录。
+
+2026-12-05本地取消门增量：BaseAgent.localExecutionBoundary与所有输出关闭信号共用本地monitor，不把ActorBoundary传进仓储。新增3用例先因缺API实际编译失败；隔离基线加入精确BaseAgent/新测试后，4类37项（含原发布和PreparedStream回归）全部通过，日志target/lesson18-local-gate-green.log。它证明本地短操作的先准入者先完成，不代表产物整链或任意取消时刻均能回滚已提交事务。
