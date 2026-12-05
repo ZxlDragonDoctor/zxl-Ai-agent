@@ -6,7 +6,7 @@ import com.zxl.zxlaiagent.security.execution.OperationBoundary;
 /** PG epoch row is the shared linearization gate for decisions, revocations and action starts. */
 public final class AuthorizationService {
  private final SecurityDatabase db;
- private static final Set<String> ACTIONS=Set.of("knowledge.read","knowledge.manage","conversation.readOwn","conversation.writeOwn","run.readOwn","run.writeOwn","skill.execute","agent.execute","ticket.propose","ticket.review","ticket.execute");
+ private static final Set<String> ACTIONS=Set.of("knowledge.read","knowledge.manage","conversation.readOwn","conversation.writeOwn","run.readOwn","run.writeOwn","skill.execute","agent.execute","ticket.propose","ticket.review","ticket.execute","artifact.create","artifact.purge","artifact.readOwn","artifact.executeOwn","artifact.deleteOwn");
  private static final Set<String> APPROVER_ACTIONS=Set.of("ticket.review","ticket.execute");
  public AuthorizationService(SecurityDatabase db){this.db=db;}
  public AuthorizationDecision decide(ActorRef ref,String action,ResourceRef resource,Phase phase,String runId){return db.tx(c->decide(c,ref,action,resource,phase,runId));}
@@ -19,7 +19,7 @@ public final class AuthorizationService {
   if(authenticated){code=!ACTIONS.contains(action)?"ACTION_DENIED":"ALLOWED";if("knowledge.manage".equals(action)&&!"knowledge-maintainer".equals(role))code="ACTION_DENIED";
    if(APPROVER_ACTIONS.contains(action)&&!"ticket-approver".equals(role))code="ACTION_DENIED";
    if("ALLOWED".equals(code)&&action.endsWith("Own")){
-    String expected=action.startsWith("conversation.")?"conversation":"run";
+    String expected=action.startsWith("conversation.")?"conversation":action.startsWith("run.")?"run":action.startsWith("artifact.")?"artifact":null;
     if(resource==null||!expected.equals(resource.type()))code="RESOURCE_UNAVAILABLE";
     else try(var s=SecurityDatabase.statement(c,"SELECT legacy_import_id FROM resource_owner WHERE resource_type=? AND resource_id=? AND tenant_id=? AND subject_id=? AND state='ACTIVE' FOR UPDATE",resource.type(),resource.id(),ref.tenantId(),ref.subjectId());var r=s.executeQuery()){
      if(!r.next())code="RESOURCE_UNAVAILABLE";
@@ -140,7 +140,7 @@ public final class AuthorizationService {
    return null;
   });
  }
- public void requireOwned(ActorRef ref,ResourceRef resource,Phase phase){decide(ref,resource.type().equals("conversation")?"conversation.readOwn":"run.readOwn",resource,phase,null).requireAllowed();}
+ public void requireOwned(ActorRef ref,ResourceRef resource,Phase phase){decide(ref,switch(resource.type()){case "conversation"->"conversation.readOwn";case "run"->"run.readOwn";case "artifact"->"artifact.readOwn";default->"unsupported.readOwn";},resource,phase,null).requireAllowed();}
  public List<String> ownedResourceIds(ActorRef ref,String type){return db.tx(c->{AuthenticationService.resolve(c,ref);var ids=new ArrayList<String>();try(var s=SecurityDatabase.statement(c,"SELECT resource_id FROM resource_owner WHERE resource_type=? AND tenant_id=? AND subject_id=? AND state='ACTIVE' ORDER BY resource_id",type,ref.tenantId(),ref.subjectId());var r=s.executeQuery()){while(r.next())ids.add(r.getString(1));}return List.copyOf(ids);});}
  /** Query only bounded retained candidates, never load every historical owner for a status request. */
  public List<String> ownedResourceIds(ActorRef ref,String type,Collection<String> candidates){
