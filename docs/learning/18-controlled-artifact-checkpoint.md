@@ -24,6 +24,8 @@
 
 本轮干净源码验证：协议2项、进程监督7项、本机 HTTP 3项、真实 PG 授权与一次派发5项通过。日志分别为 `target/lesson18-runtime-resume-green.log`（其中另含客户端4项）、`target/lesson18-worker-http-resume.log` 和 `target/lesson18-authority-resume-pg-green.log`。首次 PG 重跑因本地数据库容器停止而连接拒绝，保留失败日志；恢复原专用测试容器后5项通过，没有退回内存。Python组合33项通过，并修正子进程测试的启动目录依赖。这些进程/HTTP测试使用固定 Python fixture，不代表真实 Docker 摘录已经通过。
 
+客户端另有4项实际 loopback 测试：严格匹配执行标识及输入摘要，按 QUEUED→DISPATCHED→RESULT 消费有界 NDJSON，等 EOF 后才接受结果；拒绝 RESULT 后附加数据；取消后仅向同执行发送清理 capability 请求且不重试。HTTP 202 只表示接受停止请求，不能证明容器已清理。客户端总预算最长30秒，worker业务预算最多10秒；短调用预算耗尽时取消并保留未确认清理，不伪造已成功。结果文本还必须与输入前240个 Unicode 码点完全一致。日志 `target/lesson18-client-budget-green.log`。
+
 2026-12-06 运行元数据前置：固定16条 OS 锁条带，受控 SQLite 页数/日志包络，持久化配额策略及保活记录回收保护。旧版每运行锁布局明确拒绝并要求离线迁移，不自动删除旧锁冒充兼容。该包络不等于整个操作系统磁盘硬配额。单独 `python -m unittest test_control` 的19项测试通过；当前桥接组合回归33项也通过，但桥接服务尚未完成整链交付。
 
 独立执行控制服务、客户端、统一对话 Provider 和页面正在集成。仍需接通实际 Docker 执行、当前授权读取/删除、取消、服务及数据库重启，再逐状态操作页面并保存截图。仅有源码和单元测试不能把这些项标为通过。
