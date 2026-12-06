@@ -15,3 +15,5 @@ Provider在预算初始化前固定原30秒截止。生成摘录、重新授权�
 验证分层：2026-12-07干净HEAD加本次文件33项通过，其中真实PG2项使用真实产物、归属、预算事务和撤权，但Docker gateway及模型为fixture；另2项真实loopback模型SSE验证流协议和预算，不是真实供应商。其余验证DTO、来源、预算缺失、取消、工具调用拒绝、配置及旧入口。PG环境遗漏导致的3项初次失败和local/PG锁顺序实际失败均保留。最后调整Provider原期限后，17项相关检查再次通过并成功打包。日志为target/lesson18-file-answer-dec7-final.log及-final-package.log。
 
 仍待统一页面文件输入、真实Docker→PG→模型整链、真实模型来源与用量证据、MCP来源接线及完整54例独立评估。本页记录实现，不宣称第十八课完成，不修改个人学习掌握状态。
+
+后续实际factory整合已通过4项、零跳过：固定Docker→真实HTTP Worker/Client→PG产物→实际streamer调用受控本机SSE。核对独立FILE_ARTIFACT、真实240码点截断和空工具集合；PG预算清算为1次/5 tokens/零预留，其中usage来自明确的fixture，不是供应商账单。模型后撤权及取消均未返回最终回答；预算禁用或缺失时零派发。三次摘录执行清理已核实。详见[分层整合证据](../verification/lesson18/2026-12-07-file-answer-integration.md)。正式入口、统一页面与会话历史整链，以及真实供应商和54例评估仍待完成。

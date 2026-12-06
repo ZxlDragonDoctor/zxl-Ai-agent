@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07",
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "actualDocker": true,
+  "workerHttp": true,
+  "postgres": "dedicated lesson18_artifacts:15497 / PostgreSQL 16.16",
+  "modelTransport": "actual DashScopeAgentStreamer to fixed loopback SSE fixture; no real provider",
+  "imageId": "sha256:d03ff421e40c396998661cad2d0b3aa94ada8a2633617097a598f1447feaecde",
+  "runtimeRows": 3,
+  "runtimeStates": [
+    "SUCCEEDED/VERIFIED",
+    "SUCCEEDED/VERIFIED",
+    "SUCCEEDED/VERIFIED"
+  ],
+  "containersAbsent": true,
+  "budgetMissingOrDisabledDispatchClaims": 0,
+  "modelUsageFixture": {
+    "acceptedCalls": 1,
+    "spentTokens": 5,
+    "reservedTokens": 0,
+    "callState": "SETTLED"
+  },
+  "boundary": "Factory integration, not browser/entry-controller end-to-end or the 54-case model attack evaluation. Usage numbers come from the explicitly trusted loopback fixture, not a provider receipt."
+}
