@@ -121,6 +121,15 @@ public abstract class BaseAgent {
         synchronized (localAdmissionMonitor) { streamClosed.compareAndSet(false, true); }
     }
 
+    /** Requested-only signal. No PG gate or claim of worker removal/rollback. */
+    public final boolean requestCancellation() {
+        synchronized (localAdmissionMonitor) {
+            if (state == AgentState.FINISHED || state == AgentState.ERROR || streamClosed.get()) return false;
+            closeOutputStream();
+            return true;
+        }
+    }
+
     protected void emitExecutionEvent(AgentExecutionEvent event) {
         event = event.withIdentity(conversationId, runId);
         final AgentExecutionEvent captured = event;
@@ -367,8 +376,11 @@ public abstract class BaseAgent {
     }
 
     protected synchronized void finishRun(AgentEndReason reason) {
+        synchronized (localAdmissionMonitor) {
+        if (streamClosed.get() && !reason.isFailure()) reason = AgentEndReason.OUTPUT_INTERRUPTED;
         if (endReason == null) endReason = reason;
         state = endReason.isFailure() ? AgentState.ERROR : AgentState.FINISHED;
+        }
     }
 
     protected synchronized void failRun(AgentEndReason reason) {

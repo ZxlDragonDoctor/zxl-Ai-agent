@@ -32,6 +32,16 @@ public final class FormalAgentChatController {
 
     public FormalAgentChatController(AgentConversationService service) { this.service = service; }
 
+    @PostMapping("/ai/agent/runs/{runId}/cancel")
+    public com.zxl.zxlaiagent.conversation.service.AgentCancellationRegistry.Cancellation cancel(@PathVariable String runId,HttpServletRequest request) {
+        var actor=AuthenticatedRequest.require(request).ref();
+        try {
+            UUID id=UUID.fromString(runId);
+            if(!id.toString().equals(runId)||request.getInputStream().readNBytes(1).length!=0)throw invalid();
+            return safe(()->service.cancel(actor,id));
+        }catch(IOException|IllegalArgumentException failure){throw invalid();}
+    }
+
     @PostMapping(value = {"/ai/agent/chat", "/ai/manus/chat"},
             consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public PreparedAgentStream chat(HttpServletRequest request) {

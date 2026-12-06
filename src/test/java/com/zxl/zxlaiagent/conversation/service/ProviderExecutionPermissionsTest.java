@@ -23,7 +23,8 @@ class ProviderExecutionPermissionsTest {
     private final ConversationRepository repository=mock(ConversationRepository.class);
     private final ConversationRunGuard guard=new ConversationRunGuard();
     private final UUID conversationId=UUID.randomUUID();
-    private final DeferredAgent agent=new DeferredAgent();
+    private final DeferredAgent agent=spy(new DeferredAgent());
+    private final AgentCancellationRegistry cancellations=new AgentCancellationRegistry();
     private final AtomicReference<Conversation> stored=new AtomicReference<>(new Conversation(conversationId,"test",Instant.now(),Instant.now(),0,List.of(),List.of(),"extension"));
     private final ConversationAgentProvider provider=new ConversationAgentProvider(){
         public AgentDefinition definition(){return new AgentDefinition("extension","扩展","Extension","","");}
@@ -44,7 +45,7 @@ class ProviderExecutionPermissionsTest {
         var conversations=new ConversationService(repository,guard,registry);conversations.setAuthorizationService(authorization);
         var mapper=new ConversationMessageMapper();
         var service=new AgentConversationService(conversations,repository,guard,new ConversationContextWindow(mapper,8),mapper,registry);
-        service.setAuthorizationService(authorization);return service;
+        service.setAuthorizationService(authorization);service.setCancellationRegistry(cancellations);return service;
     }
     @Test void registeredProviderPermissionsReachActualPublicationBoundaryWithoutTypeSwitch(){
         coordinator().prepareChat(actor,"question",conversationId.toString(),AgentRunOptions.NONE);
@@ -74,6 +75,12 @@ class ProviderExecutionPermissionsTest {
                 eq(Phase.RESULT_PERSIST),anyString(),any());
         assertEquals("completed",stored.get().runs().get(0).status());
         assertTrue(stored.get().messages().toString().contains("sensitive-answer"));
+    }
+    @Test void preparedCancellationAndAbandonmentReleaseExactRegistryLease(){
+        var stream=coordinator().prepareChat(actor,"question",conversationId.toString(),AgentRunOptions.NONE);var run=stored.get().runs().get(0).runId();assertTrue(cancellations.cancel(actor,run).requested());stream.abandon();assertFalse(cancellations.cancel(actor,run).requested());assertFalse(guard.isBusy(conversationId));
+    }
+    @Test void startupFailureReleasesRegistryAndConversationLease(){
+        doThrow(new IllegalStateException("synthetic-startup-failure")).when(agent).prepareStream(anyString());assertThrows(IllegalStateException.class,()->coordinator().prepareChat(actor,"question",conversationId.toString(),AgentRunOptions.NONE));var run=stored.get().runs().get(0).runId();assertFalse(cancellations.cancel(actor,run).requested());assertFalse(guard.isBusy(conversationId));assertEquals("error",stored.get().runs().get(0).status());
     }
     static final class DeferredAgent extends ToolCallAgent{
         DeferredAgent(){super(new ToolCallback[0]);setSystemPrompt("Safe role");}

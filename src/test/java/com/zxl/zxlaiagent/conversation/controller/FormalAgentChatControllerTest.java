@@ -26,6 +26,14 @@ import java.util.concurrent.atomic.*;
 import org.springframework.http.HttpStatus;
 
 class FormalAgentChatControllerTest {
+    @Test void explicitCancelRequiresCanonicalOwnedPostAndEmptyBody()throws Exception{
+        String id=UUID.randomUUID().toString();when(service.cancel(eq(ACTOR.ref()),eq(UUID.fromString(id)))).thenReturn(new com.zxl.zxlaiagent.conversation.service.AgentCancellationRegistry.Cancellation(UUID.fromString(id),true));var mvc=mvc();
+        mvc.perform(postBody("/ai/agent/runs/"+id+"/cancel","")).andExpect(status().isOk()).andExpect(jsonPath("$.requested").value(true));
+        mvc.perform(postBody("/ai/agent/runs/"+id+"/cancel","{}")).andExpect(status().isBadRequest());
+        mvc.perform(postBody("/ai/agent/runs/"+id.toUpperCase(Locale.ROOT)+"/cancel","")).andExpect(status().isNotFound());
+        mvc.perform(post("/api/ai/agent/runs/"+id+"/cancel").contextPath("/api").cookie(new Cookie("ZXL_SESSION","credential-a"))).andExpect(status().isForbidden());
+        verify(service,times(1)).cancel(any(),any());
+    }
     private static final AuthenticatedActor ACTOR = new AuthenticatedActor("a", "tenant-a", "session-a", 1, "employee", 1);
     private final AgentConversationService service = mock(AgentConversationService.class);
     private final AuthenticationService authentication = mock(AuthenticationService.class);

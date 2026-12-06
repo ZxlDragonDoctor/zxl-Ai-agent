@@ -28,6 +28,15 @@ public class AgentConversationService {
     private final ConversationMessageMapper mapper;
     private final ConversationAgentRegistry agents;
     private AuthorizationService authorization;
+    private AgentCancellationRegistry cancellations = new AgentCancellationRegistry();
+    @Autowired(required = false)
+    public void setCancellationRegistry(AgentCancellationRegistry cancellations) { this.cancellations = Objects.requireNonNull(cancellations); }
+
+    /** The Decision transaction ends before acquiring any local agent monitor. */
+    public AgentCancellationRegistry.Cancellation cancel(ActorRef actor, UUID runId) {
+        authorization().decide(actor,"run.writeOwn",new ResourceRef("run",runId.toString()),Phase.ENTRY,runId.toString()).requireAllowed();
+        return cancellations.cancel(actor,runId);
+    }
 
     @Autowired(required = false)
     public void setAuthorizationService(AuthorizationService authorization) { this.authorization = authorization; }
@@ -91,6 +100,7 @@ public class AgentConversationService {
         var lease = guard.acquire(id);
         UUID runId = UUID.randomUUID();
         boolean started = false;
+        var cancellationLease = new java.util.concurrent.atomic.AtomicReference<AgentCancellationRegistry.Lease>();
         try {
             Conversation previous = actor == null ? conversations.require(id) : conversations.require(actor, id);
             var provider = agents.require(previous.agentType());
@@ -127,6 +137,7 @@ public class AgentConversationService {
                 agent.bindOperationBoundary(new ActorBoundary(authorization(),actor,List.copyOf(publicationPermissions),runId.toString()));
             }
             started = true;
+            if (actor != null) cancellationLease.set(cancellations.register(actor,runId,agent));
             RunCapture capture = new RunCapture();
             agent.setEventObserver(capture::accept);
             agent.setCompletionListener(snapshot -> {
@@ -148,7 +159,7 @@ public class AgentConversationService {
                         }
                     }
                 }
-                finally { lease.close(); }
+                finally { var registered=cancellationLease.getAndSet(null); if(registered!=null)registered.close(); lease.close(); }
             });
             return actor == null ? agent.runStream(prompt) : agent.prepareStream(prompt);
         } catch (RuntimeException error) {
@@ -166,6 +177,7 @@ public class AgentConversationService {
                     log.error("Unable to record failed run startup: {}", runId, storageError);
                 }
             }
+            var registered=cancellationLease.getAndSet(null); if(registered!=null)registered.close();
             lease.close();
             throw error;
         }
