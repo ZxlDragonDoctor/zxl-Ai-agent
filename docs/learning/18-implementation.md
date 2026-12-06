@@ -1,5 +1,11 @@
 # 第十八课实现记录
 
+## 2026-12-07：显式取消与清理对账补验
+
+固定`a5933df`的主服务和独立worker真实等待阶段取消已复验：业务CANCELLED、两处PG清理CONFIRMED、OUTPUT0，Python CANCELLED/NONE；旧UNKNOWN逐字段保留且继续占名额。受信fixture仅占准入位，没有把它描述成Docker繁忙。[分层记录](18-controlled-artifact-checkpoint.md) · [截图与旧失败](../images/lesson18-artifacts-2026-12-06/README.md) · [固定结果](../images/lesson18-artifacts-2026-12-06/cleanup-fixed-2026-12-07.json)。
+
+学习时区分停止接收、当前授权的服务端取消、业务终态、底层清理。ACK不是清理完成；取消不能撤回已提交产物；迟到失败不能把已确认清理降级。第18课仍进行中，运行中容器取消、文件来源真实模型与54例独立攻击矩阵继续未验，不自动更改个人掌握或笔记。后文保留各历史批次原始范围。
+
 2026-12-04增量：[固定worker有界生命周期](18-worker-lifecycle.md)。跨进程2active/4waiting、原期限、取消、清理失败保留、恢复围栏和未知create隔离已落地，18项本地回归通过。最新真实Docker与图谱验收另见该文证据；授权产物、54例独立攻击与完整页面链仍待补。以下历史批次的“待验”保留其当时语境，不应覆盖后续已有的流式限额、Answer投影或Linux容器实验。
 
 状态为进行中。第一批实现研究回答的证据字段投影，以及本地 HTTP 原文回源的字节上限。

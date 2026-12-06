@@ -1,5 +1,13 @@
 # 第十八课：受控摘录产物集成进度
 
+## 2026-12-07固定版补验：请求、终态与清理分别证明
+
+`a5933df`干净打包，两端同版本的真实排队取消经统一页面验证：请求ACK为true、业务CANCELLED、execution及runtime ledger清理均CONFIRMED、OUTPUT0；Python等待阶段CANCELLED/NONE。旧UNKNOWN逐字段未变且仍占名额。fixture仅持有一个准入位，不代表Docker繁忙。[操作与截图](../images/lesson18-artifacts-2026-12-06/README.md)和[固定脱敏结果](../images/lesson18-artifacts-2026-12-06/cleanup-fixed-2026-12-07.json)保留首轮503、预览错误及清理不一致的失败记录。本段更新下文历史“尚未页面复验”的状态，不改写历史证据。
+
+正式取消先核当前run.writeOwn及CSRF；本地取消与PG保存遵循local→PG锁序。worker对账锁execution再锁dispatch，只推进清理确认，不改业务结果/失败原因；迟到失败不反降CONFIRMED。停止接收不是服务端取消，ACK不是清理确认，取消不能收回已提交的内容。
+
+特别注意：runtime dispatch行在admit即创建，不能凭行数证明GO或容器已创建。旧UNKNOWN也不能由空容器列表推定已清理。运行中容器取消、文件来源真实模型、54例独立攻击等仍未验，第18课保持进行中。
+
 本页记录工程进度，不代表整课验收完成，也不改变个人掌握状态。
 
 截至2026-12-07：当前授权产物读取/下载/删除、换主体拒绝、重启持久读取和**等待阶段显式取消**已分别实测。取消后两处PG清理均确认、无OUTPUT，旧未知清理记录保留；详见[最新取消截图与分层证据](../images/lesson18-artifacts-2026-12-06/README.md)。运行中容器取消、文件来源模型回答、完整独立模型评估等仍未完成。下文保留各批次当时的失败与验证边界。

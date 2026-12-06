@@ -76,6 +76,14 @@ JAR SHA-256：`fc44ba5f079e95dbe53d0b902b40afc67b8f148a09d88718cb4ffc0ef1697772`
 
 [脱敏结果](cleanup-fixed-2026-12-07.json)。本地日志：`target/lesson18-cleanup-package.log`、`target/lesson18-cleanup-ui-build.log`、`target/lesson18-cleanup-ui-tests.log`、`target/lesson18-artifact-cleanup-fixed.log`。本次只证明该固定版本的**排队取消及单向清理对账**，未覆盖运行中Docker取消、撤权并发、TTL或54例真实模型攻击评估，仍不宣称整课完成。前面的失败记录保留。
 
+## 取消知识图谱同步
+
+新增稳定概念`concept-explicit-agent-cancellation`，关联现有`concept-cancel`与第18课；固定JSON证据节点对应`cleanup-fixed-2026-12-07.json`。阅读卡包含当前授权、ACK与清理分离、local→PG及execution→dispatch锁序、迟到失败不反降和旧UNKNOWN保留。第18课仍为in-progress，文件来源真实模型与页面整链、运行中容器取消及54例矩阵仍未验。
+
+干净HEAD加仅catalogue增量构建通过，显式`validateCatalogue`通过168节点/232关系，37项图谱测试通过。使用独立public `/learning`、全新浏览器上下文操作，未编辑掌握状态或笔记：[22中文阅读](22-graph-cancellation-zh.png)、[23二D关系](23-graph-cancellation-relations.png)、[24英文阅读](24-graph-cancellation-en.png)、[25筛选](25-graph-cancellation-filter.png)、[26证据阅读卡](26-graph-cancellation-evidence.png)。实际确认通用取消关系可见、英文筛选命中新概念、证据卡指向固定JSON。证据卡通过稳定节点链接打开；不把脚本早期在过滤状态中找不到关系误记成产品故障或已完成关系回跳。
+
+日志：`target/lesson18-cancel-graph-{build,tests,validator,ui}.log`。不把图谱同步或构建通过等同于补齐剩余真实攻击、文件模型或运行中取消验收。
+
 ## 后续独立重启复验（2026-12-06 11时）
 
 上次保留产物已超15分钟有效期，恢复时读取404，没有计入持久化通过；随后新建合成产物并在有效期内完成基线读取、专用PG容器重启后读取、仅主服务重启后读取、独立worker重启后读取，四次均200且正文一致。账号每次重新登录，未复用浏览器预览。重启保留原PG与SQLite数据，未重跑初始化或改动旧课堂数据库。
