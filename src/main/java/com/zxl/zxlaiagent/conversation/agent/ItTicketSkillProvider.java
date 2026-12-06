@@ -32,6 +32,7 @@ public final class ItTicketSkillProvider implements ConversationAgentProvider {
     }
     private ToolCallAgent createInternal(ActorRef actor,AgentRunOptions options) {
         var chosen=options==null?AgentRunOptions.NONE:options;
+        if(chosen.fileInput()!=null)throw new IllegalArgumentException("AGENT_DOES_NOT_ACCEPT_FILE_INPUT");
         String skillId=chosen.skillId()==null?"it-ticket-analysis":chosen.skillId();
         // Resolve at request creation; neither default changes nor history can rewrite this selection.
         final SkillDefinition definition;

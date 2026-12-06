@@ -50,7 +50,7 @@ public final class EndpointPolicy {
         var conversation = CONVERSATION.matcher(path);
         if (conversation.matches() && Set.of("GET", "DELETE").contains(method))
             return own(method, "GET".equals(method) ? "conversation.readOwn" : "conversation.writeOwn", "conversation", conversation.group(1));
-        if ("POST".equals(method) && Set.of("/ai/agent/chat", "/ai/manus/chat", "/ai/learning/context/preview").contains(path))
+        if ("POST".equals(method) && Set.of("/ai/agent/chat", "/ai/manus/chat", "/ai/agent/file-answer", "/ai/learning/context/preview").contains(path))
             return allow(method, "agent.execute"); // Body resource ownership is checked by the scoped service.
         if ("GET".equals(method) && ("/ai/learning/skills".equals(path)
                 || path.matches("/ai/learning/skills/[A-Za-z0-9_-]{1,80}/[A-Za-z0-9._-]{1,40}")))
