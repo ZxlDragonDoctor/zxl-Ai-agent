@@ -42,4 +42,19 @@ class ArtifactRuntimeAuthorityPgTest {
  }
  String cleanupStatus(ArtifactRuntimeProtocol.Request request){return db.tx(c->{try(var s=SecurityDatabase.statement(c,"SELECT cleanup_status FROM artifact_runtime_dispatch WHERE execution_id=?",request.executionId());var r=s.executeQuery()){assertTrue(r.next());return r.getString(1);}});}
  int countClaims(ArtifactRuntimeProtocol.Request request){return db.tx(c->{try(var s=SecurityDatabase.statement(c,"SELECT count(*) FROM artifact_runtime_dispatch WHERE execution_id=?",request.executionId());var r=s.executeQuery()){r.next();return r.getInt(1);}});}
+ @Test void mainFailureThenWorkerCleanupReconcilesAfterRevocationWithoutPublishing()throws Exception{
+  var r=request();runtime.admit(ticket(r,r.inputId()),ArtifactRuntimeProtocol.JSON.writeValueAsBytes(r),r);artifacts.failExecution(actor,run,r.executionId(),ControlledArtifactService.Failure.CANCELLED,ControlledArtifactService.CleanupStatus.UNCONFIRMED);auth.setMembershipActive(actor,false);runtime.confirmCleanup(r);assertTerminal(r,"CANCELLED","CANCELLED","CONFIRMED",null);assertEquals("CONFIRMED",cleanupStatus(r));assertThrows(SecurityFailure.class,()->artifacts.read(actor,run,r.inputId()));
+ }
+ @Test void workerCleanupBeforeMainFailureCannotBeDowngraded()throws Exception{
+  var r=request();runtime.admit(ticket(r,r.inputId()),ArtifactRuntimeProtocol.JSON.writeValueAsBytes(r),r);runtime.confirmCleanup(r);artifacts.failExecution(actor,run,r.executionId(),ControlledArtifactService.Failure.TIMED_OUT,ControlledArtifactService.CleanupStatus.UNCONFIRMED);assertTerminal(r,"FAILED","TIMED_OUT","CONFIRMED",null);
+ }
+ @Test void noClaimWrongShaAndMismatchedPersistentOwnerCannotAdvanceCleanup()throws Exception{
+  var r=request();runtime.confirmCleanup(r);assertTerminal(r,"RUNNING",null,"UNCONFIRMED",null);runtime.admit(ticket(r,r.inputId()),ArtifactRuntimeProtocol.JSON.writeValueAsBytes(r),r);
+  runtime.confirmCleanup(new ArtifactRuntimeProtocol.Request(r.executionId(),r.runId(),r.inputId(),"0".repeat(64),r.cancelSecret(),1000));assertEquals("UNKNOWN",cleanupStatus(r));assertTerminal(r,"RUNNING",null,"UNCONFIRMED",null);
+  db.tx(c->{try(var s=SecurityDatabase.statement(c,"UPDATE artifact_runtime_dispatch SET subject_id='synthetic-wrong-owner' WHERE execution_id=?",r.executionId())){s.executeUpdate();}return null;});runtime.confirmCleanup(r);assertEquals("UNKNOWN",cleanupStatus(r));assertTerminal(r,"RUNNING",null,"UNCONFIRMED",null);
+ }
+ @Test void cleanupConfirmationCannotChangeExistingSuccessfulResult()throws Exception{
+  var r=request();runtime.admit(ticket(r,r.inputId()),ArtifactRuntimeProtocol.JSON.writeValueAsBytes(r),r);var saved=artifacts.complete(actor,run,r.executionId(),r.inputSha256(),"saved result".getBytes(StandardCharsets.UTF_8),ControlledArtifactService.CleanupStatus.CONFIRMED,OperationBoundary.unrestricted());runtime.confirmCleanup(r);runtime.confirmCleanup(r);assertTerminal(r,"SUCCEEDED",null,"CONFIRMED",saved.id());assertEquals("saved result",new String(artifacts.read(actor,run,saved.id()).content(),StandardCharsets.UTF_8));
+ }
+ void assertTerminal(ArtifactRuntimeProtocol.Request request,String status,String failure,String cleanup,UUID result){db.tx(c->{try(var s=SecurityDatabase.statement(c,"SELECT status,failure_code,cleanup_status,result_id FROM controlled_artifact_execution WHERE execution_id=?",request.executionId());var rows=s.executeQuery()){assertTrue(rows.next());assertEquals(status,rows.getString(1));assertEquals(failure,rows.getString(2));assertEquals(cleanup,rows.getString(3));assertEquals(result,rows.getObject(4,UUID.class));}try(var s=SecurityDatabase.statement(c,"SELECT count(*) FROM controlled_artifact WHERE run_id=? AND purpose='OUTPUT'",request.runId());var rows=s.executeQuery()){rows.next();assertEquals(result==null?0:1,rows.getInt(1));}return null;});}
 }

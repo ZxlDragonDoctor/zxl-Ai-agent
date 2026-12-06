@@ -30,5 +30,19 @@ public final class ArtifactRuntimeAuthority {
  private void currentInput(ActorRef actor,Request request){var source=artifacts.read(actor,request.runId(),request.inputId());var execution=artifacts.execution(actor,request.runId(),request.executionId());if(source.purpose()!=ControlledArtifact.Purpose.INPUT||!source.sha256().equals(request.inputSha256())||!execution.inputId().equals(request.inputId())||!execution.inputSha256().equals(request.inputSha256())||!"RUNNING".equals(execution.status())||execution.resultId()!=null)throw new SecurityFailure("RESOURCE_UNAVAILABLE",404);}
  public void dispatch(ActorRef actor,Request request,Runnable go){currentInput(actor,request);auth.gateAll(actor,permissions(request),Phase.TOOL_DISPATCH,request.runId().toString(),()->{go.run();return null;});}
  public void checkPublish(ActorRef actor,Request request){currentInput(actor,request);auth.gateAll(actor,permissions(request),Phase.RESULT_PUBLISH,request.runId().toString(),()->null);}
- public void confirmCleanup(Request request){db.tx(c->{try(var s=SecurityDatabase.statement(c,"UPDATE artifact_runtime_dispatch SET cleanup_status='CONFIRMED',cleanup_confirmed_at=clock_timestamp() WHERE execution_id=? AND run_id=? AND input_id=? AND input_sha256=? AND cleanup_status='UNKNOWN'",request.executionId(),request.runId(),request.inputId(),request.inputSha256())){s.executeUpdate();}return null;});}
+ /** Trusted worker removal fact only, not business authority or permission to publish content. */
+ public void confirmCleanup(Request request){
+  Objects.requireNonNull(request);
+  db.tx(c->{
+   // Match purge's execution -> dispatch order; never lock dispatch before its parent.
+   String tenant,subject;
+   try(var s=SecurityDatabase.statement(c,"SELECT tenant_id,subject_id FROM controlled_artifact_execution WHERE execution_id=? AND run_id=? AND input_id=? AND input_sha256=? FOR UPDATE",request.executionId(),request.runId(),request.inputId(),request.inputSha256());var r=s.executeQuery()){
+    if(!r.next())return null;tenant=r.getString(1);subject=r.getString(2);
+   }
+   try(var s=SecurityDatabase.statement(c,"SELECT cleanup_status FROM artifact_runtime_dispatch WHERE execution_id=? AND tenant_id=? AND subject_id=? AND run_id=? AND input_id=? AND input_sha256=? FOR UPDATE",request.executionId(),tenant,subject,request.runId(),request.inputId(),request.inputSha256());var r=s.executeQuery()){if(!r.next())return null;}
+   try(var s=SecurityDatabase.statement(c,"UPDATE artifact_runtime_dispatch SET cleanup_status='CONFIRMED',cleanup_confirmed_at=clock_timestamp() WHERE execution_id=? AND cleanup_status='UNKNOWN'",request.executionId())){s.executeUpdate();}
+   try(var s=SecurityDatabase.statement(c,"UPDATE controlled_artifact_execution SET cleanup_status='CONFIRMED' WHERE execution_id=? AND cleanup_status='UNCONFIRMED'",request.executionId())){s.executeUpdate();}
+   return null;
+  });
+ }
 }

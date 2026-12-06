@@ -41,7 +41,7 @@ final class ControlledArtifactRepository {
  }
  void finish(Connection c,UUID id,UUID output)throws SQLException{try(var s=SecurityDatabase.statement(c,"UPDATE controlled_artifact_execution SET status='SUCCEEDED',result_id=?,cleanup_status='CONFIRMED' WHERE execution_id=? AND status='RUNNING'",output,id)){if(s.executeUpdate()!=1)throw unavailable();}}
  void fail(Connection c,UUID id,ControlledArtifactService.Failure failure,ControlledArtifactService.CleanupStatus cleanup)throws SQLException{
-  try(var s=SecurityDatabase.statement(c,"UPDATE controlled_artifact_execution SET status=?,failure_code=?,cleanup_status=? WHERE execution_id=? AND status='RUNNING'",failure==ControlledArtifactService.Failure.CANCELLED?"CANCELLED":"FAILED",failure.name(),cleanup.name(),id)){s.executeUpdate();}
+  try(var s=SecurityDatabase.statement(c,"UPDATE controlled_artifact_execution SET status=?,failure_code=?,cleanup_status=CASE WHEN cleanup_status='CONFIRMED' THEN 'CONFIRMED' ELSE ? END WHERE execution_id=? AND status='RUNNING'",failure==ControlledArtifactService.Failure.CANCELLED?"CANCELLED":"FAILED",failure.name(),cleanup.name(),id)){s.executeUpdate();}
   // Explicit verified removal may clear maintenance debt, never rewrite the original outcome.
   if(cleanup==ControlledArtifactService.CleanupStatus.CONFIRMED)try(var s=SecurityDatabase.statement(c,"UPDATE controlled_artifact_execution SET cleanup_status='CONFIRMED' WHERE execution_id=? AND status IN ('FAILED','CANCELLED') AND cleanup_status='UNCONFIRMED'",id)){s.executeUpdate();}
  }

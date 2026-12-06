@@ -62,6 +62,10 @@ GET／DELETE `/api/ai/learning/artifacts/{artifactId}?runId={runId}` 每次检�
 
 新增及既有生命周期、发布、Provider与Controller等85项回归通过，零失败和跳过（`target/agent-cancel-lifecycle-green.log`）。此前新MVC测试把未知大写路径错误预期成403，实际正确拒绝为404；按原接口约定修正测试并保留失败日志。此处尚未通过新入口的真实页面取消验收；未知清理记录继续占名额，不因空容器列表退款。
 
+真实页面取消又暴露清理对账不一致：worker派发表已确认，业务执行表仍未确认。修复将受信worker的清理事实在同一事务中单向推进两表；先锁execution，再锁匹配tenant/subject/run/input/SHA的dispatch，防止身份错配和与回收逆序互锁。不读取正文，不改变成功/失败、结果或失败原因；后到的失败消息也不能把CONFIRMED降回UNCONFIRMED。
+
+2026-12-06真实专用PG先复现9项中3项失败，修后相关40项通过、零失败/错误/跳过（`target/artifact-reconcile-{red,green}.log`）。2026-12-07恢复任务后，逐文件摘要核实这3个源码/测试文件与通过测试的干净归档一致。本轮Docker引擎尚未恢复时未重新宣称真实页面通过；后续需用同版主服务及worker复验取消。旧UNKNOWN记录不由本修复自动推定清理。
+
 当前页面交付与重启增量见 [逐按钮验收记录](../images/lesson18-artifacts-2026-12-06/README.md)：读取、关闭、下载、刷新清预览、中英切换、删除及旧链接拒绝、换主体拒绝已实际操作并截图。修复了同值metadata对象重建导致编辑输入框时预览消失的问题。独立PG、主服务及worker重启后原授权产物读取通过，worker重启后新Docker摘录也通过。前端API4项及干净构建通过。课程仍进行中；排队/执行取消页面流程、完整文件挂载边界与54例模型评估未由此证明。
 
 ## 为什么接口测试通过，页面读取仍会被拒绝
