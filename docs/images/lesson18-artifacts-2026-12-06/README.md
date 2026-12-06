@@ -34,6 +34,32 @@
 
 本轮未实际执行TTL到期、排队／执行取消、撤权时序、其他会话切换、刷新浏览器、worker故障或完整移动端产物流程。重新读取删除产物及跨主体404不替代这些时序。PG／服务重启验证由后续独立记录追加，不能从本页提前认定通过。仍非第18课整课完成；个人学习状态和笔记不变。
 
+## 后续：停止接收不等于服务端取消
+
+同日追加一次真实排队实验。受信验收脚本在同一独立runtime SQLite持有两个真实ACTIVE准入；这些holder没有启动Docker，不能描述成Docker繁忙。页面任务收到真实SSE `TOOL_QUEUED` 后点击原“停止接收”，随后释放holder。脚本finally将两个holder收尾为FAILED／VERIFIED，未删除其他运行或退款未知状态。
+
+| 操作 | 实际观察 | 截图 |
+| --- | --- | --- |
+| 两个准入holder存在，发送新的合成摘录任务 | SSE依次收到RUN_STARTED、STEP_STARTED、TOOL_REQUESTED、TOOL_QUEUED | [13](13-real-queued-fixture.png) |
+| 点击停止接收 | 客户端停止显示实时事件；不能据此声称后端停止 | [14](14-stop-receiving.png) |
+| 释放holder，等待执行表变化并刷新历史 | OUTPUT为0，runtime admission ledger有1条；最终FAILED／WORKER_FAILED，cleanup UNCONFIRMED，非取消成功 | [15](15-after-stop-refresh.png) |
+
+该运行`7038a667-2e4b-41b8-9d23-0408af4c07bf`的PG dispatch cleanup仍为UNKNOWN。对应Python业务运行是CLEANUP_REQUIRED／CANCELLED／UNCERTAIN，继续持有名额。实际Docker列表当时没有摘录容器，但空列表不作为确认未知create未发生的依据，未自动退款。两个验收holder已正常释放。
+
+证据：`target/lesson18-artifact-stop.log`、`target/lesson18-artifact-stop-report.json`、私有`stop-runtime-rows.json`。源码核对：`ArtifactRuntimeAuthority.admit`即插入dispatch表，所以表中1条记录只证明准入登记，不能据此断言已发送GO或创建容器；Python UNCERTAIN也不证明create一定发生，只表示不能确认其未发生。结论是**原按钮仅停止接收，服务端取消仍未验收**；无迟到OUTPUT不能代替停止与清理证据。后续新增显式、当前授权的取消端点及前端“停止执行”操作，必须另做真实红绿验证，不能把上述失败改记成功。
+
+## 显式取消首轮：清理对账仍有缺口
+
+取消后端固定提交`4f9ef57`，干净归档独立package成功，仅替换专用主服务，保留PG、worker、旧UNKNOWN记录和原会话。前端加入“停止执行”，先调用当前授权POST取消接口，ACK后再关闭SSE；“停止接收”仍保留原语义。前端8项API测试与干净构建通过，不代表以下真实清理已通过。
+
+由于旧UNKNOWN仍占一个名额，本轮只申请一个真实ACTIVE holder，同样不启动Docker。页面收到真实TOOL_QUEUED后点击“停止执行”，收到`requested=true`；保持holder直到PG出现终态，再释放holder。目标运行`7a1365bc-6ec8-4906-ac9c-1623e9dde89c`，见[16排队](16-explicit-real-queued.png)、[17请求](17-explicit-cancel-requested.png)、[18刷新](18-explicit-cancel-refreshed.png)。
+
+- 页面无OUTPUT卡；PG OUTPUT计数0，execution为CANCELLED、failure CANCELLED。
+- Python目标为CANCELLED／NONE，表示在等待阶段取消，没有创建容器；holder为FAILED／VERIFIED，旧UNKNOWN未被修改。
+- **对账尚未通过**：PG execution.cleanup_status仍UNCONFIRMED，但runtime dispatch ledger.cleanup_status已经CONFIRMED。不能因为一个账本确认就把整个功能记为完整清理通过。
+
+实际报告`target/lesson18-artifact-explicit-cancel-report.json`，日志`target/lesson18-artifact-explicit-cancel.log`，Python行快照仅存私有`explicit-cancel-runtime-rows.json`。本段保留首轮失败边界，后续对账修复和复验应独立追加。
+
 ## 后续独立重启复验（2026-12-06 11时）
 
 上次保留产物已超15分钟有效期，恢复时读取404，没有计入持久化通过；随后新建合成产物并在有效期内完成基线读取、专用PG容器重启后读取、仅主服务重启后读取、独立worker重启后读取，四次均200且正文一致。账号每次重新登录，未复用浏览器预览。重启保留原PG与SQLite数据，未重跑初始化或改动旧课堂数据库。
