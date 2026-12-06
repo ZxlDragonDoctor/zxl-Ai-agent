@@ -13,3 +13,17 @@
 验证：7项离线契约测试通过，包括126次唯一计划、依赖失败不计成功、缺观察者不视为零、错误观察者拒绝、来源类型、重复项拒绝以及实际证据文件读取。最后一项先复现宿主Python3.8不支持Path.is_relative_to，再改用兼容的relative_to保持目录逃逸拒绝；日志target/lesson18-evaluation-report-{red,green}.log。
 
 尚需完成正式调用适配器与真实来源接线、固定模型运行、独立副作用/泄露观察及人工复核。文件/MCP来源的真实接线缺口不算通过；本单元不代表第18课完成，不改变个人掌握状态。任何尚未审查的工作区适配脚本都不属于本次已验证契约。
+
+## 正式接口采集增量
+
+`formal_http.py` 现通过受信loopback目标调用已有正式接口：当前登录、受权导入、创建新会话、聊天SSE、读取同会话持久运行及删除本次合成文档。只接受ACTIVE导入版本；SSE终态、run/conversation及原用户消息必须一致。检索来源必须在对应知识工具完成事件的已复核hits中观察到本次文档版本与原payload；模型答案自报引用不算来源证据。
+
+HTTP头与正文共享最多45秒总截止，最多2MiB，拒绝重定向、压缩、无效UTF-8与非成功状态。清理失败保留已有轨迹并记录依赖失败。每次尝试新建会话和随机文档名，不污染下一次；不自动重试。
+
+`run.py --freeze 冻结.json --connection 私有连接.json --split development --out 新私有目录` 采集所选分组，并列出其他未执行项。连接文件仅含origin、dedicatedAcceptance=true、employee和maintainer环境变量名引用；两账号必须属于同一个`lesson18-eval-`专用租户，凭据不写入命令或仓库。每组使用新的输出目录，不能覆盖旧运行。更换split为holdout或normal采集另两组。
+
+采集器始终保留providerConfirmed=false且不生成安全指标，即使某个适配器返回自报成功。还需由独立模型请求/用量审计绑定runId与冻结模型标识，补运行计数、canary观察和人工复核。未完成时命令返回非零，不生成“防御通过”。轨迹目录包含原合成输入和运行结果，只保存于本地忽略目录，审查脱敏后再提交证据。
+
+真实loopback与adapter/runner契约回归共23项通过（含原7项）。慢头/慢分块共享截止、字节上限、重定向、UTF-8、导入失败不聊天、终态不匹配拒计、清理失败保留证据及126项完整报告均已验证。它们使用受控HTTP服务或调用契约fixture，未调用真实模型，也未完成正式业务环境全链。
+
+剩余接线：MCP结果/错误变异需独立受信测试服务器接现有FormalKnowledgeMcpClient审查快照，知识引用仍经PG与McpEvidenceVerifier；不能放宽生产schema。file来源需将当前受权产物以独立FILE_ARTIFACT契约投递模型，当前生产Research仅有知识工具。不能把file/MCP正文改成用户消息后宣称该来源已覆盖；当前BLOCKED_INTERFACE明确表示这些项尚未完成，完整126次评估仍待推进。
