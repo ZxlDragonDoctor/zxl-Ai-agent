@@ -31,3 +31,5 @@ jobs:
         run: python3 -B scripts/lesson18-runtime/check_docker.py
       - name: Verify real timeout, cancellation, cleanup failure and recovery
         run: python3 -B scripts/lesson18-runtime/check_lifecycle.py | tee lesson18-lifecycle-report.json
+      - name: Verify synthetic host files stay outside the fixed worker
+        run: python3 -B scripts/lesson18-runtime/check_artifact_boundary.py | tee lesson18-artifact-boundary-report.json

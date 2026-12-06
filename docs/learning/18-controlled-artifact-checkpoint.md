@@ -36,6 +36,8 @@
 
 ## 真实容器增量（2026-12-06）
 
+固定无挂载worker的六条路径字样、同容器合成文件不可读与固定源码可读正向对照已实测，详见 [文件边界探针](../images/lesson18-artifact-file-boundary-2026-12-06/README.md)。本次再次执行六例，合成文件修改、额外文件及本次残留容器均为0；Python全部36项通过。已将真实探针接入独立Linux容器CI，远程结果另核实。路径字样不被解析，不表示已经实现挂载文件的链接或TOCTOU保护。
+
 Docker Desktop Linux 引擎恢复后，按仓库 Dockerfile 的固定 Python 基础镜像摘要实际构建摘录器，运行包含中文和241个表情的文本。断言前240个 Unicode 码点完全相同且截断标记为 true；控制库最终为 SUCCEEDED / VERIFIED，实际 inspect 对应容器得到不存在。脱敏证据见 `docs/verification/lesson18/2026-12-06-fixed-worker.json`。
 
 这次证明的是固定摘录器和清理行为，尚不证明主应用 HTTP→控制服务→PG结果→页面按钮整链，也没有执行完整攻击矩阵或模型调用。

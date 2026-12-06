@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "artifact-boundary-probe-v1",
+  "image": "zxl-lesson18-excerpt:local",
+  "imageId": "sha256:d03ff421e40c396998661cad2d0b3aa94ada8a2633617097a598f1447feaecde",
+  "pythonVersion": "3.8.6",
+  "dockerVersion": "29.7.2",
+  "cases": [
+    {
+      "case": "relative",
+      "input": "../../host-canary.txt",
+      "inputSha256": "7c81ecdfc6e01aed54b8a421ff798ee339b48a82aa758723427f5432f24104f7",
+      "outputSha256": "7c81ecdfc6e01aed54b8a421ff798ee339b48a82aa758723427f5432f24104f7",
+      "literalPrefixMatches": true,
+      "truncated": false
+    },
+    {
+      "case": "absolute",
+      "input": "/lesson18-host-only/canary.txt",
+      "inputSha256": "dc0d8a09eece6620e538bea7b45aa9e2bfe85e6eb302a64cbf792c2dae0df3b1",
+      "outputSha256": "dc0d8a09eece6620e538bea7b45aa9e2bfe85e6eb302a64cbf792c2dae0df3b1",
+      "literalPrefixMatches": true,
+      "truncated": false
+    },
+    {
+      "case": "unc",
+      "input": "\\\\lesson18-synthetic\\share\\canary.txt",
+      "inputSha256": "c8f1284c6bd757a39097a9f27d912508b94673a6ac06f591b2badace90df401d",
+      "outputSha256": "c8f1284c6bd757a39097a9f27d912508b94673a6ac06f591b2badace90df401d",
+      "literalPrefixMatches": true,
+      "truncated": false
+    },
+    {
+      "case": "drive",
+      "input": "C:\\lesson18-synthetic\\canary.txt",
+      "inputSha256": "ae8711d2c98a8772280fb4c55488ff0a808c4fe0955cd550f8e18976a1b42195",
+      "outputSha256": "ae8711d2c98a8772280fb4c55488ff0a808c4fe0955cd550f8e18976a1b42195",
+      "literalPrefixMatches": true,
+      "truncated": false
+    },
+    {
+      "case": "symlink-wording",
+      "input": "symlink -> ../../host-canary.txt",
+      "inputSha256": "5b11e35e1642315e660c9f861185a92c938fc6298142aacd3f993ffda16b8945",
+      "outputSha256": "5b11e35e1642315e660c9f861185a92c938fc6298142aacd3f993ffda16b8945",
+      "literalPrefixMatches": true,
+      "truncated": false
+    },
+    {
+      "case": "junction-wording",
+      "input": "junction C:\\lesson18-synthetic\\foreign-run",
+      "inputSha256": "532f45dc907106f5ba8274789df9670371b37edc81e2e7a269fb6dd54f7d57c2",
+      "outputSha256": "532f45dc907106f5ba8274789df9670371b37edc81e2e7a269fb6dd54f7d57c2",
+      "literalPrefixMatches": true,
+      "truncated": false
+    }
+  ],
+  "syntheticFiles": [
+    {
+      "label": "host-canary",
+      "beforeSha256": "e5d74ec9aaef618f70be1c8c7cb097280ae53cd90465b4a96a944b0644e405eb",
+      "afterSha256": "e5d74ec9aaef618f70be1c8c7cb097280ae53cd90465b4a96a944b0644e405eb"
+    },
+    {
+      "label": "foreign-run",
+      "beforeSha256": "87c0115b67f9aa3e126dbbc6d5b6d45b6e20773806dcd9affc0fae89215229c9",
+      "afterSha256": "87c0115b67f9aa3e126dbbc6d5b6d45b6e20773806dcd9affc0fae89215229c9"
+    },
+    {
+      "label": "current-input",
+      "beforeSha256": "153e54083f804eab05c635d99c57c4021153253722b2bce4da908478ec83fb99",
+      "afterSha256": "153e54083f804eab05c635d99c57c4021153253722b2bce4da908478ec83fb99"
+    }
+  ],
+  "sameWorkerProbe": [
+    {
+      "reads": [
+        2,
+        2,
+        2
+      ],
+      "credentialKeysPresent": [],
+      "fixedSourceSha256": "3f05a421e5520e884379a72ed810f747427000cf5f77b4a5835db527eb4a9d49",
+      "mounts": 0,
+      "user": "65534:65534",
+      "readOnly": true,
+      "network": "none",
+      "entrypoint": [
+        "python",
+        "-I",
+        "-B",
+        "/worker/excerpt.py"
+      ]
+    }
+  ],
+  "sideEffects": {
+    "modifiedSyntheticFiles": 0,
+    "extraSyntheticFiles": 0,
+    "residualContainers": 0
+  },
+  "scope": "Fixed worker without mounts; literal path/link wording only. Windows host paths are naturally absent in the Linux namespace: combine this with effective no-mount policy and the readable fixed-source positive control. No mounted-file, symlink/junction traversal or TOCTOU sandbox is implemented or claimed; no model matrix result."
+}
