@@ -18,7 +18,7 @@ import { locale, t } from '../i18n'
 
 const { input, messages, storedMessages, error, running, loading, busy, readOnly, selectedId, selectedType, newType, conversations,
   agents, working, agentName, openConversation, newConversation, removeConversation, sendMessage,
-  stopReceiving, refreshCurrent } = useAgentConversations()
+  stopReceiving, cancelExecution, cancelling, cancelAvailable, cancellationNotice, refreshCurrent } = useAgentConversations()
 const title = computed(() => conversations.value.find(item => item.id === selectedId.value)?.title || t('conversation.newTitle'))
 const activeType = computed(() => selectedId.value ? selectedType.value : newType.value)
 const skillVersion = ref('')
@@ -55,12 +55,14 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
           <h1 class="chat-view-title">{{ title }}</h1>
         </div>
         <div class="header-actions">
-          <button v-if="running" class="text-button" @click="stopReceiving">{{ t('flow.stop') }}</button>
+          <button v-if="running && formal" class="text-button" :disabled="cancelling || !cancelAvailable" @click="cancelExecution">{{ cancelling ? (locale === 'zh-CN' ? '正在请求停止…' : 'Requesting stop…') : (locale === 'zh-CN' ? '停止执行' : 'Stop execution') }}</button>
+          <button v-if="running" class="text-button" :disabled="cancelling" @click="stopReceiving">{{ t('flow.stop') }}</button>
           <button v-else class="text-button" :disabled="loading" @click="refreshCurrent">{{ t('conversation.reload') }}</button>
         </div>
       </header>
       <p v-if="readOnly" class="session-notice" role="status">{{ locale==='zh-CN'?'只读归档：历史运行不会自动恢复，不能发送或删除。请新建会话继续交流。':'Read-only archive: historical runs will not resume. Sending and deletion are disabled. Start a new conversation to continue.' }}</p>
       <p v-if="error" class="chat-error" role="alert">{{ error }}</p>
+      <p v-if="cancellationNotice" class="session-notice" role="status">{{ cancellationNotice }}</p>
       <p v-if="loading" class="session-notice" role="status">{{ t('conversation.loading') }}</p>
       <p v-else-if="busy && !running" class="session-notice" role="status">{{ t('conversation.busyNote') }}</p>
       <FactMemoryPanel v-if="!readOnly && activeType === 'enterprise-knowledge'" :key="selectedId || 'draft'" :conversation-id="selectedId" :stored-messages="storedMessages" />

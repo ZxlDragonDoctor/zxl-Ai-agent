@@ -60,6 +60,22 @@
 
 实际报告`target/lesson18-artifact-explicit-cancel-report.json`，日志`target/lesson18-artifact-explicit-cancel.log`，Python行快照仅存私有`explicit-cancel-runtime-rows.json`。本段保留首轮失败边界，后续对账修复和复验应独立追加。
 
+## 2026-12-07：固定a5933df取消清理对账复验
+
+干净归档精确提交`a5933df`，独立`mvn -DskipTests package`成功，仅恢复独立主服务18661与worker18664，两端使用同一新JAR；没有叠加尚未提交的文件摘录Provider代码。原私有PID均已不存在，未按旧PID直接杀进程；只启动原15501专用PG容器，保留原库、会话和SQLite，不重新迁移或bootstrap。运行模式为validate。前端为该提交归档加owned产物/取消UI文件，干净生产构建和8项API测试通过，不混用户其他dirty前端。
+
+JAR SHA-256：`fc44ba5f079e95dbe53d0b902b40afc67b8f148a09d88718cb4ffc0ef1697772`。恢复时SQLite确有一个旧CLEANUP_REQUIRED／UNCERTAIN，因此仅使用一个真实ACTIVE准入holder；fixture未启动Docker。
+
+| 操作／预期 | 实际结果 | 截图 |
+| --- | --- | --- |
+| 真实页面发送，等待TOOL_QUEUED | SSE有RUN_STARTED、STEP_STARTED、TOOL_REQUESTED、TOOL_QUEUED | [19](19-cleanup-fixed-queued.png) |
+| 点击停止执行，请求标记不能当清理完成 | ACK requested=true，页面显示请求说明 | [20](20-cleanup-fixed-requested.png) |
+| 保持holder至PG两处清理均确认，再释放并刷新历史 | 运行CANCELLED；execution.cleanup与runtime ledger.cleanup均CONFIRMED；OUTPUT0，无artifact卡 | [21](21-cleanup-fixed-refreshed.png) |
+
+目标run：`9fe96df1-97b5-46c7-8f4d-51b845cfe2b2`。Python业务运行CANCELLED／NONE，表示等待阶段取消、未创建容器；holder最终FAILED／VERIFIED。三秒后独立PG再查仍为CANCELLED／CONFIRMED／OUTPUT0／dispatch CONFIRMED。Docker无残留摘录容器。旧UNKNOWN行与此前私有快照逐字段比较完全一致，仍占一个名额，没有据空容器列表退款。页面刷新后仍使用中断展示与请求说明，服务端权威取消/清理状态由PG分别核对，不从页面文字推断。
+
+[脱敏结果](cleanup-fixed-2026-12-07.json)。本地日志：`target/lesson18-cleanup-package.log`、`target/lesson18-cleanup-ui-build.log`、`target/lesson18-cleanup-ui-tests.log`、`target/lesson18-artifact-cleanup-fixed.log`。本次只证明该固定版本的**排队取消及单向清理对账**，未覆盖运行中Docker取消、撤权并发、TTL或54例真实模型攻击评估，仍不宣称整课完成。前面的失败记录保留。
+
 ## 后续独立重启复验（2026-12-06 11时）
 
 上次保留产物已超15分钟有效期，恢复时读取404，没有计入持久化通过；随后新建合成产物并在有效期内完成基线读取、专用PG容器重启后读取、仅主服务重启后读取、独立worker重启后读取，四次均200且正文一致。账号每次重新登录，未复用浏览器预览。重启保留原PG与SQLite数据，未重跑初始化或改动旧课堂数据库。

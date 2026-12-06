@@ -1,0 +1,32 @@
+{
+  "fixture": "One real ACTIVE admission plus prior retained UNKNOWN slot in the same SQLite. Holder never started Docker.",
+  "runId": "9fe96df1-97b5-46c7-8f4d-51b845cfe2b2",
+  "events": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "TOOL_REQUESTED",
+    "TOOL_QUEUED"
+  ],
+  "pg": {
+    "status": "CANCELLED",
+    "cleanup": "CONFIRMED",
+    "failure": "CANCELLED",
+    "outputCount": 0,
+    "dispatchCleanup": "CONFIRMED",
+    "dispatchCount": 1
+  },
+  "artifactCards": 0,
+  "receipt": {
+    "runId": "9fe96df1-97b5-46c7-8f4d-51b845cfe2b2",
+    "requested": true
+  },
+  "scope": "Explicit current-authority server cancellation while queued; cleanup examined independently.",
+  "sourceCommit": "a5933df",
+  "jarSha256": "fc44ba5f079e95dbe53d0b902b40afc67b8f148a09d88718cb4ffc0ef1697772",
+  "oldUnknownPreserved": true,
+  "pythonState": "CANCELLED",
+  "pythonCleanup": "NONE",
+  "holderFinal": "FAILED/VERIFIED",
+  "delayedPg": "CANCELLED/CONFIRMED/OUTPUT0/dispatchCONFIRMED",
+  "dockerContainersAfter": 0
+}

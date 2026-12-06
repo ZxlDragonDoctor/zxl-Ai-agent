@@ -1,6 +1,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { chatWithAgentSse } from '../api/chat'
+import { cancelBeforeDisconnect } from '../api/cancellation'
 import { ConversationApiError, createConversation, deleteConversation, getConversation, listAgents, listConversations } from '../api/conversations'
 import { sessionStorageKey, SessionRequestError } from '../utils/sessionRequest'
 import { selectAvailableAgentType } from '../utils/agentSelection'
@@ -20,6 +21,9 @@ export function useAgentConversations() {
   const storedMessages = ref<StoredMessage[]>([])
   const error = ref('')
   const running = ref(false)
+  const cancelling = ref(false)
+  const cancellationNotice = ref('')
+  const cancelAvailable = computed(() => running.value && !!messages.value[messages.value.length - 1]?.runId)
   const loading = ref(false)
   const busy = ref(false)
   const readOnly = ref(false)
@@ -226,6 +230,21 @@ export function useAgentConversations() {
     void pollCurrent()
   }
 
+  async function cancelExecution() {
+    const reply = activeReply, token = generation
+    if (cancelling.value || !reply?.runId) return
+    cancelling.value = true
+    cancellationNotice.value = ''
+    try {
+      const receipt = await cancelBeforeDisconnect(reply.runId, stopReceiving, () => !disposed && generation === token && activeReply === reply)
+      if (!disposed && generation === token) cancellationNotice.value = receipt.requested
+        ? (locale.value === 'zh-CN' ? '已请求停止执行；最终状态与清理结果以服务端记录为准。' : 'Stop requested. Consult server records for the final state and cleanup outcome.')
+        : (locale.value === 'zh-CN' ? '运行已结束或无需再取消；请查看最新服务端状态。' : 'The run has ended or needs no further cancellation. Check the latest server state.')
+    } catch (cause) { if (!disposed && generation === token) showError(cause) }
+    finally { cancelling.value = false }
+  }
+  watch(selectedId, () => { cancellationNotice.value = '' })
+
   async function initialize() {
     if (working.value) return
     loading.value = true
@@ -270,5 +289,5 @@ export function useAgentConversations() {
 
   return { input, messages, storedMessages, error, running, loading, busy, readOnly, selectedId, selectedType, newType, conversations,
     agents, working, agentName, openConversation, newConversation, removeConversation, sendMessage,
-    stopReceiving, initialize, refreshCurrent: () => selectedId.value ? openConversation(selectedId.value) : initialize() }
+    stopReceiving, cancelExecution, cancelling, cancelAvailable, cancellationNotice, initialize, refreshCurrent: () => selectedId.value ? openConversation(selectedId.value) : initialize() }
 }
