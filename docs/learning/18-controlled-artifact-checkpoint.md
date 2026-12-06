@@ -52,6 +52,8 @@ GET／DELETE `/api/ai/learning/artifacts/{artifactId}?runId={runId}` 每次检�
 
 ## 为什么接口测试通过，页面读取仍会被拒绝
 
+当前页面交付与重启增量见 [逐按钮验收记录](../images/lesson18-artifacts-2026-12-06/README.md)：读取、关闭、下载、刷新清预览、中英切换、删除及旧链接拒绝、换主体拒绝已实际操作并截图。修复了同值metadata对象重建导致编辑输入框时预览消失的问题。独立PG、主服务及worker重启后原授权产物读取通过，worker重启后新Docker摘录也通过。前端API4项及干净构建通过。课程仍进行中；排队/执行取消页面流程、完整文件挂载边界与54例模型评估未由此证明。
+
 2026-12-06 页面真实读取返回 `AUTHORIZATION_INTEGRATION_PENDING`（503）。本项目有三道不同检查：路由层确认当前身份和动作权限；MVC 拦截器只允许已经审查的控制器；业务服务再确认产物和运行归属。此前只补了第一道与第三道，遗漏了正式 MVC 注册名单。直接调用控制器的测试不能证明它通过实际应用的拦截器。
 
 补充用真实 `FormalSecurityConfiguration.addInterceptors` 注册的 MVC 回归，先复现预期204实际503，再只将 `ArtifactController` 加入精确名单，保持其他控制器默认拒绝。控制器8项和拦截器4项共12项通过，并独立打包成功，日志为 `target/lesson18-handler-red.log`、`target/lesson18-handler-green.log`。页面连续操作仍需单独验收，不能由这些测试替代。

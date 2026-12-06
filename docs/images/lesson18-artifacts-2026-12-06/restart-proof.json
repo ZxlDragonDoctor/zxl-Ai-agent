@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "artifactId": "d6c01070-1e7c-4858-88a6-830be8ccff84",
+  "runId": "a0ab8dcb-7904-4e4c-a219-97537ddf6a0d",
+  "expectedSha256": "b8514907800123f812f73a5091c6a9a64c4347edb1af8b14d963c4870a73a64a",
+  "steps": [
+    {
+      "phase": "before-restart",
+      "status": 200,
+      "expectedContentMatches": true
+    },
+    {
+      "phase": "after-pg-restart",
+      "status": 200,
+      "expectedContentMatches": true
+    },
+    {
+      "phase": "after-main-restart",
+      "status": 200,
+      "expectedContentMatches": true
+    },
+    {
+      "phase": "after-worker-restart",
+      "status": 200,
+      "expectedContentMatches": true
+    }
+  ],
+  "newRealExcerptAfterWorkerRestart": true,
+  "scope": "Dedicated container PG restart, main restart, worker restart; original authorized artifact read, plus new actual Docker excerpt. No production deployment or model calls."
+}

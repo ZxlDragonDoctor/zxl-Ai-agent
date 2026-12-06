@@ -9,6 +9,9 @@ import McpToolsPanel from '../components/McpToolsPanel.vue'
 import SkillPanel from '../components/SkillPanel.vue'
 import TicketApprovalPanel from '../components/TicketApprovalPanel.vue'
 import TicketDraftSubmission from '../components/TicketDraftSubmission.vue'
+import ArtifactResultPanel from '../components/ArtifactResultPanel.vue'
+import { artifactResults } from '../api/artifacts'
+import type { AgentChatMessage } from '../types/agent'
 import { useAgentConversations } from '../composables/useAgentConversations'
 import { sessionState } from '../utils/sessionRequest'
 import { locale, t } from '../i18n'
@@ -19,6 +22,11 @@ const { input, messages, storedMessages, error, running, loading, busy, readOnly
 const title = computed(() => conversations.value.find(item => item.id === selectedId.value)?.title || t('conversation.newTitle'))
 const activeType = computed(() => selectedId.value ? selectedType.value : newType.value)
 const skillVersion = ref('')
+const artifactRevision = ref(0)
+watch(loading, value => { if (value) artifactRevision.value++ })
+function artifactsFor(message: AgentChatMessage) {
+  return artifactResults(message.flow?.steps.flatMap(step => step.tools) || [], message.runId)
+}
 // AuthGate remounts this view when the authenticated identity changes.
 const session = sessionState().status
 const formal = session?.mode === 'required' && session.authenticated
@@ -31,6 +39,7 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
   ? (locale.value === 'zh-CN' ? 'VPN报错401，应该如何处理？' : 'How should I handle VPN error 401?')
   : activeType.value === 'mcp-research' ? (locale.value === 'zh-CN' ? '请调用知识查询工具，查找 VPN401 的处理方法，并注明资料来源。' : 'Use the knowledge lookup tool to find VPN401 troubleshooting steps and cite the sources.')
   : activeType.value === 'it-ticket-skill' ? (locale.value === 'zh-CN' ? 'VPN报错401，无法连接公司网络，请按IT工单分析策略给出有依据的处理建议和待审批草稿。' : 'VPN error 401 prevents access to the company network. Analyze the IT issue and prepare an evidence-backed draft for approval.')
+  : activeType.value === 'isolated-excerpt' ? (locale.value === 'zh-CN' ? '请摘录这段文本：团队将在周五核对测试结果，然后安排下一次发布。' : 'Excerpt this text: The team will review test results on Friday before scheduling the next release.')
   : t(activeType.value === 'love-assistant' ? 'conversation.exampleLove' : 'conversation.exampleMemory'))
 </script>
 
@@ -78,6 +87,10 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
             {{ message.content || t('flow.emptyReply') }}<span v-if="message.isTyping" class="answer-cursor" aria-hidden="true"></span>
           </div>
           <KnowledgeAnswerCard v-if="message.knowledgePayload" :payload="message.knowledgePayload" />
+          <template v-if="formal && activeType === 'isolated-excerpt' && message.flow && message.runId">
+            <ArtifactResultPanel v-for="artifact in artifactsFor(message)"
+              :key="`${selectedId}:${artifactRevision}:${artifact.artifactId}`" :metadata="artifact" />
+          </template>
           <TicketDraftSubmission v-if="formal && !readOnly && selectedId && message.flow?.status === 'completed'
             && !message.flow.skill?.invalidEvent && message.flow.skill?.result?.status === 'SUCCEEDED'
             && message.flow.skill.result.draft
