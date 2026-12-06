@@ -24,6 +24,8 @@
 
 本轮干净源码验证：协议2项、进程监督7项、本机 HTTP 3项、真实 PG 授权与一次派发5项通过。日志分别为 `target/lesson18-runtime-resume-green.log`（其中另含客户端4项）、`target/lesson18-worker-http-resume.log` 和 `target/lesson18-authority-resume-pg-green.log`。首次 PG 重跑因本地数据库容器停止而连接拒绝，保留失败日志；恢复原专用测试容器后5项通过，没有退回内存。Python组合33项通过，并修正子进程测试的启动目录依赖。这些进程/HTTP测试使用固定 Python fixture，不代表真实 Docker 摘录已经通过。
 
+后续远程Linux CI已确认：精确提交 `f0fe11b` 的964项Java测试全部通过、零跳过，其中实际Docker/HTTP/PG摘录2项、产物授权PG5项通过。前端与交付两组Node检查及生产构建通过。详见 [CI证据](../verification/lesson18/2026-12-06-enterprise-ci.json)。该证据不覆盖后续尚未提交或未验收的显式取消功能，也不代表54例真实模型评估已执行。
+
 客户端另有4项实际 loopback 测试：严格匹配执行标识及输入摘要，按 QUEUED→DISPATCHED→RESULT 消费有界 NDJSON，等 EOF 后才接受结果；拒绝 RESULT 后附加数据；取消后仅向同执行发送清理 capability 请求且不重试。HTTP 202 只表示接受停止请求，不能证明容器已清理。客户端总预算最长30秒，worker业务预算最多10秒；短调用预算耗尽时取消并保留未确认清理，不伪造已成功。结果文本还必须与输入前240个 Unicode 码点完全一致。日志 `target/lesson18-client-budget-green.log`。
 
 客户端容量回归补充：无效执行标识原本会在获取共享名额后构造请求失败，连续请求最终占满名额。新增用例实际复现后，将标识验证提前到准入之前，连续无效请求后合法请求仍成功。完整客户端5项通过，失败与通过日志分别为 `target/lesson18-client-capacity-red.log`、`target/lesson18-client-capacity-green.log`。

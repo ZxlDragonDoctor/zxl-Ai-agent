@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "f0fe11bccd558aecdadde0fb50f32dd44d9a8ccf",
+  "runUrl": "https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/47602513923",
+  "observed": "Both jobs completed successfully; decoded job logs inspected on 2026-12-06",
+  "java": {
+    "jobId": 145933798546,
+    "tests": 964,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "realDockerHttpPgExcerptTests": 2,
+    "artifactAuthorityPgTests": 5,
+    "providerFreeEvaluationContractTests": 7,
+    "build": "success"
+  },
+  "frontendAndDelivery": {
+    "jobId": 145933798912,
+    "nodeTestGroups": [
+      {"tests": 163, "passed": 163, "failed": 0, "skipped": 0},
+      {"tests": 125, "passed": 125, "failed": 0, "skipped": 0}
+    ],
+    "productionBuild": "success"
+  },
+  "boundaries": [
+    "This is evidence for the exact source commit, not uncommitted or later cancellation code.",
+    "The real excerpt tests use fixed Docker/Python and synthetic PostgreSQL actors; they are not model evaluations.",
+    "The 54-case dataset and 126-attempt plan passed structural checks; the 126 live model attempts have not run.",
+    "This does not complete lesson 18 or the full 28-lesson goal."
+  ]
+}
