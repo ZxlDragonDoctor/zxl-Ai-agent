@@ -62,6 +62,8 @@ jobs:
           cache: maven
       - name: Check test inventory and explicit manual boundaries
         run: node scripts/lesson24/java-test-inventory.mjs --check
+      - name: Check independent lesson 18 evaluation contracts without a provider
+        run: python3 -B -m unittest discover -s scripts/lesson18-evaluation -p 'test_*.py'
       - name: Build the fixed excerpt image for real Java integration
         run: |
           test "$(docker info --format '{{.OSType}}')" = linux
