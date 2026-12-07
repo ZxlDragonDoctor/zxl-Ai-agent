@@ -25,4 +25,3 @@ test('late SSE from a previous identity cannot apply file answers',async()=>{
  global.fetch=()=>new Promise(resolve=>{deliver=()=>resolve(new Response('event: agent\ndata: {"type":"RUN_COMPLETED"}\n\n',{headers:{'Content-Type':'text/event-stream'}}))})
  try{api.chatWithFileAnswerSse('q','doc',()=>{},()=>{},()=>events++,'af91ca33-ef21-4b83-9261-e6c299de1e68');replaceSession(null,null,true);deliver();await new Promise(r=>setImmediate(r));assert.equal(events,0)}finally{global.fetch=old}
 })
-

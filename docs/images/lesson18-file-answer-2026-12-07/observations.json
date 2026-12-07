@@ -1,0 +1,15 @@
+{
+  "scope": "Actual unified page, Docker, PG and explicitly controlled model HTTP fixture; no real provider",
+  "checks": [
+    "invalid-UTF8-rejected-no-document",
+    "local-file-decoded",
+    "clear-document-disables-send",
+    "english-panel",
+    "separate-three-field-request",
+    "answer-F1",
+    "document-cleared-after-start",
+    "authorized-output-read-matches",
+    "user-history-question-only",
+    "conversation-change-clears-draft"
+  ]
+}
