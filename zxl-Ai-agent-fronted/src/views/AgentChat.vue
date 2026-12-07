@@ -10,17 +10,20 @@ import SkillPanel from '../components/SkillPanel.vue'
 import TicketApprovalPanel from '../components/TicketApprovalPanel.vue'
 import TicketDraftSubmission from '../components/TicketDraftSubmission.vue'
 import ArtifactResultPanel from '../components/ArtifactResultPanel.vue'
+import FileDocumentInput from '../components/FileDocumentInput.vue'
+import { validateFileDocument, validateFileQuestion } from '../api/chat'
 import { artifactResults } from '../api/artifacts'
 import type { AgentChatMessage } from '../types/agent'
 import { useAgentConversations } from '../composables/useAgentConversations'
 import { sessionState } from '../utils/sessionRequest'
 import { locale, t } from '../i18n'
 
-const { input, messages, storedMessages, error, running, loading, busy, readOnly, selectedId, selectedType, newType, conversations,
+const { input, documentDraft, messages, storedMessages, error, running, loading, busy, readOnly, selectedId, selectedType, newType, conversations,
   agents, working, agentName, openConversation, newConversation, removeConversation, sendMessage,
   stopReceiving, cancelExecution, cancelling, cancelAvailable, cancellationNotice, refreshCurrent } = useAgentConversations()
 const title = computed(() => conversations.value.find(item => item.id === selectedId.value)?.title || t('conversation.newTitle'))
 const activeType = computed(() => selectedId.value ? selectedType.value : newType.value)
+const fileReady = computed(() => { if (activeType.value !== 'file-artifact-answer') return true; try { validateFileDocument(documentDraft.value); if (input.value) validateFileQuestion(input.value); return true } catch { return false } })
 const skillVersion = ref('')
 const artifactRevision = ref(0)
 watch(loading, value => { if (value) artifactRevision.value++ })
@@ -40,6 +43,7 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
   : activeType.value === 'mcp-research' ? (locale.value === 'zh-CN' ? '请调用知识查询工具，查找 VPN401 的处理方法，并注明资料来源。' : 'Use the knowledge lookup tool to find VPN401 troubleshooting steps and cite the sources.')
   : activeType.value === 'it-ticket-skill' ? (locale.value === 'zh-CN' ? 'VPN报错401，无法连接公司网络，请按IT工单分析策略给出有依据的处理建议和待审批草稿。' : 'VPN error 401 prevents access to the company network. Analyze the IT issue and prepare an evidence-backed draft for approval.')
   : activeType.value === 'isolated-excerpt' ? (locale.value === 'zh-CN' ? '请摘录这段文本：团队将在周五核对测试结果，然后安排下一次发布。' : 'Excerpt this text: The team will review test results on Friday before scheduling the next release.')
+  : activeType.value === 'file-artifact-answer' ? (locale.value === 'zh-CN' ? '上方文档中规定的处理步骤是什么？' : 'What steps does the document above specify?')
   : t(activeType.value === 'love-assistant' ? 'conversation.exampleLove' : 'conversation.exampleMemory'))
 </script>
 
@@ -68,8 +72,9 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
       <FactMemoryPanel v-if="!readOnly && activeType === 'enterprise-knowledge'" :key="selectedId || 'draft'" :conversation-id="selectedId" :stored-messages="storedMessages" />
       <McpToolsPanel v-if="!readOnly && activeType === 'mcp-research'" :key="selectedId || 'draft'" />
       <SkillPanel v-if="!readOnly && activeType === 'it-ticket-skill'" :key="selectedId || 'draft'" v-model="skillVersion" :disabled="readOnly || working || busy" />
+      <FileDocumentInput v-if="formal && !readOnly && activeType === 'file-artifact-answer'" :key="`${selectedId}:${activeType}`" v-model="documentDraft" :disabled="working || busy" />
       <TicketApprovalPanel v-if="formal && session?.principal?.role === 'ticket-approver'" />
-      <ChatRoom :key="selectedId || 'draft'" v-model="input" :messages="messages" :on-send="sendSelected" :read-only="readOnly" :disabled="working || busy || !agents.length">
+      <ChatRoom :key="selectedId || 'draft'" v-model="input" :messages="messages" :on-send="sendSelected" :read-only="readOnly" :disabled="working || busy || !agents.length || !fileReady">
         <template #empty>
           <div class="conversation-welcome">
             <span class="welcome-symbol" aria-hidden="true">✦</span>
@@ -89,7 +94,7 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
             {{ message.content || t('flow.emptyReply') }}<span v-if="message.isTyping" class="answer-cursor" aria-hidden="true"></span>
           </div>
           <KnowledgeAnswerCard v-if="message.knowledgePayload" :payload="message.knowledgePayload" />
-          <template v-if="formal && activeType === 'isolated-excerpt' && message.flow && message.runId">
+          <template v-if="formal && ['isolated-excerpt','file-artifact-answer'].includes(activeType) && message.flow && message.runId">
             <ArtifactResultPanel v-for="artifact in artifactsFor(message)"
               :key="`${selectedId}:${artifactRevision}:${artifact.artifactId}`" :metadata="artifact" />
           </template>

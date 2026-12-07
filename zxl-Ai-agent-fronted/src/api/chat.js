@@ -17,7 +17,24 @@ export function chatWithLoveAppSse(message, chatId, onMessage) {
   return eventSource
 }
 
-export function chatWithManusSse(message, onMessage, onError, onEvent, conversationId, skillSelection) {
+function validText(value, limit, bytes) {
+  if (typeof value !== 'string' || !value.trim() || value.includes('\0') || /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value)
+    || (bytes ? new TextEncoder().encode(value).length : value.length) > limit) throw new Error('INVALID_FILE_ANSWER_INPUT')
+  return value
+}
+export const validateFileDocument = value => validText(value, 8192, true)
+export const validateFileQuestion = value => validText(value, 2000, false)
+export function decodeFileDocument(buffer) {
+  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength > 8192) throw new Error('INVALID_FILE_ANSWER_INPUT')
+  return validateFileDocument(new TextDecoder('utf-8', { fatal: true }).decode(buffer))
+}
+export function chatWithFileAnswerSse(question, document, onMessage, onError, onEvent, conversationId) {
+  validateFileQuestion(question); validateFileDocument(document)
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(conversationId || '')) throw new Error('INVALID_FILE_ANSWER_INPUT')
+  return chatWithManusSse(question, onMessage, onError, onEvent, conversationId, undefined,
+    { path: '/ai/agent/file-answer', body: { conversationId, question, document } })
+}
+export function chatWithManusSse(message, onMessage, onError, onEvent, conversationId, skillSelection, fileRequest) {
   const generation = sessionGeneration()
   const controller = new AbortController()
   let finished = false
@@ -54,10 +71,10 @@ export function chatWithManusSse(message, onMessage, onError, onEvent, conversat
   void (async () => {
     try {
       // POST avoids putting chat contents into a URL and exposes structured HTTP errors such as busy.
-      const response = await sessionFetch(`${BASE_URL}/ai/agent/chat`, {
+      const response = await sessionFetch(`${BASE_URL}${fileRequest?.path || '/ai/agent/chat'}`, {
         method: 'POST', signal: controller.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-        body: JSON.stringify({ message, conversationId, ...(skillSelection?.skillId ? { skillId: skillSelection.skillId, ...(skillSelection.skillVersion ? { skillVersion: skillSelection.skillVersion } : {}) } : {}) }),
+        body: JSON.stringify(fileRequest?.body || { message, conversationId, ...(skillSelection?.skillId ? { skillId: skillSelection.skillId, ...(skillSelection.skillVersion ? { skillVersion: skillSelection.skillVersion } : {}) } : {}) }),
       })
       if (!response.ok) {
         const body = await response.json().catch(() => null)

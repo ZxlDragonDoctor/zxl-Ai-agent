@@ -1,9 +1,9 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { chatWithAgentSse } from '../api/chat'
+import { chatWithAgentSse, chatWithFileAnswerSse, validateFileDocument, validateFileQuestion } from '../api/chat'
 import { cancelBeforeDisconnect } from '../api/cancellation'
 import { ConversationApiError, createConversation, deleteConversation, getConversation, listAgents, listConversations } from '../api/conversations'
-import { sessionStorageKey, SessionRequestError } from '../utils/sessionRequest'
+import { sessionStorageKey, SessionRequestError, subscribeSession } from '../utils/sessionRequest'
 import { selectAvailableAgentType } from '../utils/agentSelection'
 import { locale, t } from '../i18n'
 import { assertConversationWritable, conversationBusy, isReadOnlyConversation, ConversationWriteError } from '../utils/conversationAccess'
@@ -17,6 +17,9 @@ export function useAgentConversations() {
   const STORAGE_KEY = sessionStorageKey('zxl_agent_conversation')
   const route = useRoute()
   const input = ref('')
+  const documentDraft = ref('')
+  const clearDocumentSession = subscribeSession(() => { documentDraft.value = '' })
+  onUnmounted(() => { documentDraft.value = ''; clearDocumentSession() })
   const messages = ref<AgentChatMessage[]>([])
   const storedMessages = ref<StoredMessage[]>([])
   const error = ref('')
@@ -167,6 +170,12 @@ export function useAgentConversations() {
   async function sendMessage(message: string, skillSelection?: { skillId: string; skillVersion?: string }) {
     try { assertConversationWritable({readOnly:readOnly.value}) } catch(cause) { showError(cause); return }
     if (disposed || !message.trim() || working.value || busy.value) return
+    const fileMode = (selectedId.value ? selectedType.value : newType.value) === 'file-artifact-answer'
+    const capturedDocument = fileMode ? documentDraft.value : ''
+    if (fileMode) {
+      try { if (skillSelection) throw new Error(); validateFileDocument(capturedDocument); validateFileQuestion(message) }
+      catch { error.value = locale.value === 'zh-CN' ? '请提供有效UTF-8文档（最多8192字节）和问题（最多2000字符）。' : 'Provide a valid UTF-8 document (8192 bytes maximum) and question (2000 characters maximum).'; return }
+    }
     let id = selectedId.value
     if (!id) {
       const expectedGeneration = generation + 1
@@ -193,6 +202,7 @@ export function useAgentConversations() {
       if (activeReply !== reply || disposed) return
       if (event.conversationId) remember(event.conversationId)
       applyAgentEvent(reply, event)
+      if (fileMode && event.type === 'RUN_STARTED') documentDraft.value = ''
       if (event.type === 'RUN_COMPLETED' || event.type === 'RUN_FAILED') {
         closeReply()
         busy.value = selectedType.value === 'enterprise-knowledge'
@@ -200,7 +210,10 @@ export function useAgentConversations() {
         else void refreshList().catch(showError)
       }
     }
-    connection = chatWithAgentSse(message, () => {}, reason => {
+    const openStream = fileMode
+      ? (text: string, onMessage: (value: string) => void, onError: (reason: string) => void, event: (value: AgentStreamEvent) => void) => chatWithFileAnswerSse(text, capturedDocument, onMessage, onError, event, id!)
+      : (text: string, onMessage: (value: string) => void, onError: (reason: string) => void, event: (value: AgentStreamEvent) => void) => chatWithAgentSse(text, onMessage, onError, event, id!, skillSelection)
+    connection = openStream(message, () => {}, reason => {
       if (activeReply !== reply || disposed) return
       const detail = reason === 'invalid_event' ? t('flow.invalidEvent')
         : reason === 'connection_interrupted' ? t('flow.connectionError') : errorText(reason)
@@ -212,10 +225,11 @@ export function useAgentConversations() {
       if (uncertain) void pollCurrent()
       else {
         input.value = message
+        if (fileMode && !reply.runId) documentDraft.value = capturedDocument
         if (!reply.runId) messages.value.splice(-2, 2)
         if (reason === 'CONVERSATION_NOT_FOUND') forgetMissing()
       }
-    }, onEvent, id, skillSelection)
+    }, onEvent)
   }
 
   function stopReceiving() {
@@ -244,6 +258,7 @@ export function useAgentConversations() {
     finally { cancelling.value = false }
   }
   watch(selectedId, () => { cancellationNotice.value = '' })
+  watch([selectedId, selectedType, newType], () => { documentDraft.value = '' })
 
   async function initialize() {
     if (working.value) return
@@ -287,7 +302,7 @@ export function useAgentConversations() {
   onMounted(initialize)
   onUnmounted(() => { disposed = true; ++generation; connection?.close(); activeReply = null; clearInterval(timer) })
 
-  return { input, messages, storedMessages, error, running, loading, busy, readOnly, selectedId, selectedType, newType, conversations,
+  return { input, documentDraft, messages, storedMessages, error, running, loading, busy, readOnly, selectedId, selectedType, newType, conversations,
     agents, working, agentName, openConversation, newConversation, removeConversation, sendMessage,
     stopReceiving, cancelExecution, cancelling, cancelAvailable, cancellationNotice, initialize, refreshCurrent: () => selectedId.value ? openConversation(selectedId.value) : initialize() }
 }
