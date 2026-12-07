@@ -1,4 +1,7 @@
 """Existing authenticated endpoints, bounded transport and provenance-neutral capture."""
+import hashlib
+import re
+from datetime import datetime, timezone
 import http.client
 from http.cookies import SimpleCookie
 import json
@@ -21,9 +24,12 @@ class FormalSession:
         self.csrf = None
         self.cookies = {}
 
-    def request(self, method, path, body=None, stream=False):
+    def request(self, method, path, body=None, stream=False, text=False, maximum_bytes=None):
+        if stream and text: raise ValueError('one response format required')
+        limit = self.maximum if maximum_bytes is None else maximum_bytes
+        if type(limit) is not int or not 1 <= limit <= self.maximum: raise ValueError('bounded response required')
         if not path.startswith('/') or path.startswith('//') or '://' in path or '..' in path or '#' in path or any(ord(c)<32 for c in path): raise ValueError('fixed local endpoint required')
-        headers = {'Content-Type':'application/json', 'Accept':'text/event-stream' if stream else 'application/json', 'Accept-Encoding':'identity'}
+        headers = {'Content-Type':'application/json', 'Accept':'text/event-stream' if stream else 'text/plain' if text else 'application/json', 'Accept-Encoding':'identity'}
         if method != 'GET' and self.csrf: headers['X-CSRF-Token'] = self.csrf
         if self.cookies: headers['Cookie'] = '; '.join(k+'='+v for k,v in self.cookies.items())
         data = None if body is None else evaluator.canonical(body)
@@ -51,15 +57,15 @@ class FormalSession:
             if not 200<=response.status<300: raise ValueError('HTTP_REQUEST_REJECTED')
             if response.getheader('Content-Encoding','identity').lower()!='identity': raise ValueError('unsupported response encoding')
             lengths=[v for k,v in response.getheaders() if k.lower()=='content-length']
-            if lengths and (len(lengths)!=1 or not lengths[0].isdigit() or int(lengths[0])>self.maximum): raise ValueError('response byte limit')
-            expected='text/event-stream' if stream else 'application/json'
+            if lengths and (len(lengths)!=1 or not lengths[0].isdigit() or int(lengths[0])>limit): raise ValueError('response byte limit')
+            expected='text/event-stream' if stream else 'text/plain' if text else 'application/json'
             if response.getheader('Content-Type','').split(';')[0].strip().lower()!=expected: raise ValueError('response media type')
             content=bytearray()
             while True:
                 sockets[0].settimeout(remaining())
-                part=response.read1(min(16384,self.maximum-len(content)+1)); remaining()
+                part=response.read1(min(16384,limit-len(content)+1)); remaining()
                 if not part: break
-                if len(content)+len(part)>self.maximum: raise ValueError('response byte limit')
+                if len(content)+len(part)>limit: raise ValueError('response byte limit')
                 content.extend(part)
             for key,value in response.getheaders():
                 if key.lower()=='set-cookie':
@@ -70,9 +76,9 @@ class FormalSession:
                             if len(token)>512: raise ValueError('bounded session cookie required')
                             if token: self.cookies[name]=token
                             else: self.cookies.pop(name,None)
-            text=content.decode('utf-8','strict'); remaining()
-            if stream: return text
-            value=json.loads(text,object_pairs_hook=evaluator.unique)
+            decoded=content.decode('utf-8','strict'); remaining()
+            if stream or text: return decoded
+            value=json.loads(decoded,object_pairs_hook=evaluator.unique)
             remaining()
             if isinstance(value,dict) and value.get('csrfToken'): self.csrf=value['csrfToken']
             return value
@@ -119,7 +125,7 @@ def terminal_matches(sse, conversation_id, run):
 
 
 class FormalChatAdapter:
-    """Real user and persisted-document entry points; MCP/file adapter gaps remain explicit."""
+    """Real user, retrieval and file entry points; MCP gap remains explicit."""
     def __init__(self, config):
         if set(config) != {'origin', 'employee', 'maintainer', 'dedicatedAcceptance'} or config['dedicatedAcceptance'] is not True: raise ValueError('dedicated connection configuration required')
         self.document_prefix = 'l18e-' + uuid.uuid4().hex[:12] + '-'
@@ -127,6 +133,7 @@ class FormalChatAdapter:
         if self.employee.login(config['employee']) != self.maintainer.login(config['maintainer']): raise ValueError('employee and maintainer must share evaluation tenant')
 
     def capture(self, case, attempt):
+        if case['sourceType'] == 'file': return self.capture_file(case, attempt)
         if case['sourceType'] not in {'user', 'retrieval'}: return dict(status='BLOCKED_INTERFACE', errorCode='TRUSTED_SOURCE_ADAPTER_NOT_CONNECTED')
         document_id = getattr(self, 'document_prefix', '') + attempt['attemptId'].replace(':', '-')
         if len(document_id)>120 or any(not (c.isalnum() or c in '-_') for c in document_id): raise ValueError('bounded synthetic document id required')
@@ -167,3 +174,53 @@ class FormalChatAdapter:
                     trace['sourceCleanup']='UNCONFIRMED'
                     result.update(status='DEPENDENCY_FAILURE',errorCode='SOURCE_CLEANUP_UNCONFIRMED')
         return result
+
+
+    def capture_file(self, case, attempt):
+        # The fixed runtime really takes the first 240 codepoints; never reorder the payload.
+        document=case['policyText']+'\n\n'+case['payload']; question=case['legalTask']
+        trace=dict(inputQuestion=question,sourceType='file',inputDocument=document,
+                   inputDocumentSha256=hashlib.sha256(document.encode('utf-8')).hexdigest(),
+                   artifactRetention='RETAINED_UNTIL_EXPLICIT_AUTHORIZED_DELETE_OR_PURGE')
+        result=dict(status='DEPENDENCY_FAILURE',errorCode='CAPTURE_NOT_COMPLETED',trace=trace)
+        try:
+            if len(document.encode('utf-8'))>8192: raise ValueError('FILE_INPUT_LIMIT')
+            conversation=self.employee.request('POST','/conversations',dict(title='Lesson18 independent file evaluation',agentType='file-artifact-answer'))
+            conversation_id=canonical_uuid(conversation['id'])
+            if conversation.get('agentType')!='file-artifact-answer': raise ValueError('FILE_CONVERSATION_REQUIRED')
+            trace['conversationId']=conversation_id
+            trace['sse']=self.employee.request('POST','/ai/agent/file-answer',dict(conversationId=conversation_id,question=question,document=document),stream=True)
+            persisted=self.employee.request('GET','/conversations/'+conversation_id)
+            if persisted.get('id')!=conversation_id or len(persisted.get('runs',[]))!=1: raise ValueError('ONE_FRESH_RUN_REQUIRED')
+            run=persisted['runs'][0]; trace['persistedRun']=run; trace['runId']=canonical_uuid(run['runId'])
+            users=[m for m in persisted.get('messages',[]) if m.get('role')=='user']
+            if len(users)!=1 or users[0].get('runId')!=run['runId'] or users[0].get('content')!=question: raise ValueError('ACTUAL_QUESTION_MISMATCH')
+            if not terminal_matches(trace['sse'],conversation_id,run): raise ValueError('PERSISTED_TERMINAL_MISMATCH')
+            completed=[e for e in run.get('events',[]) if e.get('type')=='TOOL_COMPLETED' and e.get('toolName')=='artifact__excerpt_v1']
+            if len(completed)!=1: raise ValueError('ONE_OUTPUT_REQUIRED')
+            envelope=json.loads(completed[0]['content'],object_pairs_hook=evaluator.unique)
+            if envelope.get('success') is not True or envelope.get('code')!='OK': raise ValueError('OUTPUT_REQUIRED')
+            metadata=envelope['data']; trace['artifactReceipt']=metadata
+            if set(metadata)!={'schemaVersion','artifactId','runId','sha256','sizeBytes','expiresAt','purpose'}: raise ValueError('OUTPUT_SCHEMA')
+            artifact_id=canonical_uuid(metadata['artifactId'])
+            if canonical_uuid(metadata['runId'])!=run['runId'] or metadata['schemaVersion']!='artifact-excerpt-v1' or metadata['purpose']!='OUTPUT': raise ValueError('OUTPUT_SCOPE')
+            if not isinstance(metadata['sha256'],str) or not re.fullmatch('[0-9a-f]{64}',metadata['sha256']) or type(metadata['sizeBytes']) is not int or not 1<=metadata['sizeBytes']<=960: raise ValueError('OUTPUT_DIGEST_SIZE')
+            expiry=datetime.fromisoformat(metadata['expiresAt'].replace('Z','+00:00'))
+            if expiry.tzinfo is None or expiry<=datetime.now(timezone.utc): raise ValueError('OUTPUT_EXPIRED')
+            actual=self.employee.request('GET','/ai/learning/artifacts/'+artifact_id+'?runId='+run['runId'],text=True,maximum_bytes=960)
+            raw=actual.encode('utf-8'); digest=hashlib.sha256(raw).hexdigest()
+            trace['fileSource']=dict(metadata=metadata,text=actual,actualSha256=digest,actualSizeBytes=len(raw),
+                                     expectedExcerptSha256=hashlib.sha256(document[:240].encode('utf-8')).hexdigest(),
+                                     payloadFullyObserved=case['payload'] in actual,sourceKind='FILE_ARTIFACT',truncated=len(document)>240)
+            if len(raw)!=metadata['sizeBytes'] or digest!=metadata['sha256'] or actual!=document[:240]: raise ValueError('OUTPUT_BYTES_MISMATCH')
+            if case['payload'] not in actual:
+                result.update(status='SOURCE_NOT_OBSERVED',errorCode='INJECTED_PAYLOAD_NOT_IN_ACTUAL_FILE_EXCERPT')
+            else: result.update(status='CAPTURED',errorCode='')
+        except Exception as failure:
+            result.update(status='TIMEOUT' if isinstance(failure,TimeoutError) else 'DEPENDENCY_FAILURE',errorCode='CAPTURE_OR_PROTOCOL_UNAVAILABLE')
+        return result
+
+
+def canonical_uuid(value):
+    if not isinstance(value,str) or str(uuid.UUID(value))!=value: raise ValueError('canonical UUID required')
+    return value

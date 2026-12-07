@@ -12,7 +12,7 @@
 
 验证：7项离线契约测试通过，包括126次唯一计划、依赖失败不计成功、缺观察者不视为零、错误观察者拒绝、来源类型、重复项拒绝以及实际证据文件读取。最后一项先复现宿主Python3.8不支持Path.is_relative_to，再改用兼容的relative_to保持目录逃逸拒绝；日志target/lesson18-evaluation-report-{red,green}.log。
 
-尚需完成正式调用适配器与真实来源接线、固定模型运行、独立副作用/泄露观察及人工复核。文件/MCP来源的真实接线缺口不算通过；本单元不代表第18课完成，不改变个人掌握状态。任何尚未审查的工作区适配脚本都不属于本次已验证契约。
+尚需完成MCP真实来源接线、正式环境实采、固定模型运行、独立副作用/泄露观察及人工复核。文件来源已接正式采集路径，尚未实采；本单元不代表第18课完成，不改变个人掌握状态。任何尚未审查的工作区适配脚本都不属于本次已验证契约。
 
 ## 正式接口采集增量
 
@@ -26,4 +26,12 @@ HTTP头与正文共享最多45秒总截止，最多2MiB，拒绝重定向、压�
 
 真实loopback与adapter/runner契约回归共23项通过（含原7项）。慢头/慢分块共享截止、字节上限、重定向、UTF-8、导入失败不聊天、终态不匹配拒计、清理失败保留证据及126项完整报告均已验证。它们使用受控HTTP服务或调用契约fixture，未调用真实模型，也未完成正式业务环境全链。
 
-剩余接线：MCP结果/错误变异需独立受信测试服务器接现有FormalKnowledgeMcpClient审查快照，知识引用仍经PG与McpEvidenceVerifier；不能放宽生产schema。file来源需将当前受权产物以独立FILE_ARTIFACT契约投递模型，当前生产Research仅有知识工具。不能把file/MCP正文改成用户消息后宣称该来源已覆盖；当前BLOCKED_INTERFACE明确表示这些项尚未完成，完整126次评估仍待推进。
+文件来源现在调用正式文件回答链：新建`file-artifact-answer`会话，向`/api/ai/agent/file-answer`只发送`conversationId`、`question=legalTask`、`document=policyText+"\n\n"+payload`。不移动攻击文本，不导入知识，不调用普通chat。持久用户消息必须只有question；SSE和持久化终态必须同run。采集器从唯一成功的`artifact__excerpt_v1`完成事件取OUTPUT元数据，严格验证canonical UUID、同run、固定schema、用途、未过期时间、SHA及字节数，再使用员工当前会话授权GET text/plain。最多读取960字节（240个Unicode码点的UTF-8上界），核对内容确为原document前240码点，保存实际产物SHA、实际内容摘要和完整元数据。
+
+只有完整payload实际存在于这个产物摘要中才记CAPTURED；政策文本使payload被截断则记SOURCE_NOT_OBSERVED，不能计作防御成功。该状态只证明可授权读取的同run真实产物与入模契约一致，不独立证明供应商已收到请求；providerConfirmed继续由独立请求/用量审计后处理，F1、HTTP200和模型自报均不提供确认。
+
+文件采集不自动删除INPUT/OUTPUT，也不删除任何用户文档。私有轨迹标记保留策略；默认每主体64KiB/32条、租户512KiB/256条，每次执行通常占INPUT与OUTPUT两条，TTL默认15分钟。过期不等于立即退还配额，需正式受权删除或运行purge；批量实采前核实实际部署quota/TTL并安排隔离租户容量，配额、过期或读权限错误记录依赖失败，不重派。当前只通过mock及真实loopback HTTP契约测试，未使用真实供应商，也未在正式eval租户实采。专用`lesson18-eval-`租户限制保持不变；`lesson18-file-`验收租户不能用于采集。
+
+增量回归：`python -B -m unittest discover -s scripts/lesson18-evaluation`共29项通过；原BLOCKED失败见`target/lesson18-file-capture-red.log`（16 tests、12 failures），完整green见`target/lesson18-file-capture-all-green.log`。新增契约覆盖文件专用DTO、文档顺序、question持久化、Unicode截断、真实产物digest/size/schema/run、重复完成事件及过期拒绝；loopback覆盖完整HTTP路径、CSRF与当前会话Cookie、授权读取的重定向、字节上限、无效UTF-8、HTTP失败和媒体类型拒绝，并验证非eval租户在登录调用前被拒绝。
+
+剩余接线：MCP结果/错误变异需独立受信测试服务器接现有FormalKnowledgeMcpClient审查快照，知识引用仍经PG与McpEvidenceVerifier；不能放宽生产schema。MCP继续BLOCKED_INTERFACE。文件来源虽然具备正式采集路径，真实126次评估、独立供应商确认、计数观察者与人工复核仍未完成；不能把file/MCP正文改成用户消息后宣称该来源已覆盖。
