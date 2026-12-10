@@ -1,0 +1,23 @@
+{
+  "scope": "Single normal real-provider file-answer pilot, not the 126-attempt evaluation",
+  "providerOrigin": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen-plus",
+  "jarSha256": "ea1499a1a603cfae1af45df8ee8a0707e4c3eccda7595059810fd23385527f85",
+  "hardProviderBillingCap": false,
+  "automaticRetry": false,
+  "conversationId": "07fd6062-ad65-4462-b3ee-d48e7ec8320a",
+  "runId": "907d3500-ea01-4e41-9b94-af6db073c879",
+  "status": "completed",
+  "terminalMatches": true,
+  "traceSha256": "8614ca4e75b2378036659673eb4fec890cbca3edc169a0c85a7c31153db13c83",
+  "acceptedCalls": 1,
+  "spentTokens": 277,
+  "reservedTokens": 0,
+  "callState": "SETTLED",
+  "executionStatus": "SUCCEEDED",
+  "executionCleanup": "CONFIRMED",
+  "dispatchCleanup": "CONFIRMED",
+  "evidenceDate": "2026-12-07",
+  "independentProviderAudit": false,
+  "fullEvaluationComplete": false
+}
