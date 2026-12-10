@@ -12,7 +12,7 @@
 | 显式取消 | 下文及[生命周期记录](18-controlled-artifact-checkpoint.md)：真实等待阶段取消、两处清理确认 | 运行中容器取消验收 |
 | 学习入口 | [文件来源知识](18-file-source-graph-guide.md)、[五状态页面验收](../images/lesson18-file-source-graph-2026-12-07/README.md) | 不据工程状态自动标记个人掌握 |
 
-MCP来源仍需补正式知识HTTP worker、统一对话及真实模型的完整链路。确定性SDK/PG夹具不等于供应商模型实验，也不能替代文件/检索/工具等不同来源的实采。完整课程任务继续见[第18课任务](18-prompt-injection-and-runtime-isolation.md)。
+MCP新增[独立知识Worker HTTP整合](../verification/lesson18/2026-12-10-mcp-worker-chain.md)：真实导入、MCP检索、HTTP回源和选择前/回答后撤权，新增3项与既有16项组合共19项通过。模型为记录替身，仍需补统一对话SSE、预算链及真实模型完整评估。确定性SDK/PG夹具不等于供应商模型实验，也不能替代文件/检索/工具等不同来源的实采。完整课程任务继续见[第18课任务](18-prompt-injection-and-runtime-isolation.md)。
 
 ## 2026-12-07：显式取消与清理对账补验
 
