@@ -18,6 +18,10 @@ public final class HttpAnswerModel implements AnswerModel {
    "reply_format", Set.of("bullets", "paragraphs"));
  private record ModelPreference(String key, String value) {}
 
+ private java.util.function.Supplier<com.zxl.zxlaiagent.usage.ModelCallBudget> budgets;
+ public HttpAnswerModel withBudget(java.util.function.Supplier<com.zxl.zxlaiagent.usage.ModelCallBudget> supplier){
+  var copy=new HttpAnswerModel(endpoint,key,model,judge,revision,client,true);copy.budgets=Objects.requireNonNull(supplier);return copy;
+ }
  private final URI endpoint;private final String key,model,judge,revision;private final HttpClient client;
  private final ObjectMapper json = new ObjectMapper()
    .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
@@ -54,15 +58,20 @@ public final class HttpAnswerModel implements AnswerModel {
     && ALLOWED_PREFERENCES.getOrDefault(fact.key(), Set.of()).contains(fact.value());
  }
  private JsonNode call(String selected,String system,Object input,Duration remaining,OperationBoundary boundary){
+  long deadline=System.nanoTime()+remaining.toNanos();
+  com.zxl.zxlaiagent.usage.ModelCallBudget.Reservation reservation=null;Long actual=null;
   try{
    String content=json.writeValueAsString(input);if(com.zxl.zxlaiagent.conversation.context.ContextAssembler.utf8Units(content)>24576)throw new IllegalStateException("Context budget exceeded");
    String body=json.writeValueAsString(Map.of("model",selected,"temperature",0,"enable_thinking",false,"max_tokens",1600,"response_format",Map.of("type","json_object"),"messages",List.of(Map.of("role","system","content",system),Map.of("role","user","content",content))));
-   var request=HttpRequest.newBuilder(endpoint).timeout(remaining).header("Authorization","Bearer "+key).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build();
-   var response=AuthorizedHttp.send(client,request,AuthorizedHttp.boundedBody(65_536),remaining,boundary);
+   if(budgets!=null){boundary.check(Phase.MODEL_DISPATCH);reservation=Objects.requireNonNull(budgets.get(),"Budget required").reserve();boundary.check(Phase.MODEL_DISPATCH);left(deadline);reservation.dispatch();}
+   var request=HttpRequest.newBuilder(endpoint).timeout(left(deadline)).header("Authorization","Bearer "+key).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build();
+   var response=AuthorizedHttp.send(client,request,AuthorizedHttp.boundedBody(65_536),deadline,boundary);
     if(response.statusCode()!=200)throw new IllegalStateException("Chat provider HTTP failure");
-    var root=json.readTree(response.body());var choices=root.path("choices");if(!choices.isArray()||choices.size()!=1||!"stop".equals(choices.get(0).path("finish_reason").asText()))throw new IllegalStateException("Incomplete chat response");
+    var root=json.readTree(response.body());if(budgets!=null)actual=usage(root.path("usage"));var choices=root.path("choices");if(!choices.isArray()||choices.size()!=1||!"stop".equals(choices.get(0).path("finish_reason").asText()))throw new IllegalStateException("Incomplete chat response");
     var answer=choices.get(0).path("message").path("content");if(!answer.isTextual()||answer.textValue().length()>12000)throw new IllegalStateException("Invalid chat content");return json.readTree(answer.textValue());
-  }catch(com.zxl.zxlaiagent.security.SecurityFailure denied){throw denied;}catch(InterruptedException ex){Thread.currentThread().interrupt();throw new IllegalStateException("Chat cancelled");}catch(Exception ex){throw new IllegalStateException("Chat failed",ex);}
+  }catch(com.zxl.zxlaiagent.security.SecurityFailure denied){throw denied;}catch(InterruptedException ex){Thread.currentThread().interrupt();throw new IllegalStateException("Chat cancelled");}catch(Exception ex){throw new IllegalStateException("Chat failed",ex);}finally{if(reservation!=null)reservation.finish(actual);}
  }
+ private static Duration left(long deadline){long nanos=deadline-System.nanoTime();if(nanos<=0)throw new IllegalStateException("Chat deadline exceeded");return Duration.ofNanos(nanos);}
+ private static long usage(JsonNode usage){long[] values=new long[3];String[] keys={"prompt_tokens","completion_tokens","total_tokens"};for(int i=0;i<3;i++){var n=usage.path(keys[i]);if(!n.isIntegralNumber()||!n.canConvertToLong()||n.longValue()<0)throw new IllegalStateException("Invalid provider usage");values[i]=n.longValue();}if(Math.addExact(values[0],values[1])!=values[2])throw new IllegalStateException("Inconsistent provider usage");return values[2];}
  private static void exact(JsonNode node,Set<String> fields){if(!node.isObject()||node.size()!=fields.size())throw new IllegalStateException("Invalid schema fields");node.fieldNames().forEachRemaining(f->{if(!fields.contains(f))throw new IllegalStateException("Unknown schema field");});}
 }

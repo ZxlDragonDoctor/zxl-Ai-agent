@@ -38,7 +38,10 @@ public final class AuthorizedHttp {
   };
  }
  public static <T> HttpResponse<T> send(HttpClient client,HttpRequest request,HttpResponse.BodyHandler<T> handler,Duration remaining,OperationBoundary boundary)throws InterruptedException,IOException {
-  CompletableFuture<HttpResponse<T>> pending=boundary.start(Phase.MODEL_DISPATCH,()->client.sendAsync(request,handler));
-  try{return pending.get(remaining.toNanos(),TimeUnit.NANOSECONDS);}catch(ExecutionException|TimeoutException failure){throw new IOException("Authorized transport failed",failure);}finally{if(!pending.isDone())pending.cancel(true);}
+  return send(client,request,handler,System.nanoTime()+remaining.toNanos(),boundary);
+ }
+ public static <T> HttpResponse<T> send(HttpClient client,HttpRequest request,HttpResponse.BodyHandler<T> handler,long deadline,OperationBoundary boundary)throws InterruptedException,IOException {
+  CompletableFuture<HttpResponse<T>> pending=boundary.start(Phase.MODEL_DISPATCH,()->{if(deadline-System.nanoTime()<=0)throw new IllegalStateException("HTTP deadline exceeded");return client.sendAsync(request,handler);});
+  try{long nanos=deadline-System.nanoTime();if(nanos<=0)throw new TimeoutException("HTTP deadline exceeded");HttpResponse<T> result=pending.get(nanos,TimeUnit.NANOSECONDS);if(deadline-System.nanoTime()<=0)throw new TimeoutException("HTTP deadline exceeded");return result;}catch(ExecutionException|TimeoutException failure){throw new IOException("Authorized transport failed",failure);}finally{if(!pending.isDone())pending.cancel(true);}
  }
 }

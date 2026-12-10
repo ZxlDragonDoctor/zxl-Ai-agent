@@ -1,0 +1,15 @@
+# 第23课：回答与裁判逐次HTTP预算能力
+
+本单元提供`HttpAnswerModel.withBudget(Supplier<ModelCallBudget>)`，返回绑定当前请求预算supplier的新模型实例，原模型不被修改。正式Worker装配必须显式提供受信执行的supplier；旧构造只维持已有教学兼容，不能据此宣称Worker正式预算已经接通。此处不从公共JSON、会话号或trace提取账户。
+
+每次generation和judge独立获取预算并reserve。当前权限在预留前、预留后复核；dispatch在PG授权门外完成，真实sendAsync仍在AuthorizedHttp的短权限门内启动。原monotonic截止涵盖序列化、supplier、预留、门控与完整响应等待；AuthorizedHttp增加绝对截止重载，原Duration入口也使用一次性截止，门控等待不再重新获得完整等待时间。
+
+顶层usage必须提供可精确转long的非负整数prompt/completion/total，求和用Math.addExact验证。HTTP200完整usage先于choices及业务JSON解析记录，因此业务JSON无效仍结算实际usage。缺失、负数、浮点、溢出、不一致usage、非200、慢体、断连或不完整JSON不按零计账；finally传null给reservation保持保守处理。dispatch前撤权或截止耗尽时未dispatch的reservation可释放；dispatch后最终门拒绝仍按UNKNOWN处理，不承诺供应商已收到请求。finish自身失败向上传播，不能把预算结算失败包装成业务成功。
+
+测试使用真实loopback HTTP与记录reservation，不是PG账本或供应商模型。新测试最初有自身lambda括号错误，修正后复现缺少withBudget入口的编译失败，日志`target/answer-budget-red.log`。实现后扩展组合33项通过，0失败/错误/跳过，`target/answer-budget-gate-green.log`（2026-12-11 00:55:33），含13个新增预算用例、原回答7项及在预算子类继承执行的7项回归、embedding/reranker共6项。不能把继承重复运行计为额外独立业务场景。
+
+已覆盖generation加两个judge各自reservation、下一次额度不足零HTTP、无效业务仍结算、坏/缺usage及HTTP失败UNKNOWN、预留耗时和门控延迟不重置期限、慢body、撤权前后阶段及结算失败拒绝成功。源码基线为隔离HEAD archive加本单元拥有文件，未带入用户dirty配置。
+
+尚需接可信执行身份、正式Worker request-local装配、真实PG额度与并发/租户日账本、Worker HTTP模型整合和有预算的真实模型单例。embedding与reranker当前仅做HTTP行为回归，本单元没有为它们接入成本账本。
+
+独立复核发现完成的future在门控超期后get(0)仍能成功。新增“先启动且完成HTTP，再让门控延迟至过期”的用例真实红1/1（target/answer-budget-gate-red.log）；修复为门控返回后及get返回后分别复核绝对期限，最终33绿包含此例。慢body用例通过latch保持正文8秒，400ms原期限下实际收到请求、1500ms内失败，并在finally释放，不以迟到坏JSON代替超时证明。
