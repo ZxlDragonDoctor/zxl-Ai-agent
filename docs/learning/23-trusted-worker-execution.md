@@ -1,0 +1,17 @@
+# 第23课：知识Worker的可信执行上下文
+
+这是预算接线的前置单元，尚未接入Worker过滤器、公共知识回答入口或模型计账。旧非模型票据继续可用；不能据此声称知识回答和裁判已按run结算。
+
+`ServiceCallAuthorizer.bindOwnedExecution`只接受当前主体已拥有的run，在同一授权事务中额外检查run.readOwn。V12独立持久化run、actor/session/authenticationVersion及绝对deadline；它与票据原有动作resource正交。deadline先截断到PG微秒，必须在数据库当前时间之后、最多60秒；同run重复绑定只允许相同主体、会话、版本和同一微秒deadline。新的登录会话不能重绑旧执行来延长时间。
+
+独立知识页后续可由受信服务器调用`createIndependentExecution`生成新的UUID和run资源。它不复用conversationId；创建失败会补偿尚未开始的资源。现阶段没有把浏览器runId、traceparent或模型参数转换为执行上下文的入口。
+
+`issueForExecution`引用已存在的上下文，不接收新deadline。原action/resource与请求摘要仍写进单次票据；签票和消费都会复核执行归属与有效期。`consumeDelegation`返回当前actor及可选可信context；旧`consume`也先执行这些校验再只返回actor，不构成绕过。票据自己的expires_at和context.deadline都必须有效，重派票不能延长原执行。
+
+独立审查发现消费事务的拒绝回滚问题：匹配票据先写consumed_at，随后context检查直接抛异常，会连同拒绝审计一起回滚；恢复成员权限后旧票据可能重新有效。新增真实PG红用例复现consumed_at为false，修复将预期动作拒绝、run拒绝及无效context作为显式Validation结果带出事务，再在事务外抛出。拒绝仍消耗已经匹配且有效的单次票据，并保留已有授权Decision审计；SQL、连接或事务提交异常没有被捕获转换为普通拒绝，仍遵循原事务回滚。错误audience/摘要或已消费票据在匹配阶段拒绝，不属于“已匹配票据消费”。
+
+V12由SecurityDatabase既有Flyway location发现，MIGRATE与VALIDATE使用同一迁移集合。部署必须先显式迁移，再更新运行服务；旧JAR对包含新版本的数据库VALIDATE会拒绝，不可把旧服务直接继续视为兼容。
+
+验证：干净HEAD归档加本批源码；新增契约先因consumeDelegation不存在失败（1项），初次错误的PowerShell Maven参数不计作红测试。最终新增契约1项、真实PG10项及授权/并发/MCP协议传输相关回归，共46项通过，0失败/错误/跳过，日志`target/execution-context-denied-final.log`（2026-12-11 01:05:00）。PG验证覆盖真实迁移/VALIDATE、当前run所有权、不同主体、不同登录会话、并发首绑、微秒归一化、拒绝deadline替换、context过期、请求摘要/audience、撤权、重放和旧票据兼容。拒绝回滚修复红用例1项失败见`target/execution-context-denied-red.log`；成员、run和过期context三条恢复路径均验证旧票据仍不可重放。没有调用真实模型，没有浏览器业务验收。
+
+保留边界：context暂按auth_session/tenant级联生命周期保留，没有后台清理、全局容量硬上限或执行完成状态。不能通过清除过期context来推断供应商已停止或释放UNKNOWN预算。生产接线前仍需生命周期与容量策略。下一步由可信客户端/Worker过滤器传递恢复的context，再让生成及每次judge共享同一执行账户并分别结算；embedding与reranker成本仍是独立待补边界。
