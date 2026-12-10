@@ -1,5 +1,19 @@
 # 第十八课实现记录
 
+## 当前阅读入口（2026-12-10核对）
+
+第18课仍在实现中。先阅读本节的最新边界，再看下方按批次保留的历史记录；历史“未验”不覆盖后来取得的证据。
+
+| 功能单元 | 当前证据 | 尚未证明 |
+| --- | --- | --- |
+| 文件问题与来源分离 | [正式实现](18-file-artifact-answer.md)、[真实Docker/HTTP/PG整合](../verification/lesson18/2026-12-07-file-answer-integration.md) | 完整攻击质量矩阵 |
+| 文件问答真实模型 | [qwen-plus正常单例](../verification/lesson18/2026-12-07-file-answer-live.md)：同run终态、F1、277 tokens结算、清理确认及历史/摘录截图 | 独立供应商账单审计、54例/126次评估 |
+| 文件来源评估采集 | [采集器](../../scripts/lesson18-evaluation/README.md)：正式三字段接口、同run授权OUTPUT及真实前240码点校验 | 全量正式eval租户实采、独立观察者和人工复核 |
+| 显式取消 | 下文及[生命周期记录](18-controlled-artifact-checkpoint.md)：真实等待阶段取消、两处清理确认 | 运行中容器取消验收 |
+| 学习入口 | [文件来源知识](18-file-source-graph-guide.md)、[五状态页面验收](../images/lesson18-file-source-graph-2026-12-07/README.md) | 不据工程状态自动标记个人掌握 |
+
+MCP来源仍需补正式知识HTTP worker、统一对话及真实模型的完整链路。确定性SDK/PG夹具不等于供应商模型实验，也不能替代文件/检索/工具等不同来源的实采。完整课程任务继续见[第18课任务](18-prompt-injection-and-runtime-isolation.md)。
+
 ## 2026-12-07：显式取消与清理对账补验
 
 固定`a5933df`的主服务和独立worker真实等待阶段取消已复验：业务CANCELLED、两处PG清理CONFIRMED、OUTPUT0，Python CANCELLED/NONE；旧UNKNOWN逐字段保留且继续占名额。受信fixture仅占准入位，没有把它描述成Docker繁忙。[分层记录](18-controlled-artifact-checkpoint.md) · [截图与旧失败](../images/lesson18-artifacts-2026-12-06/README.md) · [固定结果](../images/lesson18-artifacts-2026-12-06/cleanup-fixed-2026-12-07.json)。
