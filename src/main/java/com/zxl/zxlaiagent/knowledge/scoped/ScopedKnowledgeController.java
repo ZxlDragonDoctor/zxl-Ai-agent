@@ -19,7 +19,7 @@ public final class ScopedKnowledgeController {
  public ScopedKnowledgeController(ScopedKnowledgeFactory factory){this.factory=factory;}
  @RequestMapping(value={"/status","/documents","/documents/{id}","/search","/retrieval","/answers","/memories","/memories/recall","/memories/proposals","/memories/{id}","/memories/{id}/confirm","/memories/{id}/reject"})
  public Object handle(HttpServletRequest request)throws java.io.IOException{
-  ActorRef actor=WorkerAuthenticationFilter.actor(request);String path=request.getRequestURI().substring(WorkerRequestContract.BASE.length()),method=request.getMethod();WorkerRequestContract.action(method,request.getRequestURI());
+  long started=System.nanoTime();ActorRef actor=WorkerAuthenticationFilter.actor(request);String path=request.getRequestURI().substring(WorkerRequestContract.BASE.length()),method=request.getMethod();WorkerRequestContract.action(method,request.getRequestURI());
   if(method.equals("GET")){
    if(path.equals("/status")){var status=factory.knowledge(actor).status();return Map.of("storage",status.get("storage"),"available",true,"scope","authenticated","embeddingMode",status.get("embeddingMode"),"dimensions",status.get("dimensions"));}
    if(path.equals("/documents"))return factory.knowledge(actor).list();
@@ -35,7 +35,7 @@ public final class ScopedKnowledgeController {
   byte[] body=request.getInputStream().readAllBytes();
   if(path.equals("/documents")){var input=parse(body,DocumentInput.class);return factory.knowledge(actor).importDocument(input.documentId(),input.sourceName(),input.content());}
   if(path.equals("/retrieval"))return factory.retrieval(actor).retrieve(parse(body,RetrievalService.Request.class));
-  if(path.equals("/answers")){var input=parse(body,AnswerInput.class);return factory.answer(actor).answer(new AnswerService.Request(input.question(),input.conversationId(),input.mode(),input.budgetMs(),null));}
+  if(path.equals("/answers")){var input=parse(body,AnswerInput.class);var operation=new AnswerService.Request(input.question(),input.conversationId(),input.mode(),input.budgetMs(),null);AnswerService.validate(operation);long deadline=started+Duration.ofMillis(input.budgetMs()).toNanos();WorkerAuthenticationFilter.constrainDeadline(request,deadline);return factory.answer(actor,operation,WorkerAuthenticationFilter.execution(request),started,context->WorkerAuthenticationFilter.bindExecution(request,context,deadline));}
   if(path.equals("/memories/proposals")){var input=parse(body,MemoryInput.class);return factory.memory(actor).propose(input.sessionId(),input.messageId(),input.userText(),input.ttlSeconds());}
   String[] split=path.split("/");String id=split[2];
   if(method.equals("PATCH")){var input=parse(body,CorrectionInput.class);return factory.memory(actor).correct(id,input.version(),input.sessionId(),input.messageId(),input.userText(),input.ttlSeconds());}

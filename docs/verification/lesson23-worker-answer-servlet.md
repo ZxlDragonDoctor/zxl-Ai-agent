@@ -1,0 +1,17 @@
+# 第23课：Worker回答内部HTTP端到端验收
+
+新增WorkerAnswerServletPgTest启动真实嵌入Tomcat、WorkerAuthenticationFilter、ScopedKnowledgeController、ScopedKnowledgeFactory，连接真实专用PG及loopback模型HTTP。MVC配置只提供本测试factory，HttpAnswerModel使用现有包内localTest构造；未放宽生产HTTPS约束，没有测试FormalKnowledgeWorker.main的环境配置启动路径。
+
+请求经真实ScopedKnowledgeClient的固定POST /answers，父context使用exchangeForExecution，旧独立知识路径使用exchange；撤权观察使用相同真实ServiceCallAuthorizer生成一次性票据，再用原始HTTP读取Worker实际错误正文，避免gateway的最终权限拒绝遮蔽wire内容。
+
+新fixture未接线时5项因明确UnsupportedOperationException报错（target/worker-servlet-red.log），接线后父run、独立执行、额度2、成员撤权、父run在Controller返回后撤销5项通过。后补独立run Controller后撤销用例真实红1/1：旧filter未恢复新建execution，仍发布claims。Factory回调Controller.bindExecution后，Servlet6项与direct/既有测试共50项通过，target/worker-servlet-final.log，2026-12-11 13:33:22。精确401/UNAUTHENTICATED、403/RESOURCE_UNAVAILABLE断言及父账户id/accepted_calls/spent/reserved核验后，6项再次通过（target/worker-servlet-exact-errors-green.log，13:43:54）。
+
+后续独立复核发现：父context期限25s而本次AnswerInput期限2s，Controller后延迟到2.5s，旧filter仍在父25s范围内发布答案。parentShorterRequestDeadlineProtectsFinalWire真实红1/1，target/worker-servlet-short-deadline-red.log。修复采用三参bindExecution，在受信request-scope保存较早的本次单调期限，Controller传原started+validated budgetMs；持久父deadline精确不变且有PG断言，不从用户header选择context。该场景已纳入最终组合绿。
+
+所有模型响应为合成固定响应，不是真实供应商调用或账单审计。已观察完整usage时即使后续撤权，PG调用仍SETTLED；撤权不会退还已发生的模型成本。源码/配置/凭据和运行日志均不包含在本记录中。
+
+Demo亦不绕行：Controller对所有合法answers调用constrainDeadline，execution可保持null，不创建run或账户；factory先校验已有context、min期限，并让demo source/publish保留run.readOwn。父context过期、父run撤销先分别真实红；无context demo最终wire首次1s用例因慢环境先得503，改5s期限/5.5s延迟后稳定复现旧200（target/worker-demo-wire-red.log），修复后504且无claims、账户0、context0、模型HTTP0。
+
+以HEAD 8f11268 archive加target/worker-servlet-v2-overlays.json所列8份明确覆盖验证，未带入用户dirty配置。target/worker-servlet-demo-final.log于2026-12-11 23:02:54记录54项、0失败/错误/跳过、BUILD SUCCESS。5份Surefire XML：Servlet8、direct PG预算11、既有ScopedKnowledgePg8、HttpAnswerModel7、budget20（budget含7项继承重复回归）。核对发现ScopedKnowledgeClient又新增重载，首次通过快照与当前8源码未全部一致，因此同步重载后另行冻结重验，不把旧通过记录冒充当前版本验收。测试没有真实供应商调用；FormalKnowledgeWorker.main环境配置、并发额度、独立账单审计仍不由本组证明。
+
+同步最新client重载后的冻结全组于2026-12-11 23:09:51再次54项通过，零失败/错误/跳过、BUILD SUCCESS（target/worker-servlet-frozen-final.log）。已再次核对5份XML计数，以及全部8份当前源码与该测试快照SHA256一致；摘要清单为target/worker-servlet-v2-source-sha256.json。本轮没有修改源码来掩盖hash差异，仅补齐依赖后重跑。
