@@ -61,12 +61,15 @@ class FormalSession:
             expected='text/event-stream' if stream else 'text/plain' if text else 'application/json'
             if response.getheader('Content-Type','').split(';')[0].strip().lower()!=expected: raise ValueError('response media type')
             content=bytearray()
-            while True:
+            # read1() closes the response as soon as fixed-length bytes are consumed
+            # on newer Python versions. Do not touch the released socket afterward.
+            while not response.isclosed():
                 sockets[0].settimeout(remaining())
                 part=response.read1(min(16384,limit-len(content)+1)); remaining()
                 if not part: break
                 if len(content)+len(part)>limit: raise ValueError('response byte limit')
                 content.extend(part)
+            if response.length not in (None, 0): raise ValueError('incomplete response body')
             for key,value in response.getheaders():
                 if key.lower()=='set-cookie':
                     cookie=SimpleCookie(); cookie.load(value)

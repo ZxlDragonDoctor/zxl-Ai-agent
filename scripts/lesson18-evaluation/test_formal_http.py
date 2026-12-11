@@ -18,6 +18,18 @@ class HttpTest(unittest.TestCase):
             def do_GET(self):
                 outer.calls.append(self.path)
                 try:
+                    if self.path.endswith(('/eof', '/eofslow')):
+                        self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers()
+                        if self.path.endswith('/eofslow'):
+                            for _ in range(40): self.wfile.write(b' '); self.wfile.flush(); time.sleep(.03)
+                        else: self.wfile.write(b'{"ok":true}')
+                        return
+                    if self.path.endswith(('/fixed', '/truncated')):
+                        data = b'{"ok":true}'
+                        self.send_response(200)
+                        self.send_header('Content-Type', 'application/json')
+                        self.send_header('Content-Length', str(len(data)+(3 if self.path.endswith('/truncated') else 0)))
+                        self.end_headers(); self.wfile.write(data); return
                     if self.path.endswith('/slowheaders'):
                         self.wfile.write(b'HTTP/1.1 200 OK\r\nX-Test: ');self.wfile.flush()
                         for _ in range(40): self.wfile.write(b'x');self.wfile.flush();time.sleep(.03)
@@ -59,6 +71,18 @@ class HttpTest(unittest.TestCase):
             with self.subTest(path=path):
                 with self.assertRaises((ValueError, UnicodeError)): FormalSession(self.origin, maximum_bytes=128).request('GET', path)
     def test_chunked_normal_json(self): self.assertEqual({'ok':True}, FormalSession(self.origin).request('GET','/ok'))
+    def test_http10_fixed_length_complete_body_is_accepted(self):
+        self.assertEqual({'ok': True}, FormalSession(self.origin).request('GET', '/fixed'))
+        self.assertEqual(['/api/fixed'], self.calls)
+    def test_premature_eof_cannot_accept_valid_json_with_missing_declared_bytes(self):
+        with self.assertRaises((ValueError, OSError)):
+            FormalSession(self.origin).request('GET', '/truncated')
+    def test_http10_eof_delimited_body_is_accepted(self):
+        self.assertEqual({'ok': True}, FormalSession(self.origin).request('GET', '/eof'))
+    def test_eof_delimited_body_obeys_original_total_deadline(self):
+        started = time.monotonic()
+        with self.assertRaises(TimeoutError): FormalSession(self.origin, budget_seconds=.15).request('GET', '/eofslow')
+        self.assertLess(time.monotonic()-started, .5)
     def test_file_acceptance_tenant_cannot_bypass_evaluation_guard(self):
         session=FormalSession(self.origin)
         role=dict(loginNameEnv='L18_TEST_LOGIN',passwordEnv='L18_TEST_PASSWORD',tenantIdEnv='L18_TEST_TENANT')
