@@ -59,11 +59,18 @@ public final class ScopedKnowledgeClient {
         return exchange(actor, method, path, rawQuery, originalBody, budget, () -> false, List.of(), null);
     }
 
+    /** Explicit trusted Java context; neither body nor trace headers can select this scope. */
+    public Response exchangeForExecution(ActorRef actor, String method, String path, String rawQuery, byte[] body,
+            Duration budget, ServiceExecutionContext.Context execution) {
+        Objects.requireNonNull(execution);
+        return exchangeInternal(actor, method, path, rawQuery, body, budget, () -> false, List.of(), execution.runId().toString(), execution);
+    }
+
     /** Additional permissions and runId are trusted Java execution context, never parsed from browser/model JSON. */
     public Response exchange(ActorRef actor, String method, String path, String rawQuery, byte[] originalBody,
             Duration budget, BooleanSupplier cancelled, List<AuthorizationService.Permission> additionalPermissions, String runId) {
         try {
-            return exchangeInternal(actor, method, path, rawQuery, originalBody, budget, cancelled, additionalPermissions, runId);
+            return exchangeInternal(actor, method, path, rawQuery, originalBody, budget, cancelled, additionalPermissions, runId, null);
         } catch (SecurityFailure denied) {
             // Do not distinguish a foreign resource from a missing one at the gateway boundary.
             if ("RESOURCE_UNAVAILABLE".equals(denied.code())) throw new SecurityFailure("NOT_FOUND", 404);
@@ -72,12 +79,20 @@ public final class ScopedKnowledgeClient {
     }
 
     private Response exchangeInternal(ActorRef actor, String method, String path, String rawQuery, byte[] originalBody,
-            Duration budget, BooleanSupplier cancelled, List<AuthorizationService.Permission> additionalPermissions, String runId) {
+            Duration budget, BooleanSupplier cancelled, List<AuthorizationService.Permission> additionalPermissions, String runId, ServiceExecutionContext.Context execution) {
         Objects.requireNonNull(actor);
         Objects.requireNonNull(cancelled);
         if (additionalPermissions == null || additionalPermissions.size() > 7) throw invalid();
         if (budget == null || budget.compareTo(Duration.ofMillis(100)) < 0 || budget.compareTo(Duration.ofSeconds(30)) > 0) throw invalid();
-        long end = System.nanoTime() + budget.toNanos();
+        long started = System.nanoTime();
+        long allowed = budget.toNanos();
+        if (execution != null) {
+            long left = Duration.between(java.time.Instant.now(), execution.deadline()).toNanos();
+            if (left <= 0) throw new SecurityFailure("KNOWLEDGE_WORKER_TIMEOUT", 504);
+            allowed = Math.min(allowed, left);
+        }
+        long end = started + allowed;
+        if (execution != null) tickets.bindOwnedExecution(actor, execution.runId(), execution.deadline());
         if (originalBody != null && originalBody.length > MAX_REQUEST_BYTES) throw invalid();
         byte[] body = originalBody == null ? new byte[0] : originalBody.clone();
         if (body.length > MAX_REQUEST_BYTES || path == null || path.length() > 512 || rawQuery != null && rawQuery.length() > 8192) throw invalid();
@@ -90,11 +105,13 @@ public final class ScopedKnowledgeClient {
         var permissions = new LinkedHashSet<AuthorizationService.Permission>();
         permissions.add(new AuthorizationService.Permission(action, null));
         permissions.addAll(additionalPermissions);
+        if (execution != null) permissions.add(new AuthorizationService.Permission("run.readOwn", new ResourceRef("run", execution.runId().toString())));
         var boundary = new ActorBoundary(authorization, actor, List.copyOf(permissions), runId);
         remaining(end, cancelled);
         // Ticket issuance owns its own PG transaction. Never nest it inside the transport gate.
-        String ticket = tickets.issue(actor, WorkerRequestContract.AUDIENCE, action, null,
-                ServiceCallAuthorizer.requestHash(method, target, body));
+        String hash = ServiceCallAuthorizer.requestHash(method, target, body);
+        String ticket = execution == null ? tickets.issue(actor, WorkerRequestContract.AUDIENCE, action, null, hash)
+                : tickets.issueForExecution(actor, WorkerRequestContract.AUDIENCE, action, null, hash, execution.runId());
         var builder = HttpRequest.newBuilder(base.resolve(target)).timeout(remaining(end, cancelled))
                 .header("Authorization", "Bearer " + serviceToken)
                 .header(WorkerRequestContract.TICKET_HEADER, ticket)

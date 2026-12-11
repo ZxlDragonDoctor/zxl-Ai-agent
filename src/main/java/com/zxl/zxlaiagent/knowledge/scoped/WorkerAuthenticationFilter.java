@@ -13,6 +13,9 @@ import java.util.*;
 public final class WorkerAuthenticationFilter implements Filter {
  private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(WorkerAuthenticationFilter.class);
  public static final String ACTOR_ATTRIBUTE=WorkerAuthenticationFilter.class.getName()+".actor";
+ public static final String EXECUTION_ATTRIBUTE=WorkerAuthenticationFilter.class.getName()+".execution";
+ public static ServiceExecutionContext.Context execution(HttpServletRequest r){Object value=r.getAttribute(EXECUTION_ATTRIBUTE);return value instanceof ServiceExecutionContext.Context c?c:null;}
+ private static void checkDeadline(ServiceExecutionContext.Context context){if(context!=null&&!context.deadline().isAfter(java.time.Instant.now()))throw new SecurityFailure("KNOWLEDGE_WORKER_TIMEOUT",504);}
  private final ServiceCallAuthorizer tickets;private final AuthorizationService authorization;private final byte[] bearer;
  public WorkerAuthenticationFilter(ServiceCallAuthorizer tickets,AuthorizationService authorization,String token){if(token==null||!token.matches("[A-Za-z0-9_-]{43,256}")||token.chars().distinct().count()<12)throw new IllegalArgumentException("Explicit high-entropy LESSON17_INTERNAL_SERVICE_TOKEN required");this.tickets=tickets;this.authorization=authorization;this.bearer=("Bearer "+token).getBytes(StandardCharsets.UTF_8);}
  public static ActorRef actor(HttpServletRequest request){Object ref=request.getAttribute(ACTOR_ATTRIBUTE);if(!(ref instanceof ActorRef actor))throw new SecurityFailure("INVALID_SERVICE_TICKET",401);return actor;}
@@ -24,9 +27,11 @@ public final class WorkerAuthenticationFilter implements Filter {
    byte[] body=request.getInputStream().readNBytes(2*1024*1024+1);if(body.length>2*1024*1024)throw new IllegalArgumentException("Body limit exceeded");
    String path=request.getRequestURI();String action=WorkerRequestContract.action(request.getMethod(),path);
    var ticketHeaders=Collections.list(request.getHeaders(WorkerRequestContract.TICKET_HEADER));if(ticketHeaders.size()!=1)throw new SecurityFailure("INVALID_SERVICE_TICKET",401);
-   ActorRef actor=tickets.consume(ticketHeaders.get(0),WorkerRequestContract.AUDIENCE,action,WorkerRequestContract.hash(request.getMethod(),path,request.getQueryString(),body));
+   var delegation=tickets.consumeDelegation(ticketHeaders.get(0),WorkerRequestContract.AUDIENCE,action,WorkerRequestContract.hash(request.getMethod(),path,request.getQueryString(),body));
+   ActorRef actor=delegation.actor();var execution=delegation.execution();checkDeadline(execution);
    var wrapped=new HttpServletRequestWrapper(request){@Override public ServletInputStream getInputStream(){var in=new ByteArrayInputStream(body);return new ServletInputStream(){public int read(){return in.read();}public boolean isFinished(){return in.available()==0;}public boolean isReady(){return true;}public void setReadListener(ReadListener listener){throw new UnsupportedOperationException();}};}@Override public BufferedReader getReader(){return new BufferedReader(new InputStreamReader(getInputStream(),StandardCharsets.UTF_8));}};
    wrapped.setAttribute(ACTOR_ATTRIBUTE,actor);
+   wrapped.removeAttribute(EXECUTION_ATTRIBUTE);if(execution!=null)wrapped.setAttribute(EXECUTION_ATTRIBUTE,execution);
    var bytes=new ByteArrayOutputStream();var overflow=new boolean[1];
    var buffered=new HttpServletResponseWrapper(response){
     private final ServletOutputStream stream=new ServletOutputStream(){
@@ -47,14 +52,15 @@ public final class WorkerAuthenticationFilter implements Filter {
    boolean failed = true;
    try {
    try (var ignored = KnowledgeTrace.open(child)) {
-   chain.doFilter(wrapped,buffered);
+   checkDeadline(execution);chain.doFilter(wrapped,buffered);
    buffered.flushBuffer();
    if (child != null) LOG.info("Knowledge worker span traceparent={} parent={} status={}", child, parent, buffered.getStatus());
    }catch(IOException failure){if(!overflow[0])throw failure;}
    if(overflow[0]){error(response,502,"WORKER_RESPONSE_TOO_LARGE");return;}
    // Admit the complete, bounded result under authority; never hold a PG lock during socket I/O.
    // Revocation after this admission cannot recall bytes whose network send has already begun.
-   byte[] admitted=authorization.gate(actor,action,null,Phase.RESULT_PUBLISH,null,bytes::toByteArray);
+   var permissions=new ArrayList<AuthorizationService.Permission>();permissions.add(new AuthorizationService.Permission(action,null));if(execution!=null)permissions.add(new AuthorizationService.Permission("run.readOwn",new ResourceRef("run",execution.runId().toString())));
+   byte[] admitted=authorization.gateAll(actor,permissions,Phase.RESULT_PUBLISH,execution==null?null:execution.runId().toString(),()->{checkDeadline(execution);return bytes.toByteArray();});
    response.getOutputStream().write(admitted);response.getOutputStream().flush();
    failed = response.getStatus() >= 400;
    } finally {

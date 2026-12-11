@@ -1,0 +1,13 @@
+# 第23课：可信执行上下文的Worker传递
+
+新增`ScopedKnowledgeClient.exchangeForExecution`，仅受信Java调用显式传入已绑定的Context。入口把本次预算与原绝对deadline取较小值，一次转为monotonic截止；归属复核、签票和等待共同消耗它。不注册任意run的所有权。票据只引用持久run，HTTP只传opaque票据，不传明文run/deadline。旧exchange仍签发无执行上下文的旧票据。
+
+`WorkerAuthenticationFilter`通过consumeDelegation恢复actor与可选Context，清除请求上原有的同名attribute后写入可信值。execution(request)对旧票据返回null；traceparent只用于观测，不产生身份。入口和发布前检查截止，发布时通过同一gateAll检查原action及run.readOwn。客户端transport/result的ActorBoundary也明确加入run.readOwn；runId本身只是审计标签，不能替代权限列表。
+
+当前提供传递能力，尚未自动为知识页创建独立执行，也没有装配Answer/Judge预算。后续正式控制器必须从服务器上下文创建或恢复执行，不能接受浏览器JSON/trace决定预算账户。已发送的字节不可撤回，读取/发布不是网络原子事务。
+
+新增测试最初因缺exchangeForExecution和filter accessor编译失败（target/worker-transport-red.log）。初始3项新增场景及继承回归组合33项通过，随后补真实慢体证明原2秒context限制较长5秒请求预算，并补run撤销场景。父审查发现原实现发布只检查knowledge.read时，真实PG测试预期拒绝却得到200（target/worker-transport-run-red.log，1项失败）；修复加入run.readOwn后正确按既有策略403拒绝，测试起初误预期404已据实际策略更正。
+
+隔离基线为git archive 0d2376c加manifest target/worker-transport-files.txt列出的V12/底层安全依赖与本单元文件。只使用专用15497/lesson18_artifacts或严格GitHub CI测试库；没有供应商模型、浏览器业务或正式Worker预算装配验收。
+
+最终target/worker-transport-accepted.log：35项、0失败/错误/跳过，BUILD SUCCESS（2026-12-11 13:12:45）。四份Surefire XML总数已核实，本单元两个源码及测试与快照摘要一致。Transport类13项包含5个新场景与继承的8项；Authentication类13项也含同一基类8项重复运行，不能把35当作35个独立新场景。覆盖filter真实PG恢复/旧票据、实际loopback ticket恢复、过期零下游、原截止慢体、工作中run撤销与客户端/过滤器最终拒绝；既有请求摘要/身份字段/重放/撤权回归一并运行。
