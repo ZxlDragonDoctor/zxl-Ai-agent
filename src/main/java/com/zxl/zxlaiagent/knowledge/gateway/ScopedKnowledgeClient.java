@@ -147,7 +147,9 @@ public final class ScopedKnowledgeClient {
             remaining(end, cancelled);
             if (response.statusCode() >= 300 && response.statusCode() < 400) throw new SecurityFailure("KNOWLEDGE_WORKER_REDIRECT_REJECTED", 502);
             HttpResponse<byte[]> completed = response;
-            return boundary.start(Phase.RESULT_PUBLISH, () -> { remaining(end, cancelled); return new Response(completed.statusCode(), completed.body()); });
+            Response admitted = boundary.start(Phase.RESULT_PUBLISH, () -> { remaining(end, cancelled); return new Response(completed.statusCode(), completed.body()); });
+            remaining(end, cancelled);
+            return admitted;
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new SecurityFailure("KNOWLEDGE_CANCELLED", 503);

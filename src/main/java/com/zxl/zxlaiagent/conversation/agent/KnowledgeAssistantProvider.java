@@ -103,12 +103,16 @@ public final class KnowledgeAssistantProvider implements ConversationAgentProvid
                     String status = result.path("status").asText();
                     if (!Set.of("ANSWERED", "PARTIAL", "NEEDS_CLARIFICATION", "INSUFFICIENT_EVIDENCE", "SERVICE_FAILURE").contains(status)
                             || !result.path("claims").isArray() || !result.path("evidence").isArray()) throw new IllegalStateException("Invalid knowledge answer contract");
+                    checkKnowledgePublication();
                     emitExecutionEvent(AgentExecutionEvent.of("KNOWLEDGE_RESULT", getCurrentStep(), responseBody, "completed"));
                     if ("SERVICE_FAILURE".equals(status)) throw new IllegalStateException("Knowledge service did not complete; this is not a no-evidence answer");
                     String answer = result.path("answer").asText();
                     if (answer.isBlank()) answer = status + " · " + result.path("reason").asText() + "\n" + result.path("missingInformation").toString();
+                    checkKnowledgePublication();
                     getMessageList().add(new AssistantMessage(answer));
+                    checkKnowledgePublication();
                     emitExecutionEvent(AgentExecutionEvent.of("ANSWER_DELTA", getCurrentStep(), answer, "running"));
+                    checkKnowledgePublication();
                     finishRun(AgentEndReason.ANSWER_READY);
                     return answer;
                 } catch (InterruptedException interrupted) {
@@ -117,6 +121,13 @@ public final class KnowledgeAssistantProvider implements ConversationAgentProvid
                 catch (SecurityFailure denied) { throw denied; }
                 catch (Exception failure) { throw new IllegalStateException("Knowledge worker failed; retry after checking the worker", failure); }
                 finally { if (pending != null && !pending.isDone()) pending.cancel(true); }
+            }
+            private void checkKnowledgePublication() {
+                if (actor == null) return; // Disclosed local demo retains its original transport policy.
+                if (isStreamClosed() || Thread.currentThread().isInterrupted())
+                    throw new CancellationException("Knowledge output cancelled");
+                if (deadlineNanos - nanoTime.getAsLong() <= 0)
+                    throw new IllegalStateException("KNOWLEDGE_RUN_DEADLINE");
             }
         };
         agent.setName("EnterpriseKnowledge");

@@ -10,6 +10,11 @@ import java.util.function.BooleanSupplier;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 class KnowledgeParentExecutionTest {
+ @Test void expiredResponseCannotPublishKnowledgeOrAnswerEvents(){
+  var time=new AtomicLong();var client=mock(ScopedKnowledgeClient.class);var provider=new KnowledgeAssistantProvider(URI.create("http://127.0.0.1:18132/answers"),"real",Clock.systemUTC(),time::get);provider.setScopedKnowledgeClient(client);var agent=provider.create(actor,AgentRunOptions.NONE);agent.setRunId(UUID.randomUUID().toString());agent.setConversationId(UUID.randomUUID().toString());var events=new java.util.concurrent.CopyOnWriteArrayList<com.zxl.zxlaiagent.agent.model.AgentExecutionEvent>();agent.setEventObserver(events::add);
+  when(client.exchangeForExecution(any(),any(),any(),isNull(),any(),any(),any(),any(),any())).thenAnswer(call->{time.set(Duration.ofSeconds(31).toNanos());return new ScopedKnowledgeClient.Response(200,"{\"status\":\"ANSWERED\",\"answer\":\"expired secret\",\"claims\":[],\"evidence\":[]}".getBytes());});
+  agent.run("Alpha");assertTrue(agent.getEndReason().isFailure());assertTrue(events.stream().noneMatch(e->java.util.Set.of("KNOWLEDGE_RESULT","ANSWER_DELTA").contains(e.type())));
+ }
  final ActorRef actor=new ActorRef("subject","tenant","session",1);
  @Test void parentScopeKeepsCreationDeadlineCancellationAndPermissions()throws Exception {
   var time=new AtomicLong();var clock=Clock.fixed(Instant.now(),ZoneOffset.UTC);var client=mock(ScopedKnowledgeClient.class);

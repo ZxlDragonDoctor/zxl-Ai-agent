@@ -1,0 +1,13 @@
+# 第23课：父知识执行最终发布期限
+
+修复两个不同层次的接收/公开边界：ScopedKnowledgeClient的RESULT_PUBLISH gate内已检查期限，但原先gate返回后直接返回结果；若supplier已经获得响应而权限事务提交拖过截止或发生取消，旧代码仍返回成功。现在gate返回后再次执行原remaining检查，不能重新获得等待窗口。
+
+KnowledgeAssistantProvider原先只在step请求前计算创建时剩余期限，返回JSON解析后没有再次检查。现在公开KNOWLEDGE_RESULT、写入assistant消息、公开ANSWER_DELTA及完成前都检查同一创建期限和实时停止信号，解析及事件处理耗时也消耗原期限。不改变持久化父context，不新增权限，不重起30秒。已经公开的字节无法撤回，不能据此宣称网络发送与PG事务原子。
+
+TDD：隔离git archive基线162e1f0c0dd6b42d1ca8074b094eb258f6ef647e加owned测试，target/knowledge-publication-red.log真实6项/3失败：真实loopback结果在gate提交后超期/取消仍返回、Provider的过期响应仍成功。gate是明确可控记录授权替身，不冒充真实PG锁竞争复现。新Provider测试使用包级可控时钟，不等待30秒。
+
+最终target/knowledge-publication-final.log：20项组合全部通过，0失败、0错误、0跳过，BUILD SUCCESS（2026-12-11 23:26:08）。六份Surefire XML包含Provider契约4、旧Provider3、父run真实Worker/PG2、client契约2、client真实PG7及新发布期限2项。四个owned Java文件与测试快照逐一SHA一致。
+
+新客户端用例真实发送一条loopback响应，模拟授权gate在supplier完成后延迟3.5秒（请求预算3秒）或置取消标志，断言不能返回结果；最终加强为延迟从supplier完成后起算，避免HttpClient首次初始化影响时窗。Provider可控时钟用例确认迟到响应不能公开KNOWLEDGE_RESULT/ANSWER_DELTA或正常完成。现有PG回归继续验证父run同账户、撤会话权限零模型、等待期间撤权/取消、有界响应与票据/权限合同。
+
+未启动验收长栈或供应商调用；新延迟gate本身是明确模拟，不是实际PG提交阻塞实验。浏览器/主PreparedStream SSE整链不在此单元范围。
