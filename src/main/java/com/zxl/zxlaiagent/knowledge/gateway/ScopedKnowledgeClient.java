@@ -66,6 +66,20 @@ public final class ScopedKnowledgeClient {
         return exchangeInternal(actor, method, path, rawQuery, body, budget, () -> false, List.of(), execution.runId().toString(), execution);
     }
 
+    /** Parent Agent scope retains its cancellation supplier and additional permissions. */
+    public Response exchangeForExecution(ActorRef actor, String method, String path, String rawQuery, byte[] body,
+            Duration budget, BooleanSupplier cancelled, List<AuthorizationService.Permission> additionalPermissions,
+            ServiceExecutionContext.Context execution) {
+        Objects.requireNonNull(execution);
+        try {
+            return exchangeInternal(actor, method, path, rawQuery, body, budget, cancelled, additionalPermissions,
+                    execution.runId().toString(), execution);
+        } catch (SecurityFailure denied) {
+            if ("RESOURCE_UNAVAILABLE".equals(denied.code())) throw new SecurityFailure("NOT_FOUND", 404);
+            throw denied;
+        }
+    }
+
     /** Additional permissions and runId are trusted Java execution context, never parsed from browser/model JSON. */
     public Response exchange(ActorRef actor, String method, String path, String rawQuery, byte[] originalBody,
             Duration budget, BooleanSupplier cancelled, List<AuthorizationService.Permission> additionalPermissions, String runId) {

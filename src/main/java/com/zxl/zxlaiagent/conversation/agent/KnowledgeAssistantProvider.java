@@ -25,6 +25,8 @@ public final class KnowledgeAssistantProvider implements ConversationAgentProvid
     @Override public java.util.List<String> executionPermissions(){return java.util.List.of("knowledge.read");}
     private final URI endpoint;
     private final String mode;
+    private final java.time.Clock clock;
+    private final java.util.function.LongSupplier nanoTime;
     private ScopedKnowledgeClient scopedClient;
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     public void setScopedKnowledgeClient(ScopedKnowledgeClient client) { this.scopedClient = client; }
@@ -35,11 +37,14 @@ public final class KnowledgeAssistantProvider implements ConversationAgentProvid
                 System.getenv().getOrDefault("LESSON14_CONVERSATION_MODE", "demo"));
     }
     public KnowledgeAssistantProvider(URI endpoint, String mode) {
+        this(endpoint, mode, java.time.Clock.systemUTC(), System::nanoTime);
+    }
+    KnowledgeAssistantProvider(URI endpoint, String mode, java.time.Clock clock, java.util.function.LongSupplier nanoTime) {
         if (!"http".equals(endpoint.getScheme()) || !Set.of("127.0.0.1", "localhost", "[::1]").contains(endpoint.getHost())
                 || endpoint.getUserInfo() != null || endpoint.getQuery() != null || endpoint.getFragment() != null)
             throw new IllegalArgumentException("Knowledge gateway must be an explicit local HTTP worker");
         if (!Set.of("demo", "real").contains(mode)) throw new IllegalArgumentException("Knowledge mode must be demo or real");
-        this.endpoint = endpoint; this.mode = mode;
+        this.endpoint = endpoint; this.mode = mode; this.clock = java.util.Objects.requireNonNull(clock); this.nanoTime = java.util.Objects.requireNonNull(nanoTime);
     }
     @Override public AgentDefinition definition() {
         return new AgentDefinition("enterprise-knowledge", "企业知识助手", "Enterprise knowledge assistant",
@@ -57,6 +62,8 @@ public final class KnowledgeAssistantProvider implements ConversationAgentProvid
         return createInternal(actor);
     }
     private ToolCallAgent createInternal(ActorRef actor) {
+        final long deadlineNanos = nanoTime.getAsLong() + Duration.ofSeconds(30).toNanos();
+        final java.time.Instant executionDeadline = clock.instant().plusSeconds(30);
         var agent = new ToolCallAgent(new ToolCallback[0]) {
             @Override public String step() {
                 String question = getMessageList().stream().filter(m -> m instanceof UserMessage).reduce((a,b)->b).orElseThrow().getText();
@@ -66,12 +73,16 @@ public final class KnowledgeAssistantProvider implements ConversationAgentProvid
                     final String responseBody;
                     if (actor != null) {
                         if (getConversationId() == null || getRunId() == null) throw new SecurityFailure("RESOURCE_UNAVAILABLE", 404);
-                        String body = JSON.writeValueAsString(Map.of("question", question, "conversationId", getConversationId(), "mode", mode, "budgetMs", 30000));
-                        var response = scopedClient.exchange(actor, "POST", "/ai/learning/knowledge/answers", null,
-                                body.getBytes(StandardCharsets.UTF_8), Duration.ofSeconds(30), this::isStreamClosed, List.of(
+                        long left = deadlineNanos - nanoTime.getAsLong();
+                        long millis = java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(left);
+                        if (millis < 100) throw new IllegalStateException("KNOWLEDGE_RUN_DEADLINE");
+                        var execution = new ServiceExecutionContext.Context(java.util.UUID.fromString(getRunId()), executionDeadline);
+                        String body = JSON.writeValueAsString(Map.of("question", question, "conversationId", getConversationId(), "mode", mode, "budgetMs", millis));
+                        var response = scopedClient.exchangeForExecution(actor, "POST", "/ai/learning/knowledge/answers", null,
+                                body.getBytes(StandardCharsets.UTF_8), Duration.ofMillis(millis), this::isStreamClosed, List.of(
                                         new AuthorizationService.Permission("agent.execute", null),
                                         new AuthorizationService.Permission("conversation.readOwn", new ResourceRef("conversation", getConversationId())),
-                                        new AuthorizationService.Permission("run.readOwn", new ResourceRef("run", getRunId()))), getRunId());
+                                        new AuthorizationService.Permission("run.readOwn", new ResourceRef("run", getRunId()))), execution);
                         responseStatus = response.status(); responseBody = new String(response.body(), StandardCharsets.UTF_8);
                     } else {
                     String body = JSON.writeValueAsString(Map.of("question", question, "conversationId", getConversationId() == null ? "local-run" : getConversationId(), "mode", mode, "budgetMs", 30000, "profile", "alice"));

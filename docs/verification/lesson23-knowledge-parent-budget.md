@@ -1,0 +1,17 @@
+# 第23课：统一知识Agent复用父执行预算
+
+`KnowledgeAssistantProvider`的authenticated路径改为显式`exchangeForExecution`。生成与裁判由Worker使用父run账户，不再因为普通chat请求没有execution票据而另建独立账户。公共请求仍只有question/conversationId/mode/budgetMs，不加入run、tenant或deadline。
+
+BaseAgent目前没有统一的run期限或remaining接口。此单元只为每次新建的知识Agent在provider创建时固定30秒单调期限及墙钟deadline；等待准备与上下文处理会消耗它。step按剩余时间向下取整毫秒，少于100ms直接拒绝，不重新开始30秒，也不把不足预算补成100ms。SSE输出连接的300秒超时不是知识执行期限。其它Agent的期限机制不由本单元改写。
+
+客户端新增保留BooleanSupplier取消及追加权限的execution重载，原简单execution和旧exchange保持兼容。Provider保留agent.execute、conversation.readOwn和run.readOwn；run归属由客户端及票据/Worker重新验证，不能靠任意runId登记所有权。取消supplier实时读取Agent的停止标志，不能用默认false的新入口丢掉取消。
+
+测试先因缺包级时钟构造与新client重载编译失败（target/parent-knowledge-red.log）。包级Clock/LongSupplier仅用于确定性时钟测试，没有新增公共运行时期限参数。正式HTTPS模型生产限制未改变。
+
+最终target/parent-knowledge-final.log：10项组合测试通过，0失败、0错误、0跳过，BUILD SUCCESS（2026-12-11 23:08:37）。四份Surefire XML包含新契约3项、旧Provider3项、真实PG/Worker整合2项、旧client契约2项，未继承重复执行。
+
+新契约验证创建后等待5秒只剩25秒、固定原deadline、四字段DTO、全部追加权限，以及运行中取消supplier从false变true；余量99ms不会调用客户端。整合复用真实Tomcat、正式filter/controller/factory、PG、受控模型HTTP：通过真实Provider.run执行生成及两个judge，父账户accepted_calls=3、spent_tokens=15、reserved_tokens=0，只有一个父run上下文和账户，一张带execution_run_id的票据已消费。撤销conversation归属时零模型请求、零预算账户，Provider不成功完成。
+
+测试快照只采用git archive基线1b64279799f4396c8c14714cc4421ca94ba2b5a5及target/parent-knowledge-manifest.json明确列出的11文件（本单元2生产/2测试、预算装配4生产、filter、2个既有Worker测试fixture）。已逐一核对11文件与当前工作区摘要相同，未带入工作区应用配置或其它未完成前端功能。依赖的预算装配/filter当时尚未提交，父集成时需再次核实同版源码。
+
+这些是Provider.run至真实Worker servlet的整合，模型仍为固定loopback fixture。没有供应商模型、浏览器或主服务PreparedStream/SSE整链主张，也不意味着所有Agent都有统一30秒run期限。主服务/Worker的预算政策仍须部署一致，不能通过更换策略绕过父账户。
