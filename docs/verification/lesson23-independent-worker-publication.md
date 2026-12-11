@@ -1,0 +1,23 @@
+# 第23课：独立知识执行的最终发布范围
+
+独立知识回答在进入filter时没有父执行。服务器随后创建的执行也必须进入最终发布门，否则filter只检查knowledge.read，无法兜底该run的归属或原deadline。本单元提供服务器专用`WorkerAuthenticationFilter.bindExecution(request,context)`，由后续控制器在可信factory创建/核实context后、预算初始化前调用。
+
+filter创建私有TrustedRequest与RequestScope，捕获原actor和authorizer。execution(request)沿Servlet包装链寻找该私有类型，原请求attributes、headers和JSON均不能创建holder。旧EXECUTION_ATTRIBUTE继续作为兼容镜像，但不作为恢复依据；即使下游篡改attribute也不能替换真正scope。
+
+无原执行时，binder在PG发布门外通过bindOwnedExecution复核当前actor的run归属、持久deadline及会话约束，再首次登记scope。已有执行只允许完全等值登记，不能换run或延长期限；deadline到期拒绝。scope首写同步不跨锁等待PG，最终filter使用最新scope构造同一gateAll的knowledge动作与run.readOwn，并在gate中复核原deadline。网络输出仍在PG门外；已发送字节不能撤回。
+
+本单元不接受公共runId/deadline，不创建预算账户，不调用模型，也没有替代AnswerService自身最终授权/期限检查。服务器调用binder必须在可能派发模型之前完成，不能靠finally才登记执行。
+
+测试先复现缺bindExecution API的编译失败（target/worker-independent-red.log）。新增5场景覆盖独立run在工作中归属撤销后拒绝发布、独立deadline到期拒绝发布、原票据执行不可替换/延长、伪attribute或未经过滤器请求不能造holder、跨actor执行不能登记。使用真实PG与Servlet模拟请求，不是浏览器或供应商验收。
+
+最终target/worker-independent-green.log共39项通过、0失败/错误/跳过，BUILD SUCCESS（2026-12-11 13:32:01）。三份Surefire XML已核对；每个类13项均含同一ScopedKnowledgePgTest的8项继承回归，不能将39计作39个独立新场景。隔离工作副本沿用worker-transport-clean已记录的HEAD/依赖overlay；本轮只覆盖当前filter和新测试，二者SHA与已执行快照一致。独立PG15497测试库及显式CI库限制保持。
+
+## 较短请求期限不能被父执行窗口覆盖
+
+父执行context可能还剩25秒，但本次知识请求只允许2秒。控制器必须以请求原started计算本次绝对monotonic截止，调用新增三参`bindExecution(request,context,localDeadlineNanos)`；不能在callback时重新起算。RequestScope保存较早publicationDeadline，重复登记包括旧两参兼容调用都只允许缩短，不改变持久父context。filter最终gate内和gate返回后、socket写入前均检查context墙钟期限及本次单调期限。门控前已完成业务不等于仍允许迟到发送。
+
+真实scope复现先用25秒父context及200ms局部期限，业务300ms后返回，原filter仍200（target/worker-scope-short-red.log，1项失败）；修复后改用三参登记，并再次调用旧两参确保无法延长已缩短scope。正式Controller/Servlet的2秒与2.5秒复现由预算装配单元另行验收；此模块不替代供应商计费证据。
+
+没有模型执行的demo请求也需要相同的本次发布期限。服务器专用`constrainDeadline(request,localDeadlineNanos)`只缩短holder的单调期限，不创建context、run或预算；`bindExecution`仍不接受null。控制器在合法answers请求解析和budget校验后设置原started对应截止，模型路径再绑定受信context。伪原请求和普通Servlet wrapper不能设置此私有scope。新增无context发布超时、重复较长期限不能回扩、伪wrapper拒绝测试；缺helper API编译失败保留于target/worker-scope-demo-red.log。
+
+本次期限补齐最终验证为target/worker-scope-all-green.log：42项、0失败/错误/跳过，BUILD SUCCESS。三份XML及当前filter/新测试与快照摘要已核实；Independent类16项含8个独立新场景与8个继承回归，其他两类各13项也重复继承同一8项，不能虚增为42个独立场景。完整归档及依赖overlay摘要见忽略目录target/worker-scope-case-manifest.json。模型、控制器和Servlet7场景由预算装配单元另记，本单元未调用供应商。
