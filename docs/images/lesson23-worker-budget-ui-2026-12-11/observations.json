@@ -1,0 +1,108 @@
+{
+  "scope": "Actual isolated page/PG/Worker with deterministic HTTPS model fixture, NOT supplier",
+  "checks": [
+    {
+      "name": "01-import-active",
+      "description": "Maintainer imports synthetic Alpha source through actual page.",
+      "actual": "PASS"
+    },
+    {
+      "name": "02-import-source",
+      "description": "Inspect imported source text.",
+      "actual": "PASS"
+    },
+    {
+      "name": "03-independent-input",
+      "description": "Employee selects real mode; source and question are synthetic.",
+      "actual": "PASS"
+    },
+    {
+      "name": "04-independent-answer",
+      "description": "Independent knowledge preview returns supported Alpha claim.",
+      "actual": "PASS"
+    },
+    {
+      "name": "05-independent-citation",
+      "description": "Actual citation button rereads current authorized source.",
+      "actual": "PASS"
+    },
+    {
+      "name": "06-independent-english",
+      "description": "Language switch preserves result without another generation request.",
+      "actual": "PASS"
+    },
+    {
+      "name": "07-memory-refresh",
+      "description": "Refresh memory performs reads, clears ephemeral preview, no model POST.",
+      "actual": "PASS"
+    },
+    {
+      "name": "08-parent-chat",
+      "description": "Actual parent chat persisted result, recovered after test-selector correction without model retry.",
+      "actual": "PASS"
+    },
+    {
+      "name": "09-parent-citation",
+      "description": "Current authorized source reread from persisted knowledge answer.",
+      "actual": "PASS"
+    },
+    {
+      "name": "10-parent-history-refresh",
+      "description": "Read persisted history with zero model-triggering POSTs.",
+      "actual": "PASS"
+    },
+    {
+      "name": "11-parent-english",
+      "description": "English persisted answer; no re-generation.",
+      "actual": "PASS"
+    },
+    {
+      "name": "12-independent-focus-answer",
+      "actual": "PASS",
+      "description": "Additional isolated preview; focused claim visible."
+    },
+    {
+      "name": "13-independent-focus-source",
+      "actual": "PASS",
+      "description": "Citation source fully visible inside memory scroll region."
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/ai/learning/knowledge/answers",
+      "body": {
+        "question": "Alpha policy",
+        "conversationId": "ba2dec3e-927e-4618-8c77-5a65cb9834fc",
+        "mode": "real",
+        "budgetMs": 30000
+      }
+    },
+    {
+      "path": "/api/ai/agent/chat",
+      "body": {
+        "message": "Alpha policy",
+        "conversationId": "ba2dec3e-927e-4618-8c77-5a65cb9834fc"
+      }
+    }
+  ],
+  "resumeModelPosts": [],
+  "conversationId": "ba2dec3e-927e-4618-8c77-5a65cb9834fc",
+  "selectorCorrection": "Original .msg.assistant selector mismatched actual assistant role; .msg .knowledge-answer corrected and same persisted conversation reopened. No generation retry.",
+  "persistedRuns": [
+    {
+      "runId": "eac14a98-ad75-48d4-81de-1e0c5590603f",
+      "status": "completed",
+      "endReason": "ANSWER_READY",
+      "hasKnowledgeResult": true,
+      "startedEvent": "eac14a98-ad75-48d4-81de-1e0c5590603f"
+    }
+  ],
+  "additionalFocusPreview": {
+    "startedAt": "2026-12-11T15:41:55.465Z",
+    "traceId": "5b3b59b6-90f3-4966-937e-ecaf3f4a4d5d",
+    "conversationId": "ba2dec3e-927e-4618-8c77-5a65cb9834fc",
+    "requestCount": 1,
+    "expectedFixtureModelRequests": 2,
+    "scope": "Explicitly authorized additional preview to capture fully visible source; not a retry of failed business execution."
+  }
+}
