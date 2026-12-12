@@ -1,0 +1,85 @@
+{
+  "scope": "Same clean JAR, parent changed deployed run callLimit4 to1 for main+worker; no DB quota edits; deterministic HTTPS fixture, NOT supplier",
+  "startedAt": "2026-12-12T05:20:35.543Z",
+  "conversationId": "c6382fc2-ac49-4fbc-a669-5bee3fad62d2",
+  "previewTraceId": null,
+  "parentRun": {
+    "runId": "d02cd3f3-e005-4462-ab64-43cc02384d67",
+    "status": "error",
+    "endReason": "EXECUTION_ERROR",
+    "startedEvent": "d02cd3f3-e005-4462-ab64-43cc02384d67",
+    "answerDeltaCount": 0,
+    "safeAnswerMessage": "本次服务未完成，未生成经过校验的答案。"
+  },
+  "previewResult": {
+    "status": "SERVICE_FAILURE",
+    "verification": "Page DOM/screenshot only; original JSON was not saved after incorrect HTTP503 assertion. Existing contract is HTTP200+SERVICE_FAILURE."
+  },
+  "checks": [
+    {
+      "name": "14-quota-input",
+      "expected": "New synthetic conversation, real answer mode, parent configured callLimit=1.",
+      "actual": "PASS"
+    },
+    {
+      "name": "18-quota-parent-failure",
+      "expected": "Parent Agent run has failure card and no generated claims/answer leakage.",
+      "actual": "PASS"
+    },
+    {
+      "name": "19-quota-parent-refresh",
+      "expected": "Failed parent run remains failed on history refresh with no generation retry.",
+      "actual": "PASS"
+    },
+    {
+      "name": "20-quota-parent-english",
+      "expected": "English persisted service failure, no new generation.",
+      "actual": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/ai/learning/knowledge/answers",
+      "body": {
+        "question": "Alpha policy",
+        "conversationId": "c6382fc2-ac49-4fbc-a669-5bee3fad62d2",
+        "mode": "real",
+        "budgetMs": 30000
+      }
+    },
+    {
+      "path": "/api/ai/agent/chat",
+      "body": {
+        "message": "Alpha policy",
+        "conversationId": "c6382fc2-ac49-4fbc-a669-5bee3fad62d2"
+      }
+    }
+  ],
+  "expectedModelDelta": {
+    "generation": 2,
+    "judge": 0
+  },
+  "independentPgAndModelLog": "Parent separately verifies actual request and ledger deltas.",
+  "readOnlyRecoveryNewGenerationPosts": 0,
+  "testCorrections": [
+    "Existing contract uses HTTP200 plus SERVICE_FAILURE, not HTTP503.",
+    "Persisted failed run status is error, not failed.",
+    "Failure answer contains a fixed safe message, not an empty string; no Alpha claim or citation is published."
+  ],
+  "independentParentProof": {
+    "previewAccount": "3b0fce13-cf69-4441-b626-fb5af722f010",
+    "parentAccount": "d02cd3f3-e005-4462-ab64-43cc02384d67",
+    "eachQuotaAccount": {
+      "callLimit": 1,
+      "acceptedCalls": 1,
+      "spentTokens": 5,
+      "reservedTokens": 0
+    },
+    "normalAccountsUnchanged": true,
+    "httpsFixtureTotals": {
+      "requests": 8,
+      "generation": 5,
+      "judge": 3
+    }
+  }
+}

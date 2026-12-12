@@ -24,4 +24,21 @@
 
 会话ba2dec3e-927e-4618-8c77-5a65cb9834fc的唯一持久run与RUN_STARTED.runId均为eac14a98-ad75-48d4-81de-1e0c5590603f，completed/ANSWER_READY。父独立PG观察账户eac…为父chat、3cfa4678-655f-49d9-93e8-821aa762b999为独立预览；各accepted2/spent10/reserved0，共4次SETTLED actual5；模型私有日志也为generation2/judge2。页面自身没有证明账本，须与父独立证据一起阅读。
 
-observations.json记录实际触发的两个业务POST及只读恢复零新增POST，不含凭据或Cookie。全部操作在合成验收账号与新浏览器上下文中完成，不触及用户个人笔记/掌握情况。配额拒绝阶段待父独占切策略后另记录。
+observations.json记录normal阶段实际触发的业务POST及只读恢复零新增POST，不含凭据或Cookie。全部操作在合成验收账号与新浏览器上下文中完成，不触及用户个人笔记/掌握情况。
+
+## 2026-12-12：callLimit=1拒绝验收
+
+主机重启后由父助手恢复既有隔离PG与同一准确JAR，主服务和Worker均改部署策略为每run最多1次调用；没有篡改旧数据库账户。旧normal三账户仍为limit4/accepted2/spent10/reserved0（包括补拍账户a255de11-6a07-47a2-b1a4-d4be29d653fa），旧13张截图保留。
+
+| 操作 | 实际结果 | 截图 |
+| --- | --- | --- |
+| 新会话独立preview选real并提问 | 页面显示“服务未完成”，没有Alpha claim或引用；不是有依据回答 | 14输入、15失败 |
+| 同一新会话普通知识chat | 流程失败，知识卡SERVICE_FAILURE，无生成事实/引用 | 18 |
+| 刷新父chat历史 | 仍是失败卡，未重发生成POST | 19 |
+| 切英文 | Execution failed与Service failure；服务端安全提示保留原始中文，无重发 | 20 |
+
+脚本对既有契约有三处错误预设，已明确修正且未重发任何生成：独立preview实际是HTTP200+SERVICE_FAILURE（既有Servlet测试同约定），不是预期的503；持久run失败状态是`error`而不是`failed`；失败answer使用固定安全提示“本次服务未完成，未生成经过校验的答案。”，不是空字符串。它不是模型生成事实，未包含Alpha policy applies.。原第一preview响应JSON因首次HTTP断言提前失败未保存，不能声称已核对其JSON claims/evidence；独立preview依据是当时页面DOM/15截图及父独立账本/模型日志。16/17独立preview语言/刷新没有执行，不补写成通过；父chat的19/20已实际复验。测试脚本错误与只读恢复记录保留于quota-failure.json和私有脚本/DOM。
+
+父chat通过员工当前授权GET持久会话c6382fc2-ac49-4fbc-a669-5bee3fad62d2核实：唯一run与RUN_STARTED.runId均为d02cd3f3-e005-4462-ab64-43cc02384d67，`error/EXECUTION_ERROR`，ANSWER_DELTA数量0；唯一KNOWLEDGE_RESULT为SERVICE_FAILURE、claims为空、answer为上述固定安全提示。只读恢复、刷新、语言切换未新增生成POST。当前UI未展示具体“额度不足”原因，拒绝的预算因果由下列独立账本和模型请求证据证明，不能只凭通用失败提示判断。
+
+父独立PG观察：独立preview账户3b0fce13-cf69-4441-b626-fb5af722f010与父chat账户d02…各limit1/accepted1/spent5/reserved0。HTTPS fixture总请求从normal6增加到8，generation从3增加到5，judge保持3；这两次各只发生成，未派发judge。8条调用均SETTLED actual5，旧normal账户未更改。本次是HTTPS固定fixture usage，不是供应商用量或账单。精确页面和持久run字段见quota-observations.json。
