@@ -33,13 +33,24 @@ class ScopedKnowledgeProviderTest {
     @Test void formalStepCarriesActorAndJavaOwnershipButNoIdentityJson() throws Exception {
         var client = mock(ScopedKnowledgeClient.class);
         String conversation = UUID.randomUUID().toString(), run = UUID.randomUUID().toString();
-        when(client.exchange(eq(ACTOR), eq("POST"), eq("/ai/learning/knowledge/answers"), isNull(),
-                any(byte[].class), any(), any(), anyList(), eq(run))).thenAnswer(call -> {
+        when(client.exchangeForExecution(eq(ACTOR), eq("POST"), eq("/ai/learning/knowledge/answers"), isNull(),
+                any(byte[].class), any(), any(), anyList(), any(ServiceExecutionContext.Context.class))).thenAnswer(call -> {
             var body = new ObjectMapper().readTree((byte[]) call.getArgument(4));
             assertEquals(Set.of("question", "conversationId", "mode", "budgetMs"),
                     new HashSet<>(new ObjectMapper().convertValue(body, Map.class).keySet()));
             assertEquals("real", body.path("mode").asText());
             assertEquals(conversation, body.path("conversationId").asText());
+            assertEquals("VPN 401", body.path("question").asText());
+            long budgetMs = body.path("budgetMs").asLong();
+            assertTrue(budgetMs >= 100 && budgetMs <= 30000);
+            assertEquals(java.time.Duration.ofMillis(budgetMs), call.getArgument(5));
+            java.util.function.BooleanSupplier cancelled = call.getArgument(6);
+            assertNotNull(cancelled); assertFalse(cancelled.getAsBoolean());
+            ServiceExecutionContext.Context execution = call.getArgument(8);
+            assertEquals(UUID.fromString(run), execution.runId());
+            java.time.Instant observed = java.time.Instant.now();
+            assertTrue(execution.deadline().isAfter(observed));
+            assertFalse(execution.deadline().isAfter(observed.plusSeconds(30)));
             List<AuthorizationService.Permission> permissions = call.getArgument(7);
             assertTrue(permissions.contains(new AuthorizationService.Permission("agent.execute", null)));
             assertTrue(permissions.contains(new AuthorizationService.Permission("conversation.readOwn", new ResourceRef("conversation", conversation))));
@@ -49,8 +60,9 @@ class ScopedKnowledgeProviderTest {
         var agent = provider(client).create(ACTOR, AgentRunOptions.NONE);
         agent.restoreMessages(List.of(new UserMessage("VPN 401"))); agent.setConversationId(conversation); agent.setRunId(run);
         assertEquals("Use SSO [E1]", agent.step());
-        verify(client).exchange(eq(ACTOR), eq("POST"), eq("/ai/learning/knowledge/answers"), isNull(),
-                any(byte[].class), any(), any(), anyList(), eq(run));
+        verify(client).exchangeForExecution(eq(ACTOR), eq("POST"), eq("/ai/learning/knowledge/answers"), isNull(),
+                any(byte[].class), any(), any(), anyList(), any(ServiceExecutionContext.Context.class));
+        verifyNoMoreInteractions(client);
     }
 
     @Test void missingExecutionOwnershipNeverStartsGateway() throws Exception {
@@ -63,7 +75,7 @@ class ScopedKnowledgeProviderTest {
 
     @Test void revocationFailureIsNotConvertedToGenericModelFailure() throws Exception {
         var client = mock(ScopedKnowledgeClient.class); var denied = new SecurityFailure("UNAUTHENTICATED", 401);
-        when(client.exchange(any(), any(), any(), any(), any(), any(), any(), anyList(), any())).thenThrow(denied);
+        when(client.exchangeForExecution(any(), any(), any(), any(), any(), any(), any(), anyList(), any(ServiceExecutionContext.Context.class))).thenThrow(denied);
         var agent = provider(client).create(ACTOR, AgentRunOptions.NONE);
         agent.restoreMessages(List.of(new UserMessage("VPN")));
         agent.setConversationId(UUID.randomUUID().toString()); agent.setRunId(UUID.randomUUID().toString());

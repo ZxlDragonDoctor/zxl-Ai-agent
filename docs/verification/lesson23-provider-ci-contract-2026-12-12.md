@@ -1,0 +1,15 @@
+# 第23课：统一知识Provider的CI契约修复
+
+GitHub run48813884706、job150084448669的ScopedKnowledgeProviderTest仍为旧exchange设置mock，而生产已经改用完整exchangeForExecution。mock未命中新调用，返回null：正常step被包装为IllegalStateException；撤权用例也没取到原SecurityFailure。不是生产需要退回旧API或无父run路径。
+
+以准确HEAD7c89ad1e27efa789c87285cd27c0ce7cc58d9037干净归档复现：5项、1失败、1错误、0跳过，target/scoped-provider-contract-red.log，与CI两个失败方法一致。只修测试的stub及verify为新完整重载，没有改生产。初修遗漏verify方法名造成一次测试编译错误，随后更正，不把它算作产品回归或TDD红。
+
+保留原actor、严格四字段JSON、全部三项追加权限、缺身份零网关、拒绝Skill选择及assertSame原SecurityFailure对象。新断言检查原question、100..30000ms剩余预算与Duration一致、取消supplier存在且初始false、父Context.runId与有效原deadline范围，verify新API后无其它client交互。相关KnowledgeParentExecutionTest继续独立验证创建后扣除等待、余量不足零调用和取消supplier实时变化；不以常量false冒充取消。
+
+最终target/scoped-provider-contract-final.log：18项、0失败、0错误、0跳过，BUILD SUCCESS（2026-12-12 13:35:35）。六份Surefire XML包含本类5项、KnowledgeParentExecution4项、旧Provider3项、真实PG/Worker父run2项、client契约2项和最终发布期限2项。已核对owned测试文件与快照SHA一致；干净HEAD仅覆盖这一份测试，没有带入工作区配置或其它未完成修改。
+
+首次扩大组合时16项通过，真实PG两项因15497尚未恢复而连接拒绝；没有skip或视为通过。之后只读确认既有lesson24-ci-pg健康、仍绑定127.0.0.1:15497且pg_isready接受连接后，同版重跑才得到上述18绿；本单元未重启、删除或改造数据库服务。
+
+真实PG/loopback模型只是既有父run整合回归，没有供应商调用、UI新生成或正式部署更新。本单元不能替代推送后完整远程CI成功证据。
+
+2026-12-13恢复核对：测试源码SHA256为0500af907833ef8fcf5c994204dba768119f975f5e50f341a017616e79da926e，与通过测试的干净归档一致。Provider、client、Worker filter/factory/controller及AnswerService六份当前生产源码也逐一与该快照相同；六份XML仍为上述18项零失败/错误/跳过。本次只核对保留证据和源码，没有重新执行模型HTTP、UI操作或数据库变更，不能将12月12日的测试时间改写为13日。
