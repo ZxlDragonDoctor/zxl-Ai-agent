@@ -1,0 +1,65 @@
+{
+  "scope": "One normal real DashScope Worker answer request; no retry or fallback",
+  "sourceCommit": "1ba9fb6662a6872c0e046e66478b3a60df6591dc",
+  "jarSha256": "2aceeefb615354f7bd52729b9546e110dd3e937092d2834aa8655e7cfaed2a6b",
+  "startedAt": "2026-12-13T16:10:16.166438+00:00",
+  "finishedAt": "2026-12-13T16:10:37.789322+00:00",
+  "policy": {
+    "enabled": true,
+    "runTokens": 20000,
+    "runCalls": 4,
+    "estimate": 4096,
+    "dayTokens": 1000000,
+    "dayCalls": 1000
+  },
+  "tls": "Default JDK trust, no truststore override",
+  "answerAttempts": 1,
+  "httpStatus": 200,
+  "businessStatus": "ANSWERED",
+  "responseSha256": "bb4123c8c8a57e793f063e84ceda9cbe9738632a9619690e231b59403acd3316",
+  "ownedProcessesStopped": {
+    "worker": true,
+    "main": true
+  },
+  "response": {
+    "traceId": "e47b10c5-defe-4763-8a66-3a708802b86a",
+    "status": "ANSWERED",
+    "answer": "Alpha policy applies. [E1]",
+    "generatorIdentity": "http-generation:qwen-plus:live-normal-pilot-2026-12-14:prompt-v3",
+    "judgeIdentity": "http-semantic-judge:qwen-plus:live-normal-pilot-2026-12-14:support-judge-v3",
+    "elapsedMs": 5692,
+    "removedClaims": 0
+  },
+  "configuredModelAlias": "qwen-plus for generator and judge, mutable vendor alias",
+  "providerOrigin": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "modelIdentityOrigin": "deployment config and application response, not independent supplier attestation",
+  "ledger": {
+    "run_id": "8cc77c4d-16d0-4751-81b3-8da279b4af9c",
+    "deadline": "2026-12-13T16:11:01.728056+00:00",
+    "accepted_calls": 2,
+    "spent_tokens": 812,
+    "reserved_tokens": 0,
+    "call_limit": 4,
+    "calls": [
+      {
+        "call_id": "87bd8806-a6cb-4855-8714-4dad1ba90176",
+        "state": "SETTLED",
+        "estimate": 4096,
+        "actual": 514
+      },
+      {
+        "call_id": "bc5c9beb-dc32-43ed-a372-7d5cb2f26e96",
+        "state": "SETTLED",
+        "estimate": 4096,
+        "actual": 298
+      }
+    ]
+  },
+  "oldSyntheticAccountsUnchanged": true,
+  "automaticBusinessRetries": 0,
+  "fallbackAttempts": 0,
+  "supplierBillingAudit": false,
+  "fullAttackEvaluation": false,
+  "hardSupplierSpendCap": false,
+  "uiOrOnlineDeploymentUpdated": false
+}
