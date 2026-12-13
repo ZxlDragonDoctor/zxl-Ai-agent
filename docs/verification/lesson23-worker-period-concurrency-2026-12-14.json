@@ -1,0 +1,105 @@
+{
+  "baseline": "56c0ce19bcf88c3f4c99f2eceadbde993c23c4f6",
+  "sourceSha256": "fb697f9ef3f1e1a2a82ce0106ad4dff1e7a459a794163d6e45af2e4777b0aab5",
+  "result": "25 tests; 0 failures/errors/skips",
+  "completedAt": "2026-12-14T00:13:50+08:00",
+  "clock": "Fixed UTC 2026-12-14 budget period; system execution clock",
+  "model": "Controlled loopback HTTP; not a supplier",
+  "observations": [
+    {
+      "phase": "held-http",
+      "ledger": {
+        "accounts": 2,
+        "accepted": 1,
+        "reserved": 10,
+        "spent": 0,
+        "settled": 0,
+        "dispatched": 1,
+        "other": 0,
+        "periodAccepted": 1,
+        "periodReserved": 10,
+        "periodSpent": 0
+      },
+      "callLimit": 1,
+      "generationHttp": 1,
+      "judgeHttp": 0,
+      "tenant": "A"
+    },
+    {
+      "phase": "settled",
+      "ledger": {
+        "accounts": 2,
+        "accepted": 1,
+        "reserved": 0,
+        "spent": 5,
+        "settled": 1,
+        "dispatched": 0,
+        "other": 0,
+        "periodAccepted": 1,
+        "periodReserved": 0,
+        "periodSpent": 5
+      },
+      "callLimit": 1,
+      "generationHttp": 1,
+      "judgeHttp": 0,
+      "tenant": "A"
+    },
+    {
+      "phase": "held-http",
+      "ledger": {
+        "accounts": 2,
+        "accepted": 2,
+        "reserved": 20,
+        "spent": 0,
+        "settled": 0,
+        "dispatched": 2,
+        "other": 0,
+        "periodAccepted": 2,
+        "periodReserved": 20,
+        "periodSpent": 0
+      },
+      "callLimit": 2,
+      "generationHttp": 2,
+      "judgeHttp": 0,
+      "tenant": "A"
+    },
+    {
+      "phase": "settled",
+      "ledger": {
+        "accounts": 2,
+        "accepted": 2,
+        "reserved": 0,
+        "spent": 10,
+        "settled": 2,
+        "dispatched": 0,
+        "other": 0,
+        "periodAccepted": 2,
+        "periodReserved": 0,
+        "periodSpent": 10
+      },
+      "callLimit": 2,
+      "generationHttp": 2,
+      "judgeHttp": 0,
+      "tenant": "A"
+    },
+    {
+      "phase": "settled",
+      "ledger": {
+        "accounts": 1,
+        "accepted": 2,
+        "reserved": 0,
+        "spent": 10,
+        "settled": 2,
+        "dispatched": 0,
+        "other": 0,
+        "periodAccepted": 2,
+        "periodReserved": 0,
+        "periodSpent": 10
+      },
+      "callLimit": 2,
+      "generationHttp": 3,
+      "judgeHttp": 1,
+      "tenant": "B"
+    }
+  ]
+}
