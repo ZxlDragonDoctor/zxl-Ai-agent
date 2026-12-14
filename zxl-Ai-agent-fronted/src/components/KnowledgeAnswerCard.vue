@@ -41,5 +41,44 @@ async function open(e: Evidence) {
   <p v-else role="alert">{{ tr('回答证据格式无效，未展示为有效引用。', 'Invalid evidence format; citations were not trusted.') }}</p>
 </template>
 <style scoped>
-.knowledge-answer{margin-top:16px;padding:18px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-bg-alt);font-size:12px;line-height:1.8}.knowledge-answer header,.citations{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.status{padding:3px 9px;border-radius:6px;background:#e4f1eb;color:#245c49;font-weight:600}.service_failure,.insufficient_evidence{background:#fff0de;color:#80511b}.claim{margin:14px 0;padding-top:12px;border-top:1px solid var(--color-border-light)}.claim p{margin-bottom:6px}.citations{justify-content:flex-start}.citations span,small{color:var(--color-text-secondary);font-size:11px}button{border:1px solid var(--color-border);border-radius:6px;padding:4px 9px;color:var(--color-primary);background:var(--color-bg)}button:focus-visible,summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}button:disabled{opacity:.5}.source{padding:14px;background:var(--color-bg);border-radius:8px;margin-top:14px}.source pre,details pre{white-space:pre-wrap;overflow-wrap:anywhere}.reason{margin:10px 0;color:var(--color-text-secondary)}.error{color:var(--color-error)}details{margin-top:14px;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--color-text-secondary)}
+.knowledge-answer{margin-top:16px;padding:18px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-bg-alt);font-size:12px;line-height:1.8}
+.knowledge-answer header,.citations{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status{padding:3px 9px;border-radius:6px;background:#e4f1eb;color:#245c49;font-weight:600}
+.service_failure,.insufficient_evidence{background:#fff0de;color:#80511b}
+.claim{margin:14px 0;padding-top:12px;border-top:1px solid var(--color-border-light)}
+.claim p{margin-bottom:6px}
+.citations{justify-content:flex-start}
+.citations span,small{color:var(--color-text-secondary);font-size:11px}
+button{border:1px solid var(--color-border);border-radius:6px;padding:4px 9px;color:var(--color-primary);background:var(--color-bg)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+button:disabled{opacity:.5}
+.source{padding:14px;background:var(--color-bg);border-radius:8px;margin-top:14px}
+.source pre,details pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.reason{margin:10px 0;color:var(--color-text-secondary)}
+.error{color:var(--color-error)}
+details{margin-top:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--color-text-secondary)}
+
+
+/* Compact stitched accessories remain usable inside the conversation workspace. */
+button,select,input { box-sizing: border-box; border-radius: 12px; min-height: 36px; font: inherit; }
+button { padding: 8px 12px; cursor: pointer; background: var(--color-surface); font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-bg-alt); }
+button:disabled { cursor: not-allowed; }
+input,select { background: var(--color-bg); padding: 10px 12px; color: var(--color-text); }
+.error { padding: 10px 12px; border-radius: 12px; background: var(--color-error-bg, #fff0e9); border: 1px solid var(--color-error-border, #e9cabc); color: var(--color-error); }
+
+.knowledge-answer { padding: 21px; border-radius: 22px; background: var(--color-surface); border: 1px dashed var(--plush-stitch, #c6b9a8); box-shadow: var(--plush-shadow, 0 5px 15px #453a3408); color: var(--color-text); font-size: 13px; }
+.status { padding: 5px 11px; border-radius: 999px; background: var(--color-bg-alt); color: var(--color-primary); }
+.service_failure,.insufficient_evidence { background: var(--color-warning-bg, #fff0de); color: var(--color-warning, #80511b); }
+.claim { padding: 15px; border: 1px solid var(--color-border-light); border-radius: 16px; background: var(--color-bg); }
+.claim p { margin-top: 0; line-height: 1.9; }
+.citations { gap: 7px; }
+.citations button { border-radius: 999px; color: var(--color-primary); }
+.source { border: 1px dashed var(--plush-stitch, #c6b9a8); padding: 17px; border-radius: 17px; background: var(--color-bg); }
+.source pre,details pre { line-height: 1.9; font-size: 12px; max-height: 360px; overflow: auto; }
+.source strong { font-size: 13px; }
+details { padding-top: 12px; border-top: 1px dashed var(--color-border); }
+summary { padding: 5px 0; }
+@media(max-width:480px) { .knowledge-answer { padding: 16px; } .claim,.source { padding: 13px; } }
 </style>

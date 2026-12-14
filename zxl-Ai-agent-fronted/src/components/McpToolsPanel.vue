@@ -59,5 +59,49 @@ onUnmounted(() => { disposed = true; unsubscribeSession(); ++requestId; controll
   </details>
 </template>
 <style scoped>
-.mcp-panel{border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);font-size:12px;max-height:42vh;overflow:auto;flex-shrink:0}.mcp-panel>summary{display:flex;align-items:center;gap:9px;padding:12px;cursor:pointer;flex-wrap:wrap}.mcp-panel>summary>span:last-child{margin-left:auto;font-size:11px;color:var(--color-text-secondary)}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--color-warning)}.status-dot.ready{background:var(--color-success)}.panel-body{padding:0 14px 14px;line-height:1.8}.panel-body>header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.panel-body>header p{max-width:520px;color:var(--color-text-secondary)}.metadata{font-size:11px;color:var(--color-text-secondary);margin:10px 0;overflow-wrap:anywhere}button{padding:6px 10px;border:1px solid var(--color-border);border-radius:6px;color:var(--color-primary);white-space:nowrap;background:var(--color-bg)}button:disabled{opacity:.5}.tool-schema,.experiment{padding:10px 0;border-top:1px solid var(--color-border-light)}summary{cursor:pointer}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font-size:11px}.error{color:var(--color-error);overflow-wrap:anywhere}label{display:grid;gap:4px;margin:9px 0;color:var(--color-text-secondary)}input,select{padding:8px;border:1px solid var(--color-border);border-radius:6px;min-width:0;width:100%;background:var(--color-bg);color:var(--color-text)}.fields{display:grid;grid-template-columns:80px 1fr 1fr;gap:12px}.actions{display:flex;gap:8px;margin:10px 0}@media(max-width:680px){.panel-body>header{display:block}.fields{grid-template-columns:1fr 1fr}.fields label:last-child{grid-column:1/-1}.mcp-panel{max-height:45vh}}
+.mcp-panel{border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);font-size:12px;max-height:42vh;overflow:auto;flex-shrink:0}
+.mcp-panel>summary{display:flex;align-items:center;gap:9px;padding:12px;cursor:pointer;flex-wrap:wrap}
+.mcp-panel>summary>span:last-child{margin-left:auto;font-size:11px;color:var(--color-text-secondary)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--color-warning)}
+.status-dot.ready{background:var(--color-success)}
+.panel-body{padding:0 14px 14px;line-height:1.8}
+.panel-body>header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.panel-body>header p{max-width:520px;color:var(--color-text-secondary)}
+.metadata{font-size:11px;color:var(--color-text-secondary);margin:10px 0;overflow-wrap:anywhere}
+button{padding:6px 10px;border:1px solid var(--color-border);border-radius:6px;color:var(--color-primary);white-space:nowrap;background:var(--color-bg)}
+button:disabled{opacity:.5}
+.tool-schema,.experiment{padding:10px 0;border-top:1px solid var(--color-border-light)}
+summary{cursor:pointer}
+summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font-size:11px}
+.error{color:var(--color-error);overflow-wrap:anywhere}
+label{display:grid;gap:4px;margin:9px 0;color:var(--color-text-secondary)}
+input,select{padding:8px;border:1px solid var(--color-border);border-radius:6px;min-width:0;width:100%;background:var(--color-bg);color:var(--color-text)}
+.fields{display:grid;grid-template-columns:80px 1fr 1fr;gap:12px}
+.actions{display:flex;gap:8px;margin:10px 0}
+@media(max-width:680px){.panel-body>header{display:block}
+.fields{grid-template-columns:1fr 1fr}
+.fields label:last-child{grid-column:1/-1}
+.mcp-panel{max-height:45vh}
+}
+
+
+/* Compact stitched accessories remain usable inside the conversation workspace. */
+button,select,input { box-sizing: border-box; border-radius: 12px; min-height: 36px; font: inherit; }
+button { padding: 8px 12px; cursor: pointer; background: var(--color-surface); font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-bg-alt); }
+button:disabled { cursor: not-allowed; }
+input,select { background: var(--color-bg); padding: 10px 12px; color: var(--color-text); }
+.error { padding: 10px 12px; border-radius: 12px; background: var(--color-error-bg, #fff0e9); border: 1px solid var(--color-error-border, #e9cabc); color: var(--color-error); }
+
+.mcp-panel { border-radius: 20px; box-shadow: var(--plush-shadow, 0 5px 15px #453a3408); }
+.mcp-panel>summary { padding: 15px 18px; }
+.mcp-panel[open]>summary { border-bottom: 1px dashed var(--plush-stitch, #c6b9a8); margin-bottom: 14px; }
+.panel-body { padding: 0 18px 18px; }
+.status-dot { width: 9px; height: 9px; box-shadow: 0 0 0 4px var(--color-bg-alt); }
+.tool-schema,.experiment { padding: 15px; margin-top: 12px; border: 1px dashed var(--plush-stitch, #c6b9a8); border-radius: 17px; background: var(--color-bg); }
+.tool-schema summary { font-weight: 650; color: var(--color-primary); }
+pre { padding: 12px; border-radius: 12px; background: var(--color-surface); line-height: 1.8; }
+.actions { flex-wrap: wrap; }
+@media(max-width:480px) { .panel-body { padding: 0 12px 14px; } .fields { grid-template-columns: 1fr; } .fields label:last-child { grid-column: auto; } .mcp-panel>summary>span:last-child { flex-basis: 100%; margin-left: 18px; } }
 </style>

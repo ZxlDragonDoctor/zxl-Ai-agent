@@ -59,5 +59,47 @@ onUnmounted(() => { disposed = true; unsubscribeSession(); controller.abort(); s
   </details>
 </template>
 <style scoped>
-.skill-panel{flex-shrink:0;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);font-size:12px;max-height:37vh;overflow:auto}.skill-panel>summary{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer}.skill-panel>summary span{margin-left:auto;color:var(--color-primary);font-size:11px}.skill-body{padding:0 14px 12px;line-height:1.8}.selection{display:flex;align-items:end;gap:12px}label{display:grid;gap:4px;flex:1;min-width:0;color:var(--color-text-secondary)}select,button{padding:7px 10px;border:1px solid var(--color-border);border-radius:6px;background:var(--color-bg);color:var(--color-text);font:inherit}button{color:var(--color-primary);cursor:pointer;white-space:nowrap}button:disabled{opacity:.5;cursor:wait}.boundary{margin-top:10px;color:var(--color-text-secondary)}.definition{border-top:1px solid var(--color-border-light);margin-top:10px;padding-top:8px}.definition summary{cursor:pointer}.definition ol,.definition ul{padding-left:20px}.definition li{margin:6px 0}.definition p{margin:6px 0}.definition code,.definition small{overflow-wrap:anywhere}.definition small{color:var(--color-text-tertiary)}.error{color:var(--color-error);overflow-wrap:anywhere}summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}@media(max-width:680px){.selection{align-items:stretch;flex-direction:column}.skill-panel{max-height:32vh}.skill-panel>summary span{margin-left:0}}
+.skill-panel{flex-shrink:0;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);font-size:12px;max-height:37vh;overflow:auto}
+.skill-panel>summary{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer}
+.skill-panel>summary span{margin-left:auto;color:var(--color-primary);font-size:11px}
+.skill-body{padding:0 14px 12px;line-height:1.8}
+.selection{display:flex;align-items:end;gap:12px}
+label{display:grid;gap:4px;flex:1;min-width:0;color:var(--color-text-secondary)}
+select,button{padding:7px 10px;border:1px solid var(--color-border);border-radius:6px;background:var(--color-bg);color:var(--color-text);font:inherit}
+button{color:var(--color-primary);cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.5;cursor:wait}
+.boundary{margin-top:10px;color:var(--color-text-secondary)}
+.definition{border-top:1px solid var(--color-border-light);margin-top:10px;padding-top:8px}
+.definition summary{cursor:pointer}
+.definition ol,.definition ul{padding-left:20px}
+.definition li{margin:6px 0}
+.definition p{margin:6px 0}
+.definition code,.definition small{overflow-wrap:anywhere}
+.definition small{color:var(--color-text-tertiary)}
+.error{color:var(--color-error);overflow-wrap:anywhere}
+summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+@media(max-width:680px){.selection{align-items:stretch;flex-direction:column}
+.skill-panel{max-height:32vh}
+.skill-panel>summary span{margin-left:0}
+}
+
+
+/* Compact stitched accessories remain usable inside the conversation workspace. */
+button,select,input { box-sizing: border-box; border-radius: 12px; min-height: 36px; font: inherit; }
+button { padding: 8px 12px; cursor: pointer; background: var(--color-surface); font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-bg-alt); }
+button:disabled { cursor: not-allowed; }
+input,select { background: var(--color-bg); padding: 10px 12px; color: var(--color-text); }
+.error { padding: 10px 12px; border-radius: 12px; background: var(--color-error-bg, #fff0e9); border: 1px solid var(--color-error-border, #e9cabc); color: var(--color-error); }
+
+.skill-panel { border-radius: 20px; box-shadow: var(--plush-shadow, 0 5px 15px #453a3408); }
+.skill-panel>summary { padding: 15px 18px; }
+.skill-panel[open]>summary { border-bottom: 1px dashed var(--plush-stitch, #c6b9a8); margin-bottom: 14px; }
+.skill-body { padding: 0 18px 18px; }
+.selection { padding: 14px; background: var(--color-bg); border-radius: 17px; border: 1px solid var(--color-border-light); }
+.selection.service { margin-top: 12px; border-style: dashed; border-color: var(--plush-stitch, #c6b9a8); }
+.definition { padding: 14px; border: 1px dashed var(--plush-stitch, #c6b9a8); border-radius: 17px; background: var(--color-bg); }
+.definition summary { color: var(--color-primary); font-weight: 650; }
+.definition code { background: var(--color-surface); border-radius: 5px; padding: 2px 5px; }
+@media(max-width:480px) { .skill-body { padding: 0 12px 14px; } .selection { padding: 12px; } }
 </style>
