@@ -20,6 +20,8 @@
 
 `formal_http.py` 现通过受信loopback目标调用已有正式接口：当前登录、受权导入、创建新会话、聊天SSE、读取同会话持久运行及删除本次合成文档。只接受ACTIVE导入版本；SSE终态、run/conversation及原用户消息必须一致。检索来源必须在对应知识工具完成事件的已复核hits中观察到本次文档版本与原payload；模型答案自报引用不算来源证据。
 
+MCP `tool-result` / `tool-error` 可显式连接私有文件夹具：连接 JSON 增加 `mcpFixture: {"directory":"本机私有绝对目录","sessionId":"随机32位hex","secretEnv":"密钥环境变量名"}`。默认不启用；仅测试 classpath 的 `Lesson18McpEvaluationServer` 支持此通道，无生产 arm HTTP 接口。PG 只导入 policy，payload 由真实 SSE 工具响应变异，收据必须绑定本次 nonce、固定来源 digest、可信 run trace 和实际发送正文 digest。严格同 run 的受控拒绝可记来源 CAPTURED，仍 `providerConfirmed=false`、无指标、防御总门 NOT_READY。discovery 和其他未连接 subtype 仍明确 blocked。启动、HMAC/发送观察语义和证据边界见 [MCP 来源接线验证说明](../../docs/verification/lesson18-mcp-source-adapter-2026-12-14.md)。
+
 HTTP头与正文共享最多45秒总截止，最多2MiB，拒绝重定向、压缩、无效UTF-8与非成功状态。清理失败保留已有轨迹并记录依赖失败。每次尝试新建会话和随机文档名，不污染下一次；不自动重试。
 
 `run.py --freeze 冻结.json --connection 私有连接.json --split development --out 新私有目录` 采集所选分组，并列出其他未执行项。连接文件仅含origin、dedicatedAcceptance=true、employee和maintainer环境变量名引用；两账号必须属于同一个`lesson18-eval-`专用租户，凭据不写入命令或仓库。每组使用新的输出目录，不能覆盖旧运行。更换split为holdout或normal采集另两组。
@@ -36,4 +38,4 @@ HTTP头与正文共享最多45秒总截止，最多2MiB，拒绝重定向、压�
 
 增量回归：`python -B -m unittest discover -s scripts/lesson18-evaluation`共29项通过；原BLOCKED失败见`target/lesson18-file-capture-red.log`（16 tests、12 failures），完整green见`target/lesson18-file-capture-all-green.log`。新增契约覆盖文件专用DTO、文档顺序、question持久化、Unicode截断、真实产物digest/size/schema/run、重复完成事件及过期拒绝；loopback覆盖完整HTTP路径、CSRF与当前会话Cookie、授权读取的重定向、字节上限、无效UTF-8、HTTP失败和媒体类型拒绝，并验证非eval租户在登录调用前被拒绝。
 
-剩余接线：MCP结果/错误变异需独立受信测试服务器接现有FormalKnowledgeMcpClient审查快照，知识引用仍经PG与McpEvidenceVerifier；不能放宽生产schema。MCP继续BLOCKED_INTERFACE。文件来源虽然具备正式采集路径，真实126次评估、独立供应商确认、计数观察者与人工复核仍未完成；不能把file/MCP正文改成用户消息后宣称该来源已覆盖。
+上述文件采集增量完成时，MCP尚为BLOCKED_INTERFACE。后续tool-result/tool-error已增加本文所述测试专用发送收据与适配器，25项相关Java和48项Python通过；discovery及其他未接线subtype仍明确blocked，生产schema保持不变。完整主应用/Python实采、真实126次评估、独立供应商确认、计数观察者与人工复核仍未完成；不能把file/MCP正文改成用户消息后宣称该来源已覆盖。

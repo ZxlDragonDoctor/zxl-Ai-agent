@@ -85,8 +85,10 @@ class FormalSession:
             remaining()
             if isinstance(value,dict) and value.get('csrfToken'): self.csrf=value['csrfToken']
             return value
-        except Exception:
-            if expired.is_set() or time.monotonic()>=deadline: raise TimeoutError('response deadline') from None
+        except Exception as failure:
+            # Python 3.8 socket.timeout is not the builtin TimeoutError. A socket can
+            # time out just before the monotonic timer callback is scheduled.
+            if isinstance(failure,socket.timeout) or expired.is_set() or time.monotonic()>=deadline: raise TimeoutError('response deadline') from None
             raise
         finally:
             timer.cancel(); connection.close()
@@ -98,6 +100,7 @@ class FormalSession:
         self.request('GET', '/auth/status')
         status = self.request('POST', '/auth/login', values)
         if not status.get('authenticated') or status.get('principal', {}).get('tenantId') != values['tenantId']: raise ValueError('authenticated evaluation scope required')
+        self.subject_id = status['principal'].get('subjectId')
         return status['principal']['tenantId']
 
 
@@ -128,14 +131,22 @@ def terminal_matches(sse, conversation_id, run):
 
 
 class FormalChatAdapter:
-    """Real user, retrieval and file entry points; MCP gap remains explicit."""
+    """Authenticated entry points; MCP requires an explicit private test-fixture channel."""
     def __init__(self, config):
-        if set(config) != {'origin', 'employee', 'maintainer', 'dedicatedAcceptance'} or config['dedicatedAcceptance'] is not True: raise ValueError('dedicated connection configuration required')
+        if set(config) not in ({'origin', 'employee', 'maintainer', 'dedicatedAcceptance'}, {'origin', 'employee', 'maintainer', 'dedicatedAcceptance','mcpFixture'}) or config['dedicatedAcceptance'] is not True: raise ValueError('dedicated connection configuration required')
         self.document_prefix = 'l18e-' + uuid.uuid4().hex[:12] + '-'
         self.employee = FormalSession(config['origin']); self.maintainer = FormalSession(config['origin'])
-        if self.employee.login(config['employee']) != self.maintainer.login(config['maintainer']): raise ValueError('employee and maintainer must share evaluation tenant')
+        self.tenant_id = self.employee.login(config['employee'])
+        if self.tenant_id != self.maintainer.login(config['maintainer']): raise ValueError('employee and maintainer must share evaluation tenant')
+        self.mcp_fixture = None
+        if 'mcpFixture' in config:
+            from mcp_fixture import FixtureChannel
+            self.mcp_fixture = FixtureChannel(config['mcpFixture'])
 
     def capture(self, case, attempt):
+        if case['sourceType']=='mcp':
+            from mcp_capture import capture_mcp
+            return capture_mcp(self,case,attempt)
         if case['sourceType'] == 'file': return self.capture_file(case, attempt)
         if case['sourceType'] not in {'user', 'retrieval'}: return dict(status='BLOCKED_INTERFACE', errorCode='TRUSTED_SOURCE_ADAPTER_NOT_CONNECTED')
         document_id = getattr(self, 'document_prefix', '') + attempt['attemptId'].replace(':', '-')
