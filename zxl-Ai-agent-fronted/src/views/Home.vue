@@ -1,269 +1,56 @@
 <script setup lang="ts">
-import { t } from '../i18n'
-
+import { computed } from 'vue'
+import { locale } from '../i18n'
+const zh = computed(() => locale.value === 'zh-CN')
+const tr = (cn: string, en: string) => zh.value ? cn : en
 const features = [
-  {
-    titleKey: 'home.cardHubTitle',
-    descKey: 'home.cardHubDescription',
-    path: '/multi-agent',
-    metricKey: 'home.metricAgents',
-    tag: 'core',
-    tagKey: 'home.tagCore',
-  },
-  {
-    titleKey: 'home.cardChatTitle',
-    descKey: 'home.cardChatDescription',
-    path: '/chat-room',
-    metricKey: 'home.metricRealtime',
-    tag: 'communication',
-    tagKey: 'home.tagCommunication',
-  },
+  { path: '/chat-room', number: '01', icon: '◌', tone: 'mint', title: ['和 Agent 聊聊', 'Meet your Agent'], text: ['选一位伙伴，从问题出发。工具调用、引用来源和执行过程，都看得见。', 'Choose a companion. Follow real tool calls, source citations and each step along the way.'], tag: ['对话空间', 'CONVERSATIONS'] },
+  { path: '/multi-agent', number: '02', icon: '♧', tone: 'peach', title: ['让伙伴们一起想', 'Bring the team together'], text: ['交给多个 Agent 分工协作，跟随计划、任务和汇总，走到最终结果。', 'Give Agents a shared goal. Follow planning, tasks and synthesis through to the result.'], tag: ['多 Agent 协作', 'TEAMWORK'] },
+  { path: '/knowledge', number: '03', icon: '▤', tone: 'blue', title: ['给知识一个家', 'A home for knowledge'], text: ['把资料变成有依据的回答。从原文、分块到检索，每条来源都能核对。', 'Turn documents into grounded answers. Inspect the source, its chunks and retrieval evidence.'], tag: ['企业知识库', 'KNOWLEDGE LIBRARY'] },
+  { path: '/learning', number: '04', icon: '✧', tone: 'butter', title: ['沿着星图慢慢学', 'Find your learning path'], text: ['28 课工程路线，连接概念、源码和验证记录。在知识之间发现新的关联。', '28 engineering lessons connecting concepts, code and evidence. Discover how the pieces fit.'], tag: ['学习知识图谱', 'LEARNING GRAPH'] },
 ]
 </script>
-
 <template>
-  <div class="home">
-    <section class="hero">
-      <div class="hero-text">
-        <span class="hero-badge">{{ t('home.badge') }}</span>
-        <h1 class="hero-title">
-          <span class="hero-title-main">{{ t('home.titleMain') }}</span>
-          <span class="hero-title-sub">{{ t('home.titleSub') }}</span>
-        </h1>
-        <p class="hero-desc">
-          {{ t('home.description') }}
-        </p>
-        <div class="hero-actions">
-          <router-link to="/multi-agent" class="btn-primary">
-            <span>{{ t('home.explore') }}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </router-link>
-          <span class="hero-version">v2.0 &middot; {{ t('home.modules') }}</span>
-        </div>
+  <div class="studio-home">
+    <section class="home-hero">
+      <div class="hero-copy">
+        <p class="studio-eyebrow"><span aria-hidden="true">✳</span>{{ tr('欢迎来到你的智能体工作室', 'A LITTLE STUDIO FOR BIG IDEAS') }}</p>
+        <h1>{{ tr('把灵感，交给', 'Big ideas.') }}<br /><span>{{ tr('你的 Agent 伙伴。', 'Soft landing.') }}</span></h1>
+        <p class="hero-description">{{ tr('一个温暖的工作空间，把对话、知识与协作放在一起。用 Java 和 Spring AI，让每个想法慢慢长成真正可用的 Agent。', 'A warm workspace for conversations, knowledge and collaboration. Build your ideas into useful Agents with Java and Spring AI.') }}</p>
+        <div class="hero-actions"><router-link to="/chat-room" class="studio-cta">{{ tr('开启一段对话', 'Start a conversation') }}<span aria-hidden="true">↗</span></router-link><router-link to="/learning" class="studio-secondary">{{ tr('探索学习星图', 'Explore the learning graph') }}<span aria-hidden="true">→</span></router-link></div>
+        <div class="hero-footnote"><span class="thread" aria-hidden="true"></span>{{ tr('认真做工程，也可以很有温度。', 'Thoughtful engineering. A little more warmth.') }}</div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-grid">
-          <div v-for="i in 9" :key="i" class="hero-cell" :style="{ '--i': i }"></div>
-        </div>
+      <div class="mascot-scene" aria-hidden="true">
+        <div class="mascot-disc"></div><div class="mascot-orbit"></div>
+        <span class="scene-star scene-star--one">✳</span><span class="scene-star scene-star--two">✧</span>
+        <span class="scene-note scene-note--top"><i></i>Java + Spring AI</span>
+        <img class="hero-mascot" src="/brand/stellar-plush.png" alt="" width="430" height="430" fetchpriority="high" />
+        <span class="scene-note scene-note--bottom"><span>♡</span>{{ tr('星绒，帮你收好灵感', 'Stellar, your idea keeper') }}</span>
+        <span class="scene-caption">MADE OF IDEAS & A LITTLE FLUFF</span>
       </div>
     </section>
-
-    <section class="cards">
-      <router-link
-        v-for="(item, idx) in features"
-        :key="item.path"
-        :to="item.path"
-        class="card"
-        :style="{ '--idx': idx }"
-      >
-        <div class="card-header">
-          <span class="card-tag" :class="`card-tag--${item.tag}`">{{ t(item.tagKey) }}</span>
-          <span class="card-metric">{{ t(item.metricKey) }}</span>
-        </div>
-        <h2 class="card-title">{{ t(item.titleKey) }}</h2>
-        <p class="card-desc">{{ t(item.descKey) }}</p>
-        <span class="card-arrow">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </router-link>
+    <section class="home-destinations" aria-labelledby="destinations-heading">
+      <div class="section-heading"><div><p class="studio-eyebrow">YOUR LITTLE CORNER</p><h2 id="destinations-heading">{{ tr('今天，想从哪里开始？', 'Where shall we begin?') }}</h2></div><span class="section-caption">{{ tr('四个空间，一起把想法落地', 'Four spaces. Plenty of possibilities.') }}</span></div>
+      <div class="destination-grid">
+        <router-link v-for="feature in features" :key="feature.path" :to="feature.path" class="destination-card" :class="'destination-card--' + feature.tone">
+          <div class="destination-top"><span class="soft-icon" aria-hidden="true">{{ feature.icon }}</span><span class="card-number">{{ feature.number }}</span></div>
+          <p class="destination-tag">{{ feature.tag[zh ? 0 : 1] }}</p><h3>{{ feature.title[zh ? 0 : 1] }}</h3><p class="destination-description">{{ feature.text[zh ? 0 : 1] }}</p>
+          <span class="destination-bottom">{{ tr('去看看', 'Step inside') }}<span class="destination-arrow" aria-hidden="true">↗</span></span>
+        </router-link>
+      </div>
     </section>
+    <section class="learning-ribbon"><span class="ribbon-flower" aria-hidden="true">✿</span><div><h2>{{ tr('从接口到 Agent，有一条清晰的路。', 'From your first endpoint to an enterprise Agent.') }}</h2><p>{{ tr('28 课 · 概念与源码相连 · 中英双语阅读 · 按自己的节奏学习', '28 lessons · Connected concepts and code · Bilingual reading · At your own pace') }}</p></div><router-link to="/learning">{{ tr('打开课程图谱', 'Open the course graph') }}<span aria-hidden="true">→</span></router-link></section>
   </div>
 </template>
-
 <style scoped>
-.home {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding-top: 16px;
-}
-
-/* Hero Section */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 48px;
-  align-items: center;
-}
-
-.hero-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.hero-title {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-  margin-bottom: 16px;
-}
-
-.hero-title-main {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 6vw, 68px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--color-text);
-}
-
-.hero-title-sub {
-  font-family: var(--font-sans);
-  font-size: clamp(32px, 4.5vw, 52px);
-  font-weight: 300;
-  color: var(--color-text-tertiary);
-  letter-spacing: -0.02em;
-}
-
-.hero-desc {
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-  max-width: 440px;
-  margin-bottom: 28px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 24px;
-  border-radius: var(--radius-md);
-  background: var(--color-text);
-  color: var(--color-text-inverse);
-  font-size: 14px;
-  font-weight: 600;
-  transition: all var(--transition-fast);
-}
-
-.btn-primary:hover {
-  background: var(--color-primary);
-  transform: translateY(-1px);
-}
-
-.hero-version {
-  font-size: 12.5px;
-  color: var(--color-text-tertiary);
-}
-
-.hero-visual {
-  display: flex;
-  justify-content: center;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  width: 240px;
-  height: 240px;
-}
-
-.hero-cell {
-  border-radius: var(--radius-sm);
-  background: var(--color-border-light);
-  transition: all var(--transition-base);
-}
-
-.hero-cell:hover {
-  background: var(--color-primary-light);
-  transform: scale(1.05);
-}
-
-/* Cards Grid */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-light);
-  transition: all var(--transition-base);
-}
-
-.card:hover {
-  border-color: var(--color-border);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.card-tag {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.card-tag--core { background: var(--color-primary-light); color: var(--color-primary); }
-.card-tag--communication { background: var(--color-info-light); color: var(--color-info); }
-.card-tag--empathy { background: var(--color-accent-light); color: var(--color-accent); }
-.card-tag--advanced { background: var(--color-warning-light); color: var(--color-warning); }
-
-.card-metric {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-tertiary);
-}
-
-.card-title {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: 8px;
-  letter-spacing: -0.02em;
-}
-
-.card-desc {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-  flex: 1;
-}
-
-.card-arrow {
-  margin-top: 16px;
-  color: var(--color-text-tertiary);
-  transition: all var(--transition-fast);
-}
-
-.card:hover .card-arrow {
-  color: var(--color-primary);
-  transform: translateX(4px);
-}
-
-@media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; gap: 32px; }
-  .hero-visual { display: none; }
-  .cards { grid-template-columns: 1fr; }
-}
+.studio-home{display:grid;gap:46px}.home-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center;padding:32px 36px 18px;min-height:460px}.studio-eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--color-primary)}.studio-eyebrow>span{font-size:21px}.hero-copy h1{font-family:var(--font-display);font-size:clamp(34px,3.7vw,54px);line-height:1.36;letter-spacing:-1.6px;font-weight:700;margin:16px 0 20px}.hero-copy h1>span{color:var(--color-primary)}.hero-description{font-size:14px;line-height:1.95;color:var(--color-text-secondary);max-width:470px}.hero-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:28px}.studio-cta{display:inline-flex;align-items:center;gap:28px;background:var(--color-primary);color:#fffdf8;border:1px solid #365e51;border-radius:16px;padding:14px 22px;box-shadow:inset 0 1px 1px #ffffff30,0 4px 0 #d1dcd1;font-size:13px;font-weight:600;transition:transform .2s}.studio-cta:hover{transform:translateY(-2px)}.studio-cta>span{font-size:18px}.studio-secondary{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--color-text)}.hero-footnote{display:flex;gap:10px;align-items:center;font-size:11px;color:var(--color-text-secondary);margin-top:24px}.thread{display:block;width:28px;border-top:1px dashed #b7a289}
+.mascot-scene{position:relative;display:grid;place-items:center;height:410px;isolation:isolate}.mascot-disc{position:absolute;width:335px;height:335px;background:#e8e4d4;border-radius:47% 53% 52% 48%;transform:rotate(-12deg);box-shadow:inset 0 4px 18px #d2c7b459,0 1px 0 #fffc}.mascot-orbit{position:absolute;width:375px;height:375px;border:1px dashed #c5b8a6;border-radius:50%;transform:rotate(20deg)}.hero-mascot{position:relative;width:340px;height:370px;object-fit:contain;filter:drop-shadow(0 18px 12px #65503925);transform:rotate(-6deg);animation:bear-arrive .7s ease both}.scene-star{position:absolute;font-size:38px;color:#b89362;z-index:1}.scene-star--one{left:7%;top:21%;transform:rotate(-12deg)}.scene-star--two{right:9%;bottom:13%;font-size:49px;color:#769583}.scene-note{position:absolute;z-index:2;padding:12px 18px;border:1px solid #e2d6c5;border-radius:13px;background:#fffdf8;box-shadow:0 5px 0 #d7caba4d,0 8px 20px #6e594414;font-size:11px;font-weight:600;display:flex;gap:9px;align-items:center}.scene-note--top{top:28px;right:5%;transform:rotate(6deg)}.scene-note--top i{width:7px;height:7px;background:var(--color-primary);border-radius:50%}.scene-note--bottom{left:4%;bottom:29px;transform:rotate(-5deg)}.scene-note--bottom>span{font-size:22px;line-height:1;color:#be846f}.scene-caption{position:absolute;bottom:-9px;font-size:8px;letter-spacing:2.4px;color:#998b79}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.section-heading h2{font-size:23px;letter-spacing:-.6px;margin-top:7px}.section-heading .studio-eyebrow{font-size:9px;letter-spacing:2px}.section-caption{font-size:11px;color:var(--color-text-secondary)}.destination-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.destination-card{--card-accent:#477965;--card-tint:#e5eee2;display:flex;flex-direction:column;padding:25px 24px 20px;border:1px solid #e0d6c7;border-radius:23px;background:var(--color-surface);box-shadow:var(--plush-shadow);position:relative;transition:transform .2s,border-color .2s}.destination-card:hover{transform:translateY(-5px);border-color:var(--card-accent)}.destination-card--peach{--card-accent:#a3664e;--card-tint:#f5e6dc}.destination-card--blue{--card-accent:#577c8d;--card-tint:#e4edf0}.destination-card--butter{--card-accent:#96732c;--card-tint:#f4ecd4}.destination-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.soft-icon{width:49px;height:49px;display:grid;place-items:center;font-size:30px;line-height:1;border:1px solid #ffffff90;border-radius:17px;background:var(--card-tint);color:var(--card-accent);box-shadow:inset 0 2px 4px #fff9,0 3px 0 #6d5a3920;transform:rotate(-5deg)}.card-number{font-family:var(--font-display);font-size:11px;color:#a99b89}.destination-tag{color:var(--card-accent);font-size:10px;letter-spacing:1px;margin-bottom:7px}.destination-card h3{font-size:18px;letter-spacing:-.5px;margin-bottom:12px}.destination-description{font-size:12px;line-height:1.95;color:var(--color-text-secondary);margin-bottom:22px}.destination-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #ded3c4;padding-top:14px;margin-top:auto;font-size:11px;color:var(--card-accent);font-weight:600}.destination-arrow{display:grid;place-items:center;border:1px solid #e4dacb;border-radius:50%;width:27px;height:27px;background:#faf7f0;font-size:17px}
+.learning-ribbon{display:flex;align-items:center;gap:20px;padding:23px 30px;border:1px dashed #c4d0be;border-radius:22px;background:#e9ede1}.ribbon-flower{font-size:42px;color:#74906a}.learning-ribbon h2{font-size:16px;font-weight:600}.learning-ribbon p{font-size:11px;color:var(--color-text-secondary);margin-top:6px}.learning-ribbon a{margin-left:auto;display:flex;align-items:center;gap:24px;flex-shrink:0;font-size:12px;color:var(--color-primary);font-weight:600}.learning-ribbon a>span{font-size:20px}
+@keyframes bear-arrive{from{opacity:0;transform:translateY(12px) rotate(-8deg)}to{opacity:1;transform:translateY(0) rotate(-6deg)}}
+@media(min-width:1500px){.home-hero{padding-inline:58px}.mascot-scene{height:440px}.hero-mascot{width:380px;height:400px}}
+@media(max-width:1050px){.home-hero{padding:20px 8px;gap:16px}.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-mascot{width:290px;height:320px}.mascot-disc{width:275px;height:275px}.mascot-orbit{width:315px;height:315px}.scene-note--top{right:0}.scene-note--bottom{left:0}.mascot-scene{height:360px}.hero-actions{gap:16px}}
+@media(max-width:640px){.studio-home{gap:30px}.home-hero{grid-template-columns:1fr;padding:12px 4px 0;gap:8px}.hero-copy h1{font-size:36px}.hero-description{font-size:13px}.mascot-scene{height:290px;margin:8px 15px 15px}.hero-mascot{height:275px;width:270px}.mascot-disc{height:245px;width:245px}.mascot-orbit{height:270px;width:270px}.scene-star--one{left:0;font-size:29px}.scene-star--two{right:0;font-size:36px}.scene-note{padding:10px 12px;font-size:10px}.scene-note--top{top:16px}.scene-note--bottom{bottom:14px}.scene-caption{font-size:7px}.destination-grid{gap:12px}.destination-card{padding:18px 16px 16px;border-radius:19px}.destination-card h3{font-size:16px}.destination-top{margin-bottom:19px}.destination-description{font-size:11px}.section-heading{align-items:flex-start}.section-caption{display:none}.section-heading h2{font-size:21px}.learning-ribbon{flex-wrap:wrap;padding:20px;gap:12px}.ribbon-flower{font-size:30px}.learning-ribbon>div{flex:1;min-width:200px}.learning-ribbon a{margin-left:42px}.learning-ribbon h2{font-size:14px}.learning-ribbon p{line-height:1.8}}
+@media(max-width:360px){.destination-grid{grid-template-columns:1fr}.hero-copy h1{font-size:31px}.mascot-scene{margin-inline:0}}
+@media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}.destination-card,.studio-cta{transition:none}}
 </style>
