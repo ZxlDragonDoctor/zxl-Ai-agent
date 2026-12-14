@@ -1,0 +1,27 @@
+{
+  "scope": "Lesson23 fixed CI evidence metadata only; no model or business mutation",
+  "checks": [
+    {
+      "name": "01-ci-zh",
+      "expected": "Chinese lesson23 acceptance includes the fixed CI revision and 1104 Java checks",
+      "actual": "PASS"
+    },
+    {
+      "name": "02-ci-en",
+      "expected": "English reader preserves exact revision, passing counts and pending MCP boundary",
+      "actual": "PASS"
+    },
+    {
+      "name": "03-ci-evidence",
+      "expected": "New immutable CI evidence path appears in code and documents",
+      "actual": "PASS"
+    },
+    {
+      "name": "04-course-filter",
+      "expected": "Filtering still returns 28 lessons and retains the selected lesson",
+      "actual": "PASS"
+    }
+  ],
+  "personalProgressUnchanged": true,
+  "pageErrors": []
+}
