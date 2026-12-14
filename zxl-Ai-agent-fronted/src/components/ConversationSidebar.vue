@@ -92,4 +92,17 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   .conversation-row { min-width: 180px; max-width: 230px; margin: 0; }
   .list-empty { padding: 0; }
 }
+
+.conversation-sidebar { background: #f0e7da; border: 1px solid #dccbb7; border-radius: 26px; box-shadow: 0 5px 0 #ddcdb82b; }
+.sidebar-heading { border-bottom: 1px dashed #d1bea7; padding-bottom: 18px; margin-bottom: 20px; }.sidebar-heading h2 { color: #453a34; }.sidebar-symbol { color: #427467; background: #fffaf2; border: 1px solid #dfd0bd; border-radius: 12px; width: 30px; height: 30px; display: grid; place-items: center; }
+.field-label,.agent-description,.sidebar-note,.history-heading,.list-empty,.conversation-meta { color: #786657; }
+select,.history-search { border-radius: 14px; background: #fffaf2; border-color: #d7c4ae; padding: 11px 12px; }
+.new-conversation { border-radius: 16px; background: #427467; color: #fffaf2; box-shadow: 0 3px 0 #315a50; padding: 13px 10px; }
+.new-conversation:hover { background: #365f54; }
+.conversation-row { border-radius: 16px; }.conversation-row.selected { background: #fffaf2; border-color: #c8ad8c; box-shadow: 0 3px 0 #e6d7c54d; }
+.conversation-select { border-radius: 15px; padding: 13px 38px 13px 12px; }.conversation-select:hover { background: #fffaf2; }.conversation-title { color: #453a34; font-weight: 600; }
+.delete-button { width: 32px; height: 32px; right: 3px; border-radius: 11px; }.delete-button:hover { background: #f5e0d8; }
+.delete-confirm { border-top-style: dashed; }.sidebar-note { border-top: 1px dashed #d4c0a8; margin-top: 20px; }
+@media(max-width:680px) { .conversation-sidebar { border-radius: 22px; }.new-conversation { padding: 10px 14px; }.conversation-row { min-width: 190px; } }
+
 </style>

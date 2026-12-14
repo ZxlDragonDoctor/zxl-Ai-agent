@@ -4,7 +4,7 @@
       <slot v-if="!messages.length" name="empty"></slot>
       <div v-for="(msg, idx) in messages" :key="idx" :class="['msg', msg.role]">
         <div class="msg-avatar">
-          <span v-if="msg.role === 'ai'">✦</span>
+          <img v-if="msg.role === 'ai'" src="/brand/stellar-plush.png" alt="" aria-hidden="true" width="40" height="40" />
           <span v-else>●</span>
         </div>
         <div class="msg-bubble" :class="[msg.role, { 'has-flow': msg.flow }]">
@@ -83,6 +83,7 @@ watch(() => props.messages, async () => {
 
 .chat-history {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 8px 4px 8px 0;
   display: flex;
@@ -210,4 +211,19 @@ watch(() => props.messages, async () => {
   .chat-room { height: calc(100vh - 150px); }
   .msg { max-width: 88%; }
 }
+
+.chat-history { padding: 14px 8px 14px 0; gap: 20px; }
+.msg-avatar { width: 40px; height: 40px; border-radius: 16px; background: #f0e5d6; border: 1px solid #dfcbb1; color: #80684e; box-shadow: 0 3px 0 #dcc8ad40; overflow: hidden; }
+.msg-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.msg-bubble { padding: 13px 18px; border-radius: 21px; line-height: 1.8; }
+.msg-bubble.user { background: #427467; color: #fffaf2; border: 1px solid #365f54; border-bottom-right-radius: 7px; box-shadow: 0 4px 0 #315a5012; }
+.msg-bubble.ai { background: #fffaf2; color: #453a34; border: 1px solid #dfd0bd; border-top-left-radius: 7px; box-shadow: 0 4px 0 #d5c1a71f; }
+.chat-bar { flex-shrink: 0; border-radius: 24px; background: #fffaf2; border-color: #d6c4ae; padding: 12px 14px 12px 19px; box-shadow: 0 5px 0 #e2d2be33, inset 0 0 0 4px #fffdf8; }
+.chat-bar:focus-within { border-color: #427467; box-shadow: 0 0 0 3px #42746720; }
+.chat-input { color: #453a34; }.chat-input::placeholder { color: #8a796a; }
+.btn-send { width: 42px; height: 42px; border-radius: 16px; background: #427467; color: #fffaf2; box-shadow: 0 3px 0 #315a50; }.btn-send:not(:disabled):hover { background: #365f54; }
+.btn-send:focus-visible { outline: 3px solid #453a34; outline-offset: 4px; }
+@media(max-width:720px) { .msg-avatar { width: 34px; height: 34px; border-radius: 13px; }.msg { gap: 8px; }.msg-bubble { padding: 12px 14px; }.chat-bar { padding: 10px 10px 10px 14px; } }
+@media(prefers-reduced-motion:reduce) { .cursor { animation: none; } }
+
 </style>

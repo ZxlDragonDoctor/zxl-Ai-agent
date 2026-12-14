@@ -77,7 +77,7 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
       <ChatRoom :key="selectedId || 'draft'" v-model="input" :messages="messages" :on-send="sendSelected" :read-only="readOnly" :disabled="working || busy || !agents.length || !fileReady">
         <template #empty>
           <div class="conversation-welcome">
-            <span class="welcome-symbol" aria-hidden="true">✦</span>
+            <img class="welcome-mascot" src="/brand/stellar-plush.png" alt="" aria-hidden="true" width="112" height="112" />
             <h2>{{ t('conversation.welcome') }}</h2>
             <p>{{ t('conversation.welcomeDescription') }}</p>
             <div v-if="!readOnly" class="example-prompts">
@@ -111,7 +111,7 @@ const examplePrompt = computed(() => activeType.value === 'enterprise-knowledge'
 </template>
 
 <style scoped>
-.conversation-shell { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 28px; height: calc(100dvh - 160px); min-height: 480px; }
+.conversation-shell { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 28px; height: calc(100dvh - 260px); min-height: 480px; }
 .chat-view { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: 14px; }
 .chat-view-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 14px; border-bottom: 1px solid var(--color-border-light); }
 .chat-view-heading { min-width: 0; }
@@ -143,4 +143,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 950px) { .conversation-shell { grid-template-columns: 190px minmax(0, 1fr); gap: 18px; } .chat-view-title { font-size: 19px; } }
 @media (max-width: 680px) { .conversation-shell { display: flex; flex-direction: column; height: auto; min-height: calc(100dvh - 150px); gap: 16px; } .chat-view { flex: 0 0 auto; } :deep(.chat-room) { flex: 0 0 auto; height: clamp(360px, 58dvh, 620px); min-height: 360px; } .conversation-welcome { padding: 18px 6px; } .conversation-welcome h2 { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .answer-cursor { animation: none; } }
+
+.conversation-shell { gap: 24px; }.chat-view-header { border-bottom: 1px dashed #d6c4ae; padding-bottom: 18px; }
+.chat-view-title { color: #453a34; }.agent-label { color: #427467; font-weight: 600; }
+.text-button { background: #fffaf2; border-color: #dbc9b1; border-radius: 14px; padding: 10px 13px; color: #6d5b4b; }
+.chat-error,.session-notice { border: 1px dashed #d7c2a8; border-radius: 17px; background: #f5ecdf; }
+.chat-error { background: #f8e9e1; color: #8a4436; }
+.conversation-welcome { text-align: center; max-width: 530px; padding-top: 20px; }
+.welcome-mascot { width: 112px; height: 112px; object-fit: contain; filter: drop-shadow(0 10px 8px #6c523315); }
+.conversation-welcome h2 { color: #453a34; font-weight: 700; }.conversation-welcome p { color: #7b695b; }
+.example-prompts { margin-top: 24px; }.example-prompts button { background: #fffaf2; border-color: #dfcdb5; border-radius: 18px; padding: 16px 18px; color: #615045; box-shadow: 0 3px 0 #e7d9c72b; }
+.example-prompts button:hover { background: #edf0e5; border-color: #779988; }
+@media(max-width:680px) { .conversation-shell { gap: 18px; }.welcome-mascot { width: 88px; height: 88px; }.conversation-welcome { padding: 14px 6px; } }
+
 </style>
