@@ -1,5 +1,44 @@
-# Vue 3 + TypeScript + Vite
+# Zxl AI · 毛绒工作室前端
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue 3 + TypeScript + Vite，统一提供工作台、Agent 对话、企业协作、知识库与学习图谱。主色和组件主题遵循[界面设计约定](../docs/design/plush-studio.md)。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## 启动
+
+使用 Node.js 22.22.2，与仓库 CI 保持一致：
+
+```bash
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5174
+```
+
+打开 http://127.0.0.1:5174 。开发服务将 `/api` 代理到 `http://127.0.0.1:8123`，主服务的允许来源需包含实际前端来源。业务页面使用服务端分配的工作空间和账号；首页与 `/learning` 可直接阅读。后端不可用时显示真实连接错误，不切换成假业务结果。
+
+## 页面入口
+
+| 路径 | 内容 |
+| --- | --- |
+| `/` | 星绒兽工作台、四个功能入口、课程路线入口 |
+| `/chat-room` | Provider 注册表中的 Agent 类型、历史会话、执行与工具事件、引用 |
+| `/multi-agent` | 正式环境中属于当前账号的协作运行；教学模式入口由服务端状态决定 |
+| `/knowledge` | 知识导入、原文与分块、检索和检索实验室；权限由服务端判断 |
+| `/learning` | 28 课双语知识图谱、3D/2D、关系遍历、可拖动阅读窗与个人笔记 |
+
+导航右侧可即时切换中英文，保留原始用户消息和业务事件。个人课程掌握和笔记保存在当前浏览器，不因主题更新自动修改。
+
+## 主题维护
+
+- 共享颜色、圆角、字体和柔软阴影：`src/style.css`。
+- 品牌导航与响应式框架：`src/App.vue`；首页布局：`src/views/Home.vue`。
+- 原创星绒兽素材：`public/brand/stellar-plush.png`；小尺寸浏览器标识：`public/favicon.svg`。
+- 在业务组件中复用 `--color-*` 和 `--plush-*`，保留错误、成功、未知、禁用和焦点状态。
+- 图谱节点及连线使用高对比度画布，主题只统一周边控件和阅读窗；不要模糊正文或更改用户的动态偏好。
+- 添加页面时同时查看中英文、390px 窄屏、长内容和连续交互；同步[截图验收](../docs/images/plush-studio-2026-12-14/README.md)。
+
+## 检查
+
+```bash
+node --experimental-strip-types --test
+npm run build
+```
+
+在本目录运行测试，避免将构建快照或依赖目录当成测试目录。构建检查类型与产物，不能替代实际页面操作；业务调用、真实模型和图谱进度分别记录验证边界。

@@ -1,0 +1,955 @@
+{
+  "scope": "Stellar plush theme. Real browser + authenticated isolated main/Worker/PostgreSQL, no API result mocks. Read-only historical business flows; no new generation, import, deletion or approval.",
+  "main": {
+    "scope": "Clean isolated frontend snapshot + existing real authenticated PG/Worker; no API mocks, no generation/import/delete/approval; deterministic HTTPS fixture idle",
+    "checks": [
+      {
+        "name": "105-home-zh",
+        "expected": "Cream plush home with four functional destinations and loaded mascot",
+        "actual": "PASS",
+        "url": "/",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "106-home-en",
+        "expected": "Home copy and navigation switch to English",
+        "actual": "PASS",
+        "url": "/",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "107-entry-chat-room",
+        "expected": "Actual destination card opens /chat-room; protected business routes require sign-in",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "108-entry-multi-agent",
+        "expected": "Actual destination card opens /multi-agent; protected business routes require sign-in",
+        "actual": "PASS",
+        "url": "/multi-agent",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "109-entry-knowledge",
+        "expected": "Actual destination card opens /knowledge; protected business routes require sign-in",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "110-entry-learning",
+        "expected": "Actual destination card opens /learning; protected business routes require sign-in",
+        "actual": "PASS",
+        "url": "/learning",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "111-login-desktop",
+        "expected": "Blank login form; credentials never captured",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "112-knowledge-manager",
+        "expected": "Maintainer sees existing synthetic Alpha inventory and import controls, no mutations",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "113-knowledge-chunks",
+        "expected": "Existing Alpha chunks and provenance readable",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "114-knowledge-source",
+        "expected": "Source tab shows unchanged synthetic original",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "115-knowledge-readonly-search",
+        "expected": "Real read-only PG retrieval returns existing synthetic Alpha evidence",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "116-retrieval-lab",
+        "expected": "Read-only lab controls, modes and explicit boundary visible; no new search/model run",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "117-retrieval-lab-en",
+        "expected": "Retrieval lab English labels and intact controls",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "118-signed-out",
+        "expected": "Sign-out hides protected knowledge inventory",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "119-chat-employee-initial",
+        "expected": "Employee unified chat initial selection and history list; no new conversation created",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": {
+          "x": 284,
+          "y": 947,
+          "width": 1124,
+          "height": 68
+        }
+      },
+      {
+        "name": "120-chat-history-answer",
+        "expected": "Existing normal conversation displays persisted evidence-backed claim",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": {
+          "x": 284,
+          "y": 947,
+          "width": 1124,
+          "height": 68
+        }
+      },
+      {
+        "name": "121-chat-history-citation",
+        "expected": "Citation button performs authorized source read and shows Alpha original",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": {
+          "x": 284,
+          "y": 947,
+          "width": 1124,
+          "height": 68
+        }
+      },
+      {
+        "name": "122-chat-memory-open",
+        "expected": "Facts panel expands with no preview generation",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": {
+          "x": 284,
+          "y": 947,
+          "width": 1124,
+          "height": 68
+        }
+      },
+      {
+        "name": "123-chat-history-en",
+        "expected": "Existing result renders in English without model dispatch",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": {
+          "x": 284,
+          "y": 946,
+          "width": 1124,
+          "height": 68
+        }
+      },
+      {
+        "name": "124-formal-empty",
+        "expected": "Formal enterprise multi-agent goal form and no selected run; no execution started",
+        "actual": "PASS",
+        "url": "/multi-agent",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "125-formal-empty-en",
+        "expected": "Formal multi-agent English state",
+        "actual": "PASS",
+        "url": "/multi-agent",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "126-graph-3d",
+        "expected": "3D constellation rendered inside plush workspace; no business login required",
+        "actual": "PASS",
+        "url": "/learning",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "127-graph-2d",
+        "expected": "2D graph restores visible nodes and links",
+        "actual": "PASS",
+        "url": "/learning",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "128-graph-lesson-filter",
+        "expected": "Course kind filter exposes exactly 28 lessons",
+        "actual": "PASS",
+        "url": "/learning",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "129-graph-node-reader",
+        "expected": "Selected course opens adjacent reading window and highlights relationships",
+        "actual": "PASS",
+        "url": "/learning?node=lesson-01",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "130-graph-reader-drag",
+        "expected": "Reading window moves through its title bar without changing mastery or notes",
+        "actual": "PASS",
+        "url": "/learning?node=lesson-01",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "131-graph-one-hop",
+        "expected": "One-hop selection mode active and related graph remains rendered",
+        "actual": "PASS",
+        "url": "/learning?node=lesson-01",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "132-graph-two-hop",
+        "expected": "Two-hop expansion active and graph still contains visible nodes",
+        "actual": "PASS",
+        "url": "/learning?node=lesson-01",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "133-graph-return-3d",
+        "expected": "Switching back retains selected lesson and readable adjacent card",
+        "actual": "PASS",
+        "url": "/learning?node=lesson-01",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "134-graph-en",
+        "expected": "Graph controls and reading card switch language",
+        "actual": "PASS",
+        "url": "/learning?node=lesson-01",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "progress-preserved",
+        "actual": "PASS",
+        "expected": "No mastery or notes modified in isolated context",
+        "before": {},
+        "after": {}
+      },
+      {
+        "name": "135-mobile-home",
+        "expected": "390px home layout fits viewport",
+        "actual": "PASS",
+        "url": "/",
+        "overflow": {
+          "viewport": 390,
+          "width": 390
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "136-mobile-nav-login",
+        "expected": "Scrollable mobile navigation opens usable stacked login",
+        "actual": "PASS",
+        "url": "/knowledge",
+        "overflow": {
+          "viewport": 390,
+          "width": 390
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "137-mobile-graph",
+        "expected": "390px graph workspace controls and 3D view",
+        "actual": "PASS",
+        "url": "/learning",
+        "overflow": {
+          "viewport": 390,
+          "width": 390
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "chatInputBounds": null
+      },
+      {
+        "name": "138-mobile-graph-2d",
+        "expected": "Mobile 2D switch preserves visible nodes",
+        "actual": "PASS",
+        "url": "/learning",
+        "overflow": {
+          "viewport": 390,
+          "width": 390
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "chatInputBounds": null
+      }
+    ],
+    "network": [
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/login"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/documents"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/documents/alpha-policy"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/search"
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/logout"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/login"
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent-types"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations/d374f852-9de2-4789-888e-a22c277b86e0"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/skills"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/mcp/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations/ba2dec3e-927e-4618-8c77-5a65cb9834fc"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/documents/alpha-policy"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/multiagent/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      }
+    ],
+    "errors": [],
+    "blocked": []
+  },
+  "chatAfterPanelHeightFix": {
+    "scope": "Clean isolated frontend snapshot + existing real authenticated PG/Worker; no API mocks, no generation/import/delete/approval; deterministic HTTPS fixture idle",
+    "checks": [
+      {
+        "name": "95-chat-employee-initial",
+        "expected": "Employee unified chat initial selection and history list; no new conversation created",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        }
+      },
+      {
+        "name": "96-chat-history-answer",
+        "expected": "Existing normal conversation displays persisted evidence-backed claim",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        }
+      },
+      {
+        "name": "97-chat-history-citation",
+        "expected": "Citation button performs authorized source read and shows Alpha original",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        }
+      },
+      {
+        "name": "98-chat-memory-open",
+        "expected": "Facts panel expands with no preview generation",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        }
+      },
+      {
+        "name": "99-chat-history-en",
+        "expected": "Existing result renders in English without model dispatch",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1440,
+          "width": 1440
+        }
+      },
+      {
+        "name": "100-chat-employee-initial",
+        "expected": "Employee unified chat initial selection and history list; no new conversation created",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "name": "101-chat-history-answer",
+        "expected": "Existing normal conversation displays persisted evidence-backed claim",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "name": "102-chat-history-citation",
+        "expected": "Citation button performs authorized source read and shows Alpha original",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "name": "103-chat-memory-open",
+        "expected": "Facts panel expands with no preview generation",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "name": "104-chat-history-en",
+        "expected": "Existing result renders in English without model dispatch",
+        "actual": "PASS",
+        "url": "/chat-room",
+        "overflow": {
+          "viewport": 1280,
+          "width": 1280
+        }
+      }
+    ],
+    "network": [
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/login"
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent-types"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations/d374f852-9de2-4789-888e-a22c277b86e0"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/skills"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/mcp/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations/ba2dec3e-927e-4618-8c77-5a65cb9834fc"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/documents/alpha-policy"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/login"
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent-types"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations/d374f852-9de2-4789-888e-a22c277b86e0"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/skills"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/mcp/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/conversations/ba2dec3e-927e-4618-8c77-5a65cb9834fc"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/memories"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/learning/knowledge/documents/alpha-policy"
+      }
+    ],
+    "errors": [],
+    "blocked": []
+  },
+  "postchecks": {
+    "allChecksPassed": 45,
+    "fixtureRequestCountBefore": 8,
+    "fixtureRequestCountAfter": 8,
+    "budgetAccountsCompared": 6,
+    "budgetLedgerUnchanged": true,
+    "sourceSnapshotMatchesCurrentOwnedFiles": true,
+    "personalProgressUnchanged": true
+  },
+  "boundaries": [
+    "The initial bear draft is superseded and excluded from final screenshots.",
+    "Initial harness navigation timing and dependency AUTHORITY_DATABASE_MISMATCH failures are recorded in README, not counted as passed.",
+    "Authenticated isolated main/Worker were restarted with the same verified JAR after the PG container network address changed. No database or permission guard was changed.",
+    "The chat expansion failed at 1280x800 before its internal-scroll fix; ten chat states passed afterward.",
+    "No new actual supplier call, deployment update, pending-approval mutation or live orchestration was performed by this theme acceptance."
+  ],
+  "ownedFrontendSourceSha256": {
+    "index.html": "8779d5c6c2d1083c215b705319471c443b022c36954c57f64796a104189da362",
+    "public/favicon.svg": "da7e717cd5969785a291928ebc2f7ea3e83fc1e6b78db0d07a07f047df03f405",
+    "src/App.vue": "6e555ff837685ea309d13ac20131c44f620f032dce3b66c5eb725278e0666259",
+    "src/style.css": "124b555e9e2f903c34b5e39877d03523f641e7b6492ad3fb63b783a237d223c2",
+    "src/views/Home.vue": "e715e3af20e252bcd18351ca94d016eca3419dd4f10ff2738c98eeb79e074d50",
+    "src/views/LearningGraph.vue": "b3b0e5f7684344a280c1863df1fb63048c5ecc5abaa1971c39b5cf44714b3e9d",
+    "src/views/AgentChat.vue": "0a2bce34be0d23dd2b5b4d23efe2df5d52cf3f519b33ff087c026b03d7ae3938",
+    "src/views/FormalMultiAgent.vue": "f6af232f7e71dfb229f61ff9024d463a7c07498cde4f48d15008c829ebf430ef",
+    "src/views/KnowledgeLibrary.vue": "5b5de7517ded959731edd19ca4933e7899b8ce892e93a38cb080af727c558c40",
+    "src/components/AuthGate.vue": "7031f48932c2223da01dc0d7a20a903db687b4ac44b58ef5bab74c27b410e017",
+    "src/components/ConversationSidebar.vue": "91728ad5dcdecba0929989f9dc57f873cc80735c8c0a925300457f83eeff1212",
+    "src/components/ChatRoom.vue": "fd520318751f36b569e3c7fc5aaf4aefba3c04c9bc589471d7c6e478d0dff40a",
+    "src/components/RetrievalLab.vue": "11af1a60ec991e6c63ef824808803427498445e11926564398fea1c4af4f2460",
+    "src/components/RetrievalEvaluation.vue": "3f51afcb7f3ec81f0e68d12182067844892f7e62104c2b8539fe4279be324b0a",
+    "src/components/KnowledgeAnswerCard.vue": "2df9e5c7c94dbadbd6fd97aedd940957e27fa00ad67c6c59ffc109edc8198e36",
+    "src/components/FactMemoryPanel.vue": "2625be3cb46752e768a1c7bd19d459f1e30cd64a11624b814f233385a40ece8f",
+    "src/components/McpToolsPanel.vue": "61babe3a94958c171060dcc6b96bd8929caecb8936203a34128d8c228e77eae9",
+    "src/components/SkillPanel.vue": "ad6ba0263e4abc72abe3215368226e8ae0f0dc78b402a7a14174dbb2edfdd1ef",
+    "src/components/AgentExecutionFlow.vue": "6cbcbaa9eed6cc07f92d8ade0824a229ce784c1c4890dace3a24e4a8c647ffc0",
+    "src/components/TicketApprovalPanel.vue": "73a405888edc1ab0fe91c05b6a1e562b25573f70f1531cb48986a10693b6be9b",
+    "src/components/TicketDraftSubmission.vue": "f85a2f8f59f623b42827a374a3fe19148b401472a7d1d670819831bc78e3ff42",
+    "src/components/ArtifactResultPanel.vue": "73939bfe0af1fd5dc7fc56e494cb05f99808155cfa49f89e95b9a764ee166da0",
+    "src/components/DurableRunEvents.vue": "6135b7003274789637948c3f9b423c7f5a9ad86a163280516c73ef7d3a4c13b6",
+    "src/components/FileDocumentInput.vue": "8f2b55bb847e65b7fd24da3afb05ed12310e89e8844fbb9c869e4afc3dfa6a52",
+    "src/components/McpToolEvidence.vue": "d0c0e317e92ce7963038dd0fc33f4d0c34112a1108984e09b445360fc26dd651",
+    "src/components/SkillRunEvidence.vue": "282bfdea27833c1b03684763f18189cb02e6449738199550e79f0c67cd4d67a5",
+    "src/components/Lesson22Evaluation.vue": "caf87df83830c1df4aae2a855a1da23c2502e7fbdc60c01589ee923ec0cacbb8",
+    "src/components/Lesson23UsageEvidence.vue": "cfc29931697dae32cc02763cc099d0660a888fe0c9c92c86013d0867cab03cf6",
+    "src/learning/graph/catalogue.json": "21e6e2e90aafa3b2f80733b20322cfa4599fd21fb77b4062d5cac0290250f8ab",
+    "public/brand/stellar-plush.png": "9bf48038984b5474b238d765c5e47e771af41e77621f99199c9606c7dc5fc05d"
+  }
+}

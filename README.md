@@ -4,29 +4,23 @@
 
 学习主线：**模型调用 → 上下文与记忆 → 工具调用 → Agent 执行循环 → 多 Agent 编排 → 可靠性与评估**。
 
-当前按 **28课企业知识库与工单助手路线**迭代。第十六课已实现版本化只读 Skill、真实 MCP/PG 知识分析与待审批草稿；下一批推进可信身份与租户授权，第十课 Temporal 对照仍待补齐。完整进度、证据和未覆盖项见[工程交付表](docs/learning/delivery-progress.md)，长期学习入口为 `/learning`。
+当前按 **28课企业知识库与工单助手路线**分批推进，工程实现与验收持续补齐。第23课已接入知识Worker逐次模型预算，并有真实PG并发及真实供应商单例证据，仍有账单对账等未覆盖项，详见[当前实现与边界](docs/learning/23-current-implementation.md)。全课程状态见[工程交付表](docs/learning/delivery-progress.md)，长期学习入口为 `/learning`；不把已有代码或界面截图等同于全部课程结课。
 
 [页面预览](#页面预览) · [功能](#功能与实现范围) · [架构](#架构) · [快速开始](#快速开始) · [API](#主要-api) · [开发指南](#开发指南)
 
 ## 页面预览
 
-以下为实际本地联调页面截图，初始化修正已随第五课提交。图片存放在仓库内，点击可查看原图；后端使用本机现有配置与工作区运行，模型和 MCP 环境仍需按下文准备。
+当前界面采用 **原创星绒兽 + 奶油色工作室**：统一首页、导航、登录、对话、协作、知识库和图谱控件。以下为同版隔离前端在真实浏览器中的截图；业务资料均为合成样例。逐状态操作、测试和边界见[本次验收记录](docs/images/plush-studio-2026-12-14/README.md)，主题变量和素材说明见[界面设计约定](docs/design/plush-studio.md)。
 
-| 统一对话 · 历史恢复 | Agent 协作中心 · 中文 |
+| 工作台 · 星绒与你一起收集灵感 | 统一对话 · 来源就在回答旁 |
 | --- | --- |
-| [![统一对话空间：会话列表、工具记录与刷新后的昵称恢复](docs/images/lesson4-memory-refresh.jpg)](docs/images/lesson4-memory-refresh.jpg) | [![第六课真实执行：任务状态、结束时间与模型调用次数](docs/images/lesson6-success.png)](docs/images/lesson6-success.png) |
-| **恋爱助手 · Agent 类型** | **Agent Hub · English** |
-| [![在统一对话页面选择恋爱助手类型并交流](docs/images/lesson4-agent-types.jpg)](docs/images/lesson4-agent-types.jpg) | [![英文 Agent Hub：任务编排、智能体状态与性能面板](docs/images/agent-hub-en.jpg)](docs/images/agent-hub-en.jpg) |
+| [![星绒工作台、四个功能入口与课程路线](docs/images/plush-studio-2026-12-14/105-home-zh.png)](docs/images/plush-studio-2026-12-14/105-home-zh.png) | [![统一对话的历史回答、引用原文与可见输入框](docs/images/plush-studio-2026-12-14/97-chat-history-citation.png)](docs/images/plush-studio-2026-12-14/97-chat-history-citation.png) |
+| **企业知识库 · 原文与版本** | **学习图谱 · 关联阅读** |
+| [![真实PG中的合成Alpha文档与知识导入区](docs/images/plush-studio-2026-12-14/112-knowledge-manager.png)](docs/images/plush-studio-2026-12-14/112-knowledge-manager.png) | [![星空图谱与可拖动知识阅读窗口](docs/images/plush-studio-2026-12-14/79-graph-return-3d.png)](docs/images/plush-studio-2026-12-14/79-graph-return-3d.png) |
 
-| **第十五课 · 真实 MCP 研究回答** | **学习图谱 · 课程与工程证据** |
-| --- | --- |
-| [![真实工具选择与带来源回答](docs/images/lesson15-acceptance-2026-10-25/32-real-final-answer.jpg)](docs/images/lesson15-acceptance-2026-10-25/README.md) | [![课程阅读与知识关系](docs/images/lesson15-acceptance-2026-10-25/43-learning-lesson15.jpg)](docs/images/lesson15-acceptance-2026-10-25/README.md) |
+顶部 `EN / 中文` 即时切换界面语言；用户消息、模型回复与后端事件保留原文。手机端适配、入口跳转、原文/分块、引用展开、事实面板、图谱筛选与3D/2D切换均分别留有操作截图。页面历史回答来自先前受控模型验收，本次主题测试没有新增生成调用；截图不能当成新一轮真实供应商质量评估，也不代表线上已自动部署。
 
-顶部 `EN / 中文` 按钮切换界面语言，选择保存在浏览器中。用户消息、模型回复和后端事件代码保留原文。
-
-**第十六课 · 版本化 Skill 与待审批草稿**：[完整逐状态验收](docs/images/lesson16-acceptance-2026-10-25/README.md) · [实现与边界](docs/learning/16-implementation.md) · [第十七课任务](docs/learning/17-tenant-authorization-and-tool-policy.md)。
-
-[![真实v2草稿、固定输出版本和未创建状态](docs/images/lesson16-acceptance-2026-10-25/18-live-v2-draft-details.jpg)](docs/images/lesson16-acceptance-2026-10-25/README.md)
+早期工程效果仍保留：[第十五课真实MCP](docs/images/lesson15-acceptance-2026-10-25/README.md)、[第十六课Skill与待审批草稿](docs/images/lesson16-acceptance-2026-10-25/README.md)。课程学习入口始终为 `/learning`，工程实现与个人掌握状态分别记录。
 
 ## 功能与实现范围
 
