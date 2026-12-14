@@ -1,0 +1,74 @@
+{
+  "origin": "https://www.zxldragon.fun",
+  "frontendCommit": "6940f087469da6dc0da3bd1288e1becfaf8427f5",
+  "ciRunId": 49323433356,
+  "ciArtifactId": 16773407923,
+  "indexSha256": "a0a160e0b55ed8b5d9a6ea0fc1bf59c382d96f5ac154e66e8ec4975f7ab5bfce",
+  "mascotSha256": "9bf48038984b5474b238d765c5e47e771af41e77621f99199c9606c7dc5fc05d",
+  "checks": [
+    {
+      "name": "public-artifact-hashes",
+      "actual": "PASS",
+      "expected": "Public HTTPS index and Stellar PNG match the verified CI artifact"
+    },
+    {
+      "name": "01-home-zh",
+      "expected": "Public website renders Stellar home, logo and four workspace cards",
+      "actual": "PASS",
+      "path": "/"
+    },
+    {
+      "name": "02-home-en",
+      "expected": "Public language switch updates home and navigation",
+      "actual": "PASS",
+      "path": "/"
+    },
+    {
+      "name": "03-login",
+      "expected": "Protected public business route shows the styled login form without credentials",
+      "actual": "PASS",
+      "path": "/knowledge"
+    },
+    {
+      "name": "04-graph-3d",
+      "expected": "Public learning route renders 3D canvas",
+      "actual": "PASS",
+      "path": "/learning"
+    },
+    {
+      "name": "05-graph-reader-2d",
+      "expected": "Switching to 2D preserves the selected lesson and themed reading window",
+      "actual": "PASS",
+      "path": "/learning"
+    },
+    {
+      "name": "existing-employee-read-only",
+      "actual": "PASS",
+      "expected": "Existing online employee signs in and reads knowledge status and own conversations; no model or writes"
+    },
+    {
+      "name": "06-mobile-home",
+      "actual": "PASS",
+      "expected": "390px public home fits the viewport"
+    }
+  ],
+  "pageErrors": [],
+  "backendContainersUnchanged": true,
+  "modelCallsIssued": 0,
+  "oldReleaseRetained": true,
+  "tls": "Default Chromium verification, no certificate bypass",
+  "boundary": "Frontend only. Existing employee read-only routes checked; no backend upgrade, model generation, import, approval or migration.",
+  "schemaMigrationApplied": false,
+  "businessMutationsIssued": 0,
+  "authenticationSessionsCreated": true,
+  "backendCommit": "8fb95a7",
+  "backendJarSha256": "d7cfcc0c29c6d387e47f3bfe00fb7e435c43ee34a003d810128ca5a78777a219",
+  "newCiFilesVerified": 22,
+  "retainedOldHashedAssets": 43,
+  "initialReadFailure": {
+    "endpoint": "/api/ai/learning/knowledge/status",
+    "status": 503,
+    "rootCause": "Not established; initial response body was not retained",
+    "subsequentVerification": "Five read-only diagnostic endpoints returned200, then the complete public acceptance passed without backend restart or configuration change"
+  }
+}
