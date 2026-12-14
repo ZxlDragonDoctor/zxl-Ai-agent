@@ -87,4 +87,9 @@ summary{cursor:pointer;font-weight:650;color:var(--color-primary)}
 form,.actions{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:10px}label{display:grid;gap:4px;width:min(100%,21rem)}input,button{border:1px solid var(--color-border);border-radius:7px;padding:6px 9px;color:var(--color-text)}input{width:100%;font:inherit}button{border-color:var(--color-primary);color:var(--color-primary);font-weight:600}button:disabled{opacity:.6}
 .draft{margin-top:10px;padding:9px 12px;border-left:3px solid var(--color-primary);background:var(--color-bg);overflow-wrap:anywhere}
 h2{font-size:16px;margin:0 0 5px}.description{white-space:pre-wrap}.state,.receipt{margin:8px 0;color:var(--color-primary)}p[role=alert]{color:var(--color-error)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+
+.review { border-radius: 20px; border-style: dashed; background: var(--color-surface, #fffaf2); padding: 14px 16px; }
+input,button { border-radius: 12px; padding: 9px 12px; }input { background: var(--color-bg-alt, #f4ecdf); }button { background: var(--color-surface, #fffaf2); }
+.draft { border-radius: 13px; background: var(--color-bg-alt, #f4ecdf); }.receipt { overflow-wrap: anywhere; }
+
 </style>

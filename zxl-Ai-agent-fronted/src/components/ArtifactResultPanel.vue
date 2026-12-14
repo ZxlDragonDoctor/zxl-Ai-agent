@@ -58,4 +58,9 @@ async function act(action: 'read' | 'download' | 'delete') {
 <style scoped>
 .artifact-result{margin:12px 0;padding:12px 14px;border:1px solid var(--color-border);border-left:3px solid var(--color-primary);border-radius:0 9px 9px 0;background:var(--color-bg-alt);font-size:12px}
 .artifact-heading{display:flex;justify-content:space-between;gap:12px}.artifact-heading span,.artifact-expiry{color:var(--color-text-secondary)}.artifact-expiry{margin:5px 0 10px;overflow-wrap:anywhere}.artifact-actions{display:flex;flex-wrap:wrap;gap:8px}button{padding:7px 11px;border:1px solid var(--color-border);border-radius:6px;color:var(--color-text)}button:hover{border-color:var(--color-primary)}button:disabled{opacity:.5}button:focus-visible,pre:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;margin:12px 0 0;padding:10px;border-top:1px solid var(--color-border);font:inherit}p[role=alert]{color:var(--color-error)}
+
+.artifact-result { border-radius: 18px; border-style: dashed; border-left-style: solid; background: var(--color-surface, #fffaf2); padding: 15px 17px; }
+button { border-radius: 12px; padding: 9px 12px; background: var(--color-surface, #fffaf2); }
+pre { border-radius: 12px; border: 1px solid var(--color-border-light, #e8dac6); background: var(--color-bg-alt, #f4ecdf); padding: 12px; font-family: var(--font-mono, ui-monospace, monospace); }
+
 </style>

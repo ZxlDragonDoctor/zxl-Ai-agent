@@ -34,4 +34,8 @@ async function open(hit: McpHit) {
 </template>
 <style scoped>
 .mcp-evidence{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.outcome{color:var(--color-success)}.failure{color:var(--color-error)}.hit{padding:10px 0;border-bottom:1px solid var(--color-border-light)}.hit p{max-height:160px;overflow:auto;white-space:pre-wrap;margin:8px 0}button{border:1px solid var(--color-border);padding:5px 9px;border-radius:6px;color:var(--color-primary);background:var(--color-bg)}button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}.source{padding:12px;background:var(--color-bg-alt);border-radius:8px;margin:12px 0}.source header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}small{color:var(--color-text-secondary)}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:10px}summary{cursor:pointer}
+
+.hit { border-bottom-style: dashed; }.source { border: 1px solid var(--color-border-light, #e8dac6); border-radius: 16px; background: var(--color-bg-alt, #f4ecdf); padding: 14px; }
+button { border-radius: 11px; padding: 8px 11px; background: var(--color-surface, #fffaf2); }pre { font-family: var(--font-mono, ui-monospace, monospace); }
+
 </style>

@@ -171,4 +171,9 @@ input { display: block; margin: 6px 0 10px; max-width: 100%; }
 select { display: block; width: 100%; margin: 6px 0 10px; padding: 8px; border: 1px solid #b9cbdc; border-radius: 6px; color: inherit; background: #fff; font: inherit; }
 .evidence-note { font-size: 12px; line-height: 1.6; color: #52697e; }
 [role="alert"] { color: #992b25; }
+
+.evaluation { border: 1px dashed var(--color-border, #dfcdb5); border-radius: 19px; padding: 16px; color: var(--color-text, #453a34); background: var(--color-surface, #fffaf2); }
+select { border-radius: 12px; border-color: var(--color-border, #dfcdb5); background: var(--color-bg-alt, #f4ecdf); padding: 10px 12px; }.evidence-note { color: var(--color-text-secondary, #786657); }
+[role=alert] { color: var(--color-error, #992b25); }select:focus-visible,input:focus-visible { outline: 3px solid var(--color-primary, #427467); outline-offset: 3px; }
+
 </style>

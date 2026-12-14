@@ -46,4 +46,8 @@ async function submit() {
 button{padding:7px 12px;border:1px solid var(--color-primary);border-radius:7px;color:var(--color-primary);font-weight:600}
 button:disabled{opacity:.6}label{display:block;margin-top:5px;font-size:12px}input{display:block;width:min(100%,22rem);margin-top:4px;padding:5px 7px;border:1px solid var(--color-border);border-radius:5px;font:inherit;color:var(--color-text)}
 p[role=alert]{color:var(--color-error);margin:5px 0}button:focus-visible,input:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+
+.handoff { border: 1px dashed var(--color-border, #dfcdb5); border-left: 3px solid var(--color-primary, #427467); border-radius: 18px; padding: 12px 15px; background: var(--color-surface, #fffaf2); }
+button,input { border-radius: 12px; padding: 9px 12px; }button { background: var(--color-surface, #fffaf2); }input { box-sizing: border-box; background: var(--color-bg-alt, #f4ecdf); }
+
 </style>

@@ -51,4 +51,9 @@ h3{margin:0 0 6px;font-size:15px}p{margin:8px 0}.scope{font-size:12px;color:#567
 .usage-result{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}.usage-result strong{font-size:32px;line-height:1}.usage-result b{font-size:11px;border:1px solid #a1c9b9;border-radius:5px;padding:2px 6px}
 dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}dt{color:#4a665b}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .http-usage{margin-top:16px;padding-top:14px;border-top:1px solid #b9d6ce}
+
+.usage-evidence { border: 1px dashed var(--color-border, #dfcdb5); border-radius: 19px; background: var(--color-surface, #fffaf2); color: var(--color-text, #453a34); padding: 17px; }
+.scope,dt { color: var(--color-text-secondary, #786657); }.usage-result strong { color: var(--color-primary, #427467); }.usage-result b { border-radius: 9px; padding: 4px 8px; border-color: var(--color-border, #dfcdb5); background: var(--color-bg-alt, #f4ecdf); }
+.http-usage { border-top-style: dashed; border-color: var(--color-border, #dfcdb5); }dd { font-family: var(--font-mono, ui-monospace, monospace); }
+
 </style>

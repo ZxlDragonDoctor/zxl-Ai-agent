@@ -109,4 +109,10 @@ async function read() {
 summary{font-weight:650;cursor:pointer}p{margin:8px 0}button{padding:6px 10px;border:1px solid #d5e1da;border-radius:7px;color:inherit}
 button:focus-visible,summary:focus-visible{outline:2px solid #367f6b;outline-offset:3px}ol{list-style:none;padding:0;margin:8px 0}
 li{padding:5px 0;border-bottom:1px solid #e5e9e1}li code{margin-right:8px}p[role=alert]{color:#a45b47}
+
+.event-journal { border: 1px dashed var(--color-border, #dfcdb5); border-radius: 18px; background: var(--color-surface, #fffaf2); color: var(--color-text, #453a34); padding: 14px 16px; }
+button { border-radius: 12px; border-color: var(--color-border, #dfcdb5); padding: 8px 12px; background: var(--color-bg-alt, #f4ecdf); }
+li { border-bottom-style: dashed; border-color: var(--color-border-light, #e8dac6); }li code { font-family: var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+p[role=alert] { color: var(--color-error, #a45b47); }button:focus-visible,summary:focus-visible { outline-color: var(--color-primary, #427467); outline-width: 3px; }
+
 </style>

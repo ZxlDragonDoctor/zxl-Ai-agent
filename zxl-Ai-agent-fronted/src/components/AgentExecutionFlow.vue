@@ -199,4 +199,11 @@ details[open] > .flow-summary .flow-chevron { transform: rotate(180deg); }
 @keyframes turn { to { transform: rotate(360deg); } }
 @keyframes pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .spinning, .tool-spinner, .reasoning-cursor { animation: none; } }
+
+/* Fabric panels keep status colors and technical detail distinct. */
+.tool-card { border-radius: 17px; border-color: var(--color-border, #dfcdb5); background: var(--color-surface, #fffaf2); box-shadow: 0 3px 0 #d6c1a71a; }
+.tool-chip { border-radius: 9px; padding: 2px 8px; background: var(--color-bg-alt, #f4ecdf); }
+.flow-body { border-left-style: dashed; }.tool-details { border-top-style: dashed; }
+.flow-summary:focus-visible,.tool-details summary:focus-visible { border-radius: 8px; outline-width: 3px; }
+
 </style>
