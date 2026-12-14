@@ -101,5 +101,9 @@
       "judgeHttp": 1,
       "tenant": "B"
     }
-  ]
+  ],
+  "crossTenantObservation": "Tenant B executed sequentially after both tenant A runs settled",
+  "simultaneousCrossTenantInFlightTested": false,
+  "periodTokens": 1000,
+  "periodTokenLimitStressTested": false
 }

@@ -13,10 +13,14 @@
 | 知识Agent父执行 | 10项组合，当前Provider显式传父run、30秒原期限、取消及追加权限 | [父run记录](../verification/lesson23-knowledge-parent-budget.md) |
 | 绑定/签票拒绝审计 | 48项组合，预期拒绝提交审计而不签发票据；不吞基础设施异常 | [审计补验](../verification/lesson23/2026-12-11-execution-issuance-audit.md) |
 | 隔离主服务、Worker.main及TLS页面 | 正常结算、引用/历史/语言操作和额度拒绝，真实PG与本地HTTPS固定模型分层核验 | [正常页面](../verification/lesson23/2026-12-12-worker-ui-normal.md)、[额度拒绝](../verification/lesson23/2026-12-12-worker-ui-quota.md) |
+| 租户日调用额度并发 | 25项组合含新2场景：同租户不同run争抢periodCalls=1/2，在途预留及最终HTTP/PG计数一致；B租户在A结算后顺序验证隔离 | [并发记录](../verification/lesson23-worker-period-concurrency-2026-12-14.md)、[实际数值](../verification/lesson23-worker-period-concurrency-2026-12-14.json) |
+| Worker真实供应商单例 | 一次ANSWERED，2次调用均SETTLED，应用观察usage合计812 tokens、reserved0，无业务重试或fallback | [单例记录](../verification/lesson23-worker-real-supplier-2026-12-14.md)、[PG结算](../verification/lesson23-worker-real-supplier-2026-12-14.json) |
 | HTTP预算及可信票据基础 | usage严格校验、期限门控、拒绝后恢复不可重放；历史基础证据分别记录 | [HTTP预算](../verification/lesson23-http-answer-budget.md)、[可信执行](23-trusted-worker-execution.md) |
 
-这些组合包含继承重复回归，不应相加为独立业务场景数，也不是完整企业部署验收。历史真实供应商证据仍保留在[原发送边界记录](23-usage-integration.md)，不自动覆盖此次Worker新接线。
+这些组合包含继承重复回归，不应相加为独立业务场景数，也不是完整企业部署验收。此次Worker新接线已有上表正常真实供应商单例；历史发送边界证据仍保留在[原记录](23-usage-integration.md)，两者范围分别判断。
 
-隔离主服务环境与TLS业务页面已有正常和额度拒绝验收：正常3账户各2次调用/10 tokens；拒绝2账户各1次调用/5 tokens，judge没有增加，旧账户不变。usage=5是固定模型夹具，不是供应商费用。此结果不代表线上部署已更新。下一步仍需新预算链真实供应商调用、并发租户日额度与独立账单审计。Embedding/reranker成本及上下文生命周期容量仍是公开待补边界。个人课程进度和笔记不因代码提交自动改变。
+隔离主服务环境与TLS业务页面已有正常和额度拒绝验收：正常3账户各2次调用/10 tokens；拒绝2账户各1次调用/5 tokens，judge没有增加，旧账户不变。usage=5是固定模型夹具，须与另一次真实供应商单例的812 tokens分开。真实供应商单例不是独立账单审计，qwen-plus是动态别名，也不证明完整业务质量。上述结果均不代表线上部署已更新。
 
-全量回归边界：1ba版本CI实际1102项中1失败、3错误，正在修复；上述专项与页面验收不代表该全量已通过。当前失败涉及旧Provider mock、Servlet配置污染与既有严格期限用例，不能静默省略。
+下一步仍需独立供应商账单对账、embedding/reranker成本及执行上下文生命周期容量验收。新并发专项只验证同租户的两个受控交错；另一租户是在原租户结算后顺序运行，未验证两租户同时在途，也未压力验证periodTokens=1000。个人课程进度和笔记不因代码提交自动改变，本课继续in-progress。
+
+全量回归边界：原1ba版本CI实际1102项中1失败、3错误，涉及旧Provider mock、Servlet测试配置污染和严格期限断言。对应测试契约已分别在dcc792c的[18项专项](../verification/lesson23-provider-ci-contract-2026-12-12.md)与5fa1c25的[27项专项](../verification/lesson23-ci-profile-deadline-2026-12-12.md)中修复验证，不能据此把原全量改写为通过。56c0ce1的[CI运行49131479818](https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/49131479818)原attempt及失败作业重跑，Java均在Maven Central下载parent POM时遇HTTP429，尚未进入测试；两次前端作业均success。该记录不提供全量Java绿的证据，后续完整结果仍需单独核查。

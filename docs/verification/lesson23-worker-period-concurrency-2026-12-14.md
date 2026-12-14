@@ -20,6 +20,8 @@
 
 原始脱敏数值从通过测试的Surefire system-out提取为[观察记录](lesson23-worker-period-concurrency-2026-12-14.json)，不含主体、凭据或正文；HTTP计数为每场景累计，不能把B行的累计generation 3误说成B独自调用3次。
 
+B租户是在A租户的两个运行都结束、账本已结算后顺序执行的。此组没有让A/B两租户同时在途，也没有对periodTokens=1000做压力或竞争验证；该值在这里仅是保持不成为限制因素的部署策略。不能将跨租户顺序隔离结果写成跨租户同时并发或token容量压力验收。
+
 ## 红绿与范围
 
 未接线时startModel明确抛UnsupportedOperationException，2项报错，target/worker-period-red.log。这是新夹具接线前的失败，不是复现生产预算缺陷。真实接线后2项通过；随后补handler错误传播、future终止和脱敏在途观察，再组合回归：新并发2、WorkerAnswerBudgetPgTest 11、WorkerAnswerServletPgTest 8、TenantPeriodBudgetPgTest 3、ScopedModelBudgetFactoryPgTest 1，共25项，零失败/错误/跳过，BUILD SUCCESS，target/worker-period-final.log（2026-12-14 00:13:50 +08:00）。五份XML、当前新源码与测试快照的SHA256已核对；固定基线及摘要见JSON。
