@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Zxl AI</title>
-  <rect width="64" height="64" rx="14" fill="#faf8f5"/>
-  <path d="M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z" fill="#7a9c8c"/>
+  <title>Zxl AI star plush companion</title>
+  <rect width="64" height="64" rx="19" fill="#e5ecde"/>
+  <path d="M34 21Q33 1 47 7Q54 9 52 16" fill="none" stroke="#8ba68b" stroke-width="6" stroke-linecap="round"/>
+  <path d="m52 10 3 5 6 1-4 4 1 6-6-3-5 3 1-6-4-4 6-1Z" fill="#f5dfac" stroke="#bfa77d" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M18 22Q7 12 13 10Q19 6 24 22" fill="#a5b99b" stroke="#7f9b81"/>
+  <path d="M8 43Q6 20 29 18Q47 17 48 39Q56 59 30 59Q5 59 8 43" fill="#a5b99b" stroke="#7f9b81" stroke-width="1.2"/>
+  <ellipse cx="28" cy="34" rx="17" ry="12" fill="#f8ead2"/>
+  <g fill="#584638"><circle cx="21" cy="33" r="2.2"/><circle cx="35" cy="32" r="2.2"/></g>
+  <path d="M25 38q4 4 7-1" fill="none" stroke="#584638" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#dca78c"><circle cx="16" cy="38" r="2.5"/><circle cx="40" cy="37" r="2.5"/></g>
+  <path d="M17 48h23v6q-12 8-23 0Z" fill="#f5e4c7" stroke="#b59c7d" stroke-dasharray="2 2"/>
+  <path d="m22 48-1-4 6-1 2 5m1 0v-5h6v5" fill="#d6b087" stroke="#b59c7d" stroke-width=".8"/>
 </svg>
