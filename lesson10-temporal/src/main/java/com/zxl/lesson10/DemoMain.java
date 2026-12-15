@@ -24,6 +24,7 @@ public final class DemoMain {
     public static void main(String[] args) throws Exception {
         if(args.length<1) throw new IllegalArgumentException("worker | start <operationId> [seconds] | status/confirm/cancel/result/history <operationId>");
         String queue=taskQueue(System.getenv("LESSON10_TASK_QUEUE"));
+        var workerOptions="worker".equals(args[0])?WorkerDeploymentConfiguration.fromEnvironment(System.getenv()):null;
         WorkflowServiceStubs service=WorkflowServiceStubs.newServiceStubs(WorkflowServiceStubsOptions.newBuilder()
             .setTarget(env("LESSON10_TEMPORAL_TARGET","127.0.0.1:17333")).build());
         try {
@@ -33,7 +34,7 @@ public final class DemoMain {
                 PgTicketStore store=new PgTicketStore(required("LESSON10_PG_URL"),required("LESSON10_PG_USER"),required("LESSON10_PG_PASSWORD"));
                 store.migrate();
                 WorkerFactory factory=WorkerFactory.newInstance(client);
-                var worker=factory.newWorker(queue);
+                var worker=factory.newWorker(queue,workerOptions);
                 worker.registerWorkflowImplementationTypes(TicketWorkflowImpl.class);
                 worker.registerActivitiesImplementations(new ControlledTicketActivities(store,Boolean.parseBoolean(env("LESSON10_LOSE_FIRST_RESPONSE","false")),PostCommitPause.fromEnvironment(System.getenv(),java.nio.file.Path.of("target"))),
                     new ControlledDraftReviewActivities());
