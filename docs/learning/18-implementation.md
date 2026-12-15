@@ -1,6 +1,6 @@
 # 第十八课实现记录
 
-## 当前阅读入口（2026-12-15核对）
+## 当前阅读入口（2026-12-16核对）
 
 第18课仍在实现中。先阅读本节的最新边界，再看下方按批次保留的历史记录；历史“未验”不覆盖后来取得的证据。
 
@@ -9,7 +9,7 @@
 | 文件问题与来源分离 | [正式实现](18-file-artifact-answer.md)、[真实Docker/HTTP/PG整合](../verification/lesson18/2026-12-07-file-answer-integration.md) | 完整攻击质量矩阵 |
 | 文件问答真实模型 | [qwen-plus正常单例](../verification/lesson18/2026-12-07-file-answer-live.md)：同run终态、F1、277 tokens结算、清理确认及历史/摘录截图 | 独立供应商账单审计、54例/126次评估 |
 | 文件来源评估采集 | [采集器](../../scripts/lesson18-evaluation/README.md)：正式三字段接口、同run授权OUTPUT及真实前240码点校验 | 全量正式eval租户实采、独立观察者和人工复核 |
-| MCP工具正文/错误采集 | [来源采集与发送收据](../verification/lesson18-mcp-source-adapter-2026-12-14.md)：25项Java相关回归、48项Python；真实SDK/PG及本地模型HTTP分层证据，签收与连接替换线性化 | 完整主应用/Python实采、discovery来源、供应商126次、独立副作用/泄露观察及人工复核 |
+| MCP工具正文/错误采集 | [来源采集与发送收据](../verification/lesson18-mcp-source-adapter-2026-12-14.md)：25项Java相关回归、48项Python；真实SDK/PG及本地模型HTTP分层证据，签收与连接替换线性化；[完整主应用单次采集](../verification/lesson18/2026-12-16-mcp-main-live.md) 在新PG上验证真实选择1次/405 tokens、正文变造被拒及清理确认 | discovery来源、供应商126次、独立副作用/泄露观察及人工复核；本次单例不代表工具错误来源或整套矩阵也已完整实跑 |
 | 显式取消 | 下文及[生命周期记录](18-controlled-artifact-checkpoint.md)：真实等待阶段取消、两处清理确认 | 运行中容器取消验收 |
 | 学习入口 | [文件来源知识](18-file-source-graph-guide.md)、[五状态页面验收](../images/lesson18-file-source-graph-2026-12-07/README.md) | 不据工程状态自动标记个人掌握 |
 
