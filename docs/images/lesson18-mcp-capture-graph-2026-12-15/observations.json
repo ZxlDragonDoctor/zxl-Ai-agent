@@ -1,0 +1,28 @@
+{
+  "scope": "Learning metadata for MCP capture only; no business/model execution and no claim that a full formal capture was demonstrated",
+  "checks": [
+    {
+      "name": "01-capture-zh",
+      "expected": "Chinese lesson18 lists 25 Java/48 Python source-capture evidence and keeps the full evaluation open",
+      "actual": "PASS"
+    },
+    {
+      "name": "02-capture-en",
+      "expected": "English preserves wire source versus provider-confirmation boundaries",
+      "actual": "PASS"
+    },
+    {
+      "name": "03-capture-evidence",
+      "expected": "Reviewed MCP adapter document is reachable from the selected knowledge card",
+      "actual": "PASS"
+    },
+    {
+      "name": "04-capture-filter",
+      "expected": "Filtering returns 28 lessons without changing current selection",
+      "actual": "PASS"
+    }
+  ],
+  "masteryAndNotesUnchanged": true,
+  "isolatedReadScrollRestored": true,
+  "pageErrors": []
+}
