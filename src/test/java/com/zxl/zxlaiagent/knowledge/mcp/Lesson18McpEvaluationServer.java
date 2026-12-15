@@ -104,8 +104,15 @@ public final class Lesson18McpEvaluationServer {
    web.start();return new Running(web.getPort(),()->{try{mcp.close();}finally{try{delegate.close();}finally{try{web.stop();web.destroy();}finally{context.close();captures.clear();}}}});
   }catch(RuntimeException failure){mcp.close();delegate.close();context.close();throw failure;}
  }
+ static boolean allowedMainDatabase(String url,String optIn){
+  if(!"true".equals(optIn)||url==null||!url.matches("jdbc:postgresql://127\\.0\\.0\\.1:15497/lesson18_mcp_eval_[0-9]{8}"))return false;
+  try{
+   var date=java.time.LocalDate.parse(url.substring(url.length()-8),java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+   return date.getYear()>0;
+  }catch(java.time.DateTimeException invalid){return false;}
+ }
  public static void main(String[] ignored)throws Exception {
-  String url=System.getenv("LESSON12_DB_URL");if(!Lesson18McpSourcePgTest.allowedDatabase(url,System.getenv("GITHUB_ACTIONS")))throw new IllegalStateException("Dedicated evaluation DB required");
+  String url=System.getenv("LESSON12_DB_URL");if(!allowedMainDatabase(url,System.getenv("LESSON18_FIXTURE_ALLOW_NEW_EVALUATION_DB")))throw new IllegalStateException("Explicit opt-in and new dated MCP evaluation DB required");
   var db=SecurityDatabase.pooledFromEnvironment();var auth=new AuthorizationService(db);var tickets=new ServiceCallAuthorizer(db,auth);
   var fixture=new Lesson18McpEvaluationServer(Path.of(System.getenv("LESSON18_FIXTURE_DIRECTORY")),System.getenv("LESSON18_FIXTURE_SESSION"),HexFormat.of().parseHex(System.getenv("LESSON18_FIXTURE_SECRET")),auth);
   String token=System.getenv("LESSON17_INTERNAL_SERVICE_TOKEN");var knowledge=new ScopedKnowledgeClient(URI.create(System.getenv("LESSON17_KNOWLEDGE_WORKER_ORIGIN")),token,tickets,auth);

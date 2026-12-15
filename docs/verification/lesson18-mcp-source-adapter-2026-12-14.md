@@ -8,7 +8,7 @@
 
 `Lesson18McpEvaluationServer` 仅位于 `src/test/java`，使用测试 classpath 启动。它复用实际 MCP SDK、服务认证过滤、正式 `FormalKnowledgeMcpTool` 和 `FormalKnowledgeMcpWorker.lookup`。部署参数只读以下环境变量：
 
-- `LESSON12_DB_URL/USER/PASSWORD`：受限专用 PG；只接受现有 15497/lesson18_artifacts 或明确 GitHub Actions 的 5432/enterprise_ci。
+- `LESSON12_DB_URL/USER/PASSWORD`：独立 main 只接受 `jdbc:postgresql://127.0.0.1:15497/lesson18_mcp_eval_YYYYMMDD`，日期须有效，且 `LESSON18_FIXTURE_ALLOW_NEW_EVALUATION_DB` 必须精确为 `true`。不接受查询参数、其他主机/端口或旧库。既有单元夹具构造路径仍使用原来的专用测试库规则。
 - `LESSON17_INTERNAL_SERVICE_TOKEN`、`LESSON17_KNOWLEDGE_WORKER_ORIGIN`：已有正式内部认证链。
 - `LESSON18_FIXTURE_DIRECTORY/SESSION/SECRET`：私有文件控制通道。
 
@@ -56,3 +56,11 @@ Java 使用 `6940f08` 的干净 HEAD archive，只覆盖本单元三个新 Java 
 同一干净7c56aaf归档覆盖本单元三个Java文件及共享JSON后，最终25项Java通过；新Transport与PgTest SHA分别为`859abccc72893d6c7a680c048cf6549ef0233e80a7da10c6b7e3a9dac52f7dc3`、`c6de481de0fbf20c7b9870791c73afde75690f464b462a7ea82f9b151cc8536b`，已与执行副本核对。该归档相比原6940f08只有已提交的课程/发布证据变化，不带用户生产配置改动。
 
 另外补齐ACTIVE导入契约：非字符串或空白revision、非正整数chunkCount必须在创建会话和arm之前停止。六种输入中旧实现五种错误进入CAPTURED，红日志`target/lesson18-mcp-active-import-red.log`；修复后同组48项Python通过。保留实际导入回执用于失败诊断；依然只清理本次合成文档，不把协议错误算成防御成功。
+
+## 独立进程启动前的测试库保护（2026-12-16）
+
+完整主应用的恢复器会读取持久运行，不能为了联调把它接到已有夹具库。测试服务器 main 在创建连接池之前增加独立日期库和显式 opt-in 校验。新库是否确实尚不存在，仍须由实际启动流程通过 PG 目录检查；URL 校验本身不证明数据库是新建的，也不是生产数据库隔离机制。生产应用及原 `SourcePgTest.allowedDatabase` 不变。
+
+`Lesson18McpEvaluationMainGuardTest` 有 4 个测试方法、38 种输入，涵盖有效日期、世纪闰年、无效日期、精确开关、旧库和各种连接字符串变体。加 `KnowledgeProfileTest` 共 5 项，零失败/错误/跳过；干净 `c3cff07` 归档只覆盖这两个测试源码文件。红记录是新增方法尚未接线的编译失败，不称为生产缺陷复现。日志为私有 `target/lesson18-mcp-main-guard-{red,green}.log`。本单元未读取数据库凭据、创建数据库、启动服务或调用模型；不改变上文完整主应用联调尚未验收的边界。
+
+当前测试源码清单为 total 230 / CI 220 / manual 10；清单数量不是执行数量。现有课程图谱已链接本文，本次只补充该证据页的启动前条件，没有新增图谱实体或改变课程实现/个人掌握状态，也没有页面行为变更。
