@@ -1,0 +1,232 @@
+{
+  "scope": "New dedicated lesson18 conversation, actual authenticated history/tool result reads; no API mocks/generation/business writes",
+  "checks": [
+    {
+      "name": "01-dedicated-history-list",
+      "expected": "New isolated identity sees the current lesson18 dedicated conversation, no older stack substituted",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "02-dedicated-conversation",
+      "expected": "Dedicated current conversation and archived execution facts rendered",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "03-execution-facts-open",
+      "expected": "Actual tool name/status visible from saved execution facts",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "04-tool-failure-detail",
+      "expected": "Structured failed result code visible; no successful artifact invented",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "05-tool-failure-english",
+      "expected": "Same saved tool failure persists after language switch, no new dispatch",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "06-history-refreshed",
+      "expected": "Reloading current history does not send chat/model requests",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "07-lesson18-zh",
+      "expected": "Current lesson18 knowledge card displays its actual course content",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "08-lesson18-evidence-zh",
+      "expected": "Lesson18 source/document evidence links are readable",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "09-lesson18-en",
+      "expected": "Same lesson18 node renders English knowledge without changing personal state",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "10-lesson18-evidence-en",
+      "expected": "English evidence section points to same course source/documents",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "11-lesson-kind-filter",
+      "expected": "Actual course filter produces all 28 lessons without changing selected lesson18",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "12-lesson18-2d",
+      "expected": "Switching filtered graph to 2D retains visible nodes and selected course",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "13-lesson18-return-3d",
+      "expected": "Switching back to 3D renders canvas and retains lesson18 reading card",
+      "actual": "PASS",
+      "size": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "mastery-notes-preserved",
+      "actual": "PASS",
+      "boundary": "Reading scrollTop and updatedAt may change, mastery/notes may not"
+    },
+    {
+      "name": "full-progress-restored",
+      "actual": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent-types"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/0ca596c0-f241-4cec-ac95-28a1528cede4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/learning/skills"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/learning/mcp/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/learning/mcp/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/0ca596c0-f241-4cec-ac95-28a1528cede4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/0ca596c0-f241-4cec-ac95-28a1528cede4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent-types"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/0ca596c0-f241-4cec-ac95-28a1528cede4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/learning/skills"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/learning/mcp/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/learning/mcp/status"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "blocked": [],
+  "sourceBaseCommit": "a287ea53be2b61a330065ba038a1922df1506d12",
+  "ownedOverlaySha256": {
+    "zxl-Ai-agent-fronted/src/learning/graph/catalogue.json": "363672ad8c0525f4a6616f70f49b45121e8005471edfff872bbcc7291904589a",
+    "docs/learning/18-implementation.md": "f800d31cddc6eadca1cb2272ce3816a00f09fad094c89e492a9719ee95873c32",
+    "docs/verification/lesson18/2026-12-16-mcp-main-live.md": "debf2c6d698fd5f82dbe8658c0e357ca56a2211fb2a4caf2fadc45dcb1da81d6"
+  },
+  "buildEvidence": {
+    "graphTests": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0
+    },
+    "productionBuild": "vue-tsc + Vite passed; 565 modules; preexisting large chunk warning"
+  },
+  "sourceBoundary": "Clean base a287ea5 plus only three explicitly owned evidence/catalogue overlays. Catalogue summary and new evidence path asserted in Chinese and English.",
+  "readOnlyBoundary": "Only auth/login POST; no generation/capture/import/delete/approval. Dedicated conversation/run IDs checked against private parent access input.",
+  "personalStateBoundary": "Mastery and notes semantically unchanged; reading scroll permitted then full raw progress storage restored after graph unmount, including failure cleanup.",
+  "screenshotCount": 19,
+  "supplementFile": "supplement-observations.json"
+}

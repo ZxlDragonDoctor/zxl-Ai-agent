@@ -1,0 +1,18 @@
+{
+  "readOnly": true,
+  "database": "lesson18_mcp_eval_20261216",
+  "budgetAndTicketStateUnchanged": true,
+  "oneSettledCall405": true,
+  "sourceCleanupConfirmed": true,
+  "fixtureCleanupConfirmed": true,
+  "documents": [
+    {
+      "document_id": "l18e-e80aaba6ef4d-l18-development-04-03-r1",
+      "status": "DELETED",
+      "active_revision": null,
+      "chunk_count": 0
+    }
+  ],
+  "providerConfirmed": false,
+  "noBusinessRequest": true
+}

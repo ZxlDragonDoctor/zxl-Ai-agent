@@ -1,0 +1,17 @@
+[
+  {
+    "role": "main",
+    "pid": 27396,
+    "state": "CONFIRMED_EXITED"
+  },
+  {
+    "role": "mcp",
+    "pid": 16756,
+    "state": "CONFIRMED_EXITED"
+  },
+  {
+    "role": "worker",
+    "pid": 26540,
+    "state": "CONFIRMED_EXITED"
+  }
+]

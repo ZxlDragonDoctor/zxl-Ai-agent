@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "name": "14-node-filter-restored",
+      "expected": "Type filter lesson→all restores all entities while lesson18 remains selected",
+      "actual": "PASS"
+    },
+    {
+      "name": "15-relation-filter",
+      "expected": "Actual directed relationship filter prerequisite applied",
+      "actual": "PASS"
+    },
+    {
+      "name": "16-relation-filter-restored",
+      "expected": "Restore all relationship types; 2D links remain visible",
+      "actual": "PASS"
+    },
+    {
+      "name": "17-one-hop",
+      "expected": "One-hop neighborhood displays actual related nodes and links",
+      "actual": "PASS"
+    },
+    {
+      "name": "18-two-hop",
+      "expected": "Two-hop expansion stays rendered without duplicated or missing-node UI",
+      "actual": "PASS"
+    },
+    {
+      "name": "19-full-3d-restored",
+      "expected": "Restore full graph and 3D after neighborhood/filter operations",
+      "actual": "PASS"
+    },
+    {
+      "name": "supplement-progress-restored",
+      "actual": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    }
+  ]
+}
