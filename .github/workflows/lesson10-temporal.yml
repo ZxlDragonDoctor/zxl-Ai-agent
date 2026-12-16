@@ -3,10 +3,10 @@ name: Lesson 10 Temporal and PostgreSQL
 on:
   push:
     branches: [master]
-    paths: ['lesson10-temporal/**', '.github/workflows/lesson10-temporal.yml']
+    paths: ['lesson10-temporal/**', 'scripts/lesson10-temporal/**', '.github/workflows/lesson10-temporal.yml']
   pull_request:
     branches: [master]
-    paths: ['lesson10-temporal/**', '.github/workflows/lesson10-temporal.yml']
+    paths: ['lesson10-temporal/**', 'scripts/lesson10-temporal/**', '.github/workflows/lesson10-temporal.yml']
   workflow_dispatch:
 
 permissions:
@@ -49,6 +49,10 @@ jobs:
           distribution: temurin
           java-version: '17.0.21.1+2'
           cache: maven
+      - name: Test raw CLI observation decoding without external services
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s scripts/lesson10-temporal -p 'test_cli_json.py'
       - name: Test the standalone module with real PostgreSQL
         run: mvn -B -ntp -f lesson10-temporal/pom.xml verify
       - name: Reject missing, failed or skipped database coverage
