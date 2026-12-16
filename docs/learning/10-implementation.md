@@ -43,3 +43,9 @@ PG 连接仅允许专用 `lesson10_temporal` 数据库，使用 `lesson10_demo` 
 上文“精确提交后杀 Worker 未覆盖”是此前状态。本批使用独立队列和默认关闭的观察钩子，先独立确认 PG 已提交，再结束核对过身份的自有 Worker；同队列恢复后，原 Workflow 的 Create 第二次尝试读回原回执，原 operationId 和截止时间不变，PG 仅一张工单。父任务独立复核历史、回执、PG 计数，并重新运行完整模块：26 项通过，0 失败/错误/跳过。
 
 实现和边界见[提交后恢复](10-postcommit-worker-recovery.md)，普通 Chrome 的真实原流程 Timeline → Event History → 刷新见[截图验收](../images/lesson10-postcommit-2026-12-02/README.md)。本批不覆盖多版本混合领取、任意外部副作用、生产审批或本课 PG 服务器停机，不能据此声称整课所有场景已通过。
+
+## 2026-12-16：部署版本配置与观测协议
+
+新增显式 PINNED 部署配置，不完整配置在连接服务或迁移数据库前拒绝；原有未配置模式保持。模块31项在新独立PG及固定源码CI均通过。新CLI1.5.1/Server1.29.1已核验官方完整SHA，但首次真实路由实验在Query观测解析处中断，不能称服务端路由通过。
+
+观测解析已用实际原始响应复现并修复，10项独立Python测试通过；这10项不是新的Temporal部署实验。接手时原业务截止时间已过，Docker引擎无响应，未重建原Workflow或重启共享环境。详见[版本路由知识](10-worker-deployment-routing.md)、[真实失败与未验范围](../verification/lesson10/2026-12-16-routing-observer.md)。整课仍进行中，混合版本路由、PG停机恢复和本批最终部署UI截图待补；图谱阅读的截图不能替代这些部署验收。
