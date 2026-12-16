@@ -319,7 +319,9 @@ npm run build
 - [第十五课：MCP工具契约与适配](docs/learning/15-mcp-tool-contracts-and-adapters.md)：已实现，[47专项+194回归、真实模型/PG与逐状态截图](docs/learning/15-implementation.md)分层记录；SDK连接生命周期的真实故障与修复也保留。
 - [第十六课：Skill与业务策略](docs/learning/16-skills-business-policies-and-controlled-tools.md)：完整六单元任务已发布，下一批实现可信版本、权限交集、受控步骤和统一页面；不提前开放工单写入。
 
-![真实工具结果与结束原因](docs/images/lesson3-acceptance.jpg)
+新版统一对话页可展开工具名称、调用参数和结构化结果。下图展示第十八课的知识来源复核拦截场景，运行及逐状态截图见[完整链路验收](docs/images/lesson18-full-chain-2026-12-16/README.md)。
+
+![星绒新版统一对话：工具参数、来源复核结果与结束原因](docs/images/lesson18-full-chain-2026-12-16/04-tool-failure-detail.png)
 
 ## 当前边界与后续方向
 
