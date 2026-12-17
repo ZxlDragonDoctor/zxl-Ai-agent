@@ -34,6 +34,6 @@
 
 源码 `90118b0bf26581632cc1a168572ebb1079888801` 的 [独立模块 CI 49591616881](https://github.com/ZxlDragonDoctor/zxl-ai-agent/actions/runs/49591616881) 已成功完成，真实 PG job 的测试与报告守卫均通过。后续 CI 守卫还明确要求新部署配置测试套件存在，并将最低测试数由 26 提升至 31；该守卫代码已用本地实际 Surefire XML 执行通过。固定源码 CI 与后续守卫变更分别记录，不声称前者执行了后者。
 
-这些结果证明配置与现有模块回归，不证明服务端已将真实任务固定到对应版本。混合部署、PG 停机和最终页面仍需独立实跑，不能从 SDK 注册成功推断通过。个人掌握状态不改变。
+上述自动化结果证明配置与原模块回归。后续已取得独立的真实同队列两版本路由、PG等待阶段停机与普通Chrome页面证据，见 [2026-12-16完整实跑](../verification/lesson10/2026-12-16-pinned-routing.md)。服务端实际部署与配置单测分别报告，个人掌握状态不改变。
 
-实际服务初次路由实验在 Query 观测解析处中断；解析修复的10项Python测试与Docker依赖限制另见 [接手记录](../verification/lesson10/2026-12-16-routing-observer.md)。原Workflow和失败保留，未将新实验冒充原流程恢复。
+实际服务初次路由实验在Query观测解析处中断，失败时的10项Python修复和依赖限制见 [接手记录](../verification/lesson10/2026-12-16-routing-observer.md)。后来通过独立Linux引擎入口恢复Docker访问，原47caaa流程从原历史读出TIMED_OUT，随后在明确的新67971实验中取得成功；原Workflow和失败保留，没有把新的成功冒充原流程恢复。

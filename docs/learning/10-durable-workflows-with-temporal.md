@@ -1,6 +1,6 @@
 # 第十课：用 Temporal 对照自建任务恢复
 
-发布日期：2026-10-22。前置：[第九课任务持久化与恢复](09-persistence-and-recovery.md)。**2026-11-29已补独立模块、15项测试、真实持久服务/Worker重启及PG单工单证据，见[实现记录](10-implementation.md)。旧内置UI正常Chrome的CSP失败保留，固定独立UI2.58.1已修复复验；旧历史版本演进等仍待验收，本课保持进行中。**
+发布日期：2026-10-22。前置：[第九课任务持久化与恢复](09-persistence-and-recovery.md)。**当前原六个工程单元已完成验收：31项Java与10项CLI解析检查、固定历史/真实恢复、同队列PINNED两版本、等待阶段PG停机及普通Chrome页面都有分层记录，见[实现记录](10-implementation.md)。个人是否掌握仍由学习者自行记录。**
 
 ## 一、这课解决什么
 
@@ -67,7 +67,7 @@ Workflow 中不直接使用 JDBC、HTTP、模型 SDK、线程池或 `Thread.slee
 | Activity 永久错误 | 是否停止重试，错误是否适合返回用户？ |
 | 实现修改后重放旧历史 | 是否保持确定性？不兼容改动怎样版本化？ |
 
-实现阶段默认使用 `TestWorkflowEnvironment` 做时间跳跃与受控集成检查，并补真实本地服务/Worker 重启记录；用户已于 2026-10-23 授权每课默认测试验收。不能把内存测试服务当成真实持久化重启证据。依据：[Java 测试指南](https://docs.temporal.io/develop/java/best-practices/testing-suite)、[Workflow 版本化](https://docs.temporal.io/develop/java/workflows/versioning)。本课当前只发布任务，尚未实现 Temporal，因此没有这些检查的通过证据。
+实现阶段使用 `TestWorkflowEnvironment` 做时间跳跃与受控集成检查，并补真实本地服务/Worker重启记录；不能把内存测试服务当成真实持久化重启证据。依据：[Java 测试指南](https://docs.temporal.io/develop/java/best-practices/testing-suite)、[Workflow版本化](https://docs.temporal.io/develop/java/workflows/versioning)。本模块及后续实跑已分别提供这些证据，原任务清单保留供练习和复核。
 
 ### 任务六：写一份架构选择记录
 
@@ -93,4 +93,4 @@ Workflow 中不直接使用 JDBC、HTTP、模型 SDK、线程池或 `Thread.slee
 5. 如何修改有旧执行历史的 Workflow？
 6. 对这个项目，什么时候自建 JDBC 恢复足够，什么时候值得引入工作流引擎？
 
-官方资料查阅日期为 2026-10-22。本文是结合本项目的学习设计，不代表仓库已经安装 Temporal 或通过其恢复验收。读完后先画任务一的权威边界，再逐项实现；图谱中第十课保持“待实现”。
+原任务资料查阅日期为2026-10-22；固定实现和实际版本以最新验收记录为准。学习时先画任务一的权威边界，再对照已有源码、测试和真实失败逐项练习；图谱工程完成状态与个人掌握状态分开。

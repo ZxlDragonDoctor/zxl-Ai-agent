@@ -305,7 +305,7 @@ npm run build
 
 超级智能体已支持真实思考与回答流、工具执行卡片、步数预算和明确的结束原因。所有本地工具使用 `success / code / message / data` 契约，MCP 适配保留协议错误；参数等业务失败可回填模型继续解释，未处理执行异常按失败终止。
 
-- [课程地图](docs/learning/README.md) 与 [28 课企业工程路线](docs/learning/enterprise-agent-roadmap.md)。
+- [课程地图](docs/learning/README.md)、[28课最新交付与剩余验收](docs/learning/course-delivery-status.md) 与 [企业工程路线](docs/learning/enterprise-agent-roadmap.md)。
 - [第三课实现与验收](docs/learning/03-acceptance.md)：48 个专项用例、前端构建与真实模型页面记录。
 - [第四课：会话、历史存储与上下文恢复](docs/learning/04-conversations-and-memory.md)：6 项工程任务已实现；[实现记录与页面证据](docs/learning/04-implementation.md) 区分构建、实测与未覆盖范围。
 - [第五课：Plan、Task 与依赖数据流](docs/learning/05-plans-tasks-and-dataflow.md)：六项任务已实现；[实现记录与页面证据](docs/learning/05-implementation.md) 包含真实三任务工单演示及未覆盖范围。
@@ -313,11 +313,11 @@ npm run build
 - [第七课：截止时间、取消与并发容量](docs/learning/07-deadlines-cancellation-and-capacity.md)：任务包已发布，覆盖统一预算、协作取消、资源清理和有界排队。
 - [第十一课：上下文工程、裁剪与摘要](docs/learning/11-context-engineering.md)：统一会话初始预算、完整工具组与可追溯摘录已实现；[测试及边界](docs/learning/11-implementation.md)分别记录自动验收与未覆盖范围。
 - [第十二课：知识接入与增量索引](docs/learning/12-knowledge-ingestion-and-indexing.md)：**PostgreSQL 16.15 + pgvector 0.8.6** 教学主线已实现，保留内存对照；文档版本、原文坐标、去重、并发条件发布、删除与精确检索见[实现与验收](docs/learning/12-implementation.md)。本课22项测试、相关后端共106项通过；真实DashScope 1024维最小链路已实测，真实PG进程重启与逐按钮截图已补录，详见实现记录。业务资料入口 `/knowledge`，课程入口 `/learning?node=lesson-12`。
-- [第十三课：检索、混合召回与重排](docs/learning/13-retrieval-hybrid-and-reranking.md)：独立PG检索与固定22题评测已实现并通过本课集中验收；关键词子串、RRF、规则/HTTP重排与预算边界见[实现记录](docs/learning/13-implementation.md)。第十课 Temporal 仍独立待实现。
+- [第十三课：检索、混合召回与重排](docs/learning/13-retrieval-hybrid-and-reranking.md)：独立PG检索与固定22题评测已实现并通过本课集中验收；关键词子串、RRF、规则/HTTP重排与预算边界见[实现记录](docs/learning/13-implementation.md)。[第十课Temporal](docs/learning/10-implementation.md)已按原六单元完成独立对照验收，包含真实同队列版本路由和PG等待恢复。
 
 - [第十四课：引用、拒答与长期记忆](docs/learning/14-citations-abstention-and-memory.md)：工程已实现；48项专项/186项后端回归、50项前端与真实页面已验证，原始judge门槛未过。分层验收见[实现记录](docs/learning/14-implementation.md)。
 - [第十五课：MCP工具契约与适配](docs/learning/15-mcp-tool-contracts-and-adapters.md)：已实现，[47专项+194回归、真实模型/PG与逐状态截图](docs/learning/15-implementation.md)分层记录；SDK连接生命周期的真实故障与修复也保留。
-- [第十六课：Skill与业务策略](docs/learning/16-skills-business-policies-and-controlled-tools.md)：完整六单元任务已发布，下一批实现可信版本、权限交集、受控步骤和统一页面；不提前开放工单写入。
+- [第十六课：Skill与业务策略](docs/learning/16-skills-business-policies-and-controlled-tools.md)：可信版本、权限交集、快照、回滚与统一页面已实现，见[实现与分层验收](docs/learning/16-implementation.md)；正式身份和审批写入由第17、19课承接。
 
 新版统一对话页可展开工具名称、调用参数和结构化结果。下图展示第十八课的知识来源复核拦截场景，运行及逐状态截图见[完整链路验收](docs/images/lesson18-full-chain-2026-12-16/README.md)。
 
@@ -325,14 +325,12 @@ npm run build
 
 ## 当前边界与后续方向
 
-- **后端启动**：编排初始化已修正；模型、Embedding、MCP 的环境准备与可复现部署仍需完善。
-- **MCP 边界**：本仓库已有只读知识服务；图片搜索子模块的来源仍待补齐。单可信本机SSE不能当多租户MCP网关或生产授权。
-- **上下文传递**：直接依赖实际结果已注入只读快照；后续补充结构化业务产物校验、上下文预算与权威知识。
-- **可观察性**：Agent Hub 已用真实报告替换随机进度；完整事件保存、断线恢复和全局耗时指标仍需完善。
-- **会话存储边界**：统一对话已提供 JSON 历史恢复，当前为单进程、单用户演示；多实例、数据库、身份授权与大历史分页仍需扩展。
-- **长期记忆**：`HierarchicalMemory` 有分层存储与关键词召回结构，尚未接入业务调用链。
-- **运行可靠性**：计划校验、原子状态、超时晚到保护、失败因果和不可变结果已接通；继续完善真实取消、统一截止时间、重试、幂等和并发配额。
-- **质量评估**：在执行耗时与异常统计之外，为代码、研究结果和工具输出增加明确验收标准。
+- **部署**：固定构建、独立角色、PG迁移、备份/回退和CI已有实证；当前线上版本与源码交付分别记录，见[最新交付状态](docs/learning/course-delivery-status.md)。
+- **MCP**：正式链路有可信身份、一次性票据与当前授权检查；课堂单可信SSE及图片搜索子模块的来源边界另列。完整权限与来源攻击矩阵仍按第17、18课补验。
+- **上下文与知识**：初始预算、完整工具轮次裁剪、结构化来源和PG原文复核已接入；真实回答质量及误杀门不能仅靠契约测试证明。
+- **可观察性**：真实执行报告、PG事件、游标SSE恢复及模型日志run关联已有分层证据；完整同版故障矩阵见第26、27课。
+- **会话与记忆**：对话历史仍使用文件持久化，正式身份/资源归属和事实记忆使用PG；记忆提议、确认、更正与隔离已有实现。不要把早期`HierarchicalMemory`演示等同正式事实记忆，也不宣称全部历史已迁移数据库。
+- **可靠性与质量**：截止、取消、重试、幂等和预算已有实现；第18课54例/126次发布门、独立质量校准以及第25–27课的原负载/故障/业务矩阵仍待完成，失败和未覆盖范围保留。
 
 建议学习顺序：先完成一次普通模型调用和一个只读工具，再掌握 Agent 循环，随后进入多 Agent 编排与失败处理，最后接入 RAG、MCP 和质量评估。
 

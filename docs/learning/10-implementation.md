@@ -1,5 +1,11 @@
 # 第十课工程补齐记录
 
+## 当前工程结论（2026-12-17）
+
+按原六个工程单元完成验收：独立工作流/PG幂等、原截止与等待取消、固定历史兼容、真实提交后Worker恢复、同队列两版本PINNED路由、等待阶段PG实际停机恢复和架构决策均有分层证据。31项Java和10项CLI解析测试、固定源码CI、普通Chrome16张页面截图分别记录，个人学习掌握不自动变化。
+
+[最新真实路由与PG恢复](../verification/lesson10/2026-12-16-pinned-routing.md) · [实际页面及最终对账](../images/lesson10-pinned-routing-2026-12-16/README.md) · [ADR-0001](../architecture/adr-0001-workflow-authority.md) · [可编译实验启动器](../../lesson10-temporal/tools/README.md)。主项目保持现有正式PG调度，Temporal是独立对照；当前未部署生产Temporal集群，不声称所有版本的故障组合都已实测。下文按日期保留历史批次和原失败。
+
 日期：2026-11-29。原课程：[用 Temporal 对照自建任务恢复](10-durable-workflows-with-temporal.md)。
 
 第十课此前只有学习任务包，本批补上实际可编译、可运行的独立模块 [lesson10-temporal](../../lesson10-temporal/README.md)，尚未整体验收结课。

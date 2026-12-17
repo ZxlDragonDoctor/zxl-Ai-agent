@@ -1,12 +1,14 @@
 # 企业级 Agent 工程实践与面试路线
 
+**当前状态（2026-12-17）：[28课最新交付与剩余验收](course-delivery-status.md)。** 第10课的版本路由与PG等待恢复已补齐；课程内容和先修顺序继续按本路线阅读，早期占位文字保留历史语境。
+
 制定日期：2026-10-16。适合能写 Spring Boot 接口、正在从零学习 Agent 的开发者。
 
 2026-10-25 更新：用户已授权按批依次完成剩余课程，先推进第十五课，再顺序交付第十六至二十八课，并补齐第十课；已有实现先核实复用，个人学习掌握不自动修改。当前状态、下一批和每课证据见[工程交付进度](delivery-progress.md)。
 
 目标：能够独立设计、实现、部署和排查一个有明确业务边界的 Agent 应用，并在面试中用代码、运行记录和设计决策解释自己的工作。课程知识、先修关系和代码证据现同步维护在前端 `/learning`；图谱建模与维护也作为课程知识的一部分，详见[图谱维护指南](graph/README.md)。
 
-这份路线将原来的 8 课扩展为 28 课。第一课按你的反馈记为已学完，第二课工具链路已接通，第三课四项工程任务已实现并完成专项验收。第四课的统一会话、历史与上下文恢复已实现，证据与边界见[实现记录](04-implementation.md)；第五课已实现计划校验、依赖数据流与真实页面报告，[实现记录](05-implementation.md) 单独列明未覆盖矩阵；第六课已实现原子状态与失败传播，[验收记录](06-implementation.md) 包含 48 个专项与相关回归及页面证据；第七课六项任务已实现并通过受控自动化验收，[验收记录](07-implementation.md) 区分了真实模型和生产边界。第八课单进程重试与工单幂等已实现，12 项新增专项及 4 项预算回归通过，见[验收记录](08-implementation.md)。第九课独立持久化工单实验已实现，见[实现记录](09-implementation.md)；第十课[Temporal 任务包](10-durable-workflows-with-temporal.md)已发布，工程待实现。第十一课已实现统一会话初始上下文预算、完整轮次裁剪与可追溯摘录，18项专项及66项相关回归通过，见[实现记录](11-implementation.md)；第十二课已实现真实PostgreSQL + pgvector知识接入，22项本课测试及相关回归共106项通过、真实1024维Embedding最小链路已验证，见[实现与边界](12-implementation.md)；真实PG进程重启与逐按钮截图已补录，详见第十二课实现记录。第十三课独立链路已实现，34项专项、真实22题与主要页面流程已验收，详见[实现记录](13-implementation.md)。工程完成与个人掌握分别记录，是否掌握通过个人学习状态与独立练习体现。
+这份路线将原来的 8 课扩展为 28 课。第一课按你的反馈记为已学完，第二课工具链路已接通，第三课四项工程任务已实现并完成专项验收。第四课的统一会话、历史与上下文恢复已实现，证据与边界见[实现记录](04-implementation.md)；第五课已实现计划校验、依赖数据流与真实页面报告，[实现记录](05-implementation.md) 单独列明未覆盖矩阵；第六课已实现原子状态与失败传播，[验收记录](06-implementation.md) 包含 48 个专项与相关回归及页面证据；第七课六项任务已实现并通过受控自动化验收，[验收记录](07-implementation.md) 区分了真实模型和生产边界。第八课单进程重试与工单幂等已实现，12 项新增专项及 4 项预算回归通过，见[验收记录](08-implementation.md)。第九课独立持久化工单实验已实现，见[实现记录](09-implementation.md)；第十课[Temporal对照](10-durable-workflows-with-temporal.md)已按原六单元完成工程验收，见[最新记录](10-implementation.md)。第十一课已实现统一会话初始上下文预算、完整轮次裁剪与可追溯摘录，18项专项及66项相关回归通过，见[实现记录](11-implementation.md)；第十二课已实现真实PostgreSQL + pgvector知识接入，22项本课测试及相关回归共106项通过、真实1024维Embedding最小链路已验证，见[实现与边界](12-implementation.md)；真实PG进程重启与逐按钮截图已补录，详见第十二课实现记录。第十三课独立链路已实现，34项专项、真实22题与主要页面流程已验收，详见[实现记录](13-implementation.md)。工程完成与个人掌握分别记录，是否掌握通过个人学习状态与独立练习体现。
 
 ## 1. 两份参考资料怎样使用
 
@@ -203,7 +205,7 @@ flowchart TB
 
 2026-10-26：第十五课和第十六课已实现并分层验收，下一批实施[第十七课可信身份与租户授权](17-tenant-authorization-and-tool-policy.md)，完整任务包已发布，个人掌握不自动改变。当前逐课状态以[交付表](delivery-progress.md)为准。下面保留截至第十四课的原始阶段记录。
 
-前四课的模型、工具、循环与会话工程链路已接通。第四课的构建、真实模型连续对话及未覆盖范围见[实现记录](04-implementation.md)。第五课的 Plan / Task 校验、依赖数据流与真实报告已实现，构建和页面观察见[实现记录](05-implementation.md)。第六课的原子状态、失败传播与统一结果已实现并集中验收，见[记录](06-implementation.md)。第七课的截止时间、取消与容量已通过受控验收；第八课[重试与幂等](08-retries-and-idempotency.md)及[验收](08-implementation.md)已完成单进程实验。第九课独立持久工单实验已实现，边界与证据见[实现记录](09-implementation.md)。按用户选择，第十一课[上下文工程](11-context-engineering.md)已实现并通过定向自动验收，第十二课[知识接入与索引](12-knowledge-ingestion-and-indexing.md)已完成独立PG教学链路，实际测试与未覆盖项见[记录](12-implementation.md)。[第十三课检索与重排](13-retrieval-hybrid-and-reranking.md)独立链路已实现并通过专项、真实PG/模型和主要页面验收，详见[实现记录](13-implementation.md)。第十四课[引用、拒答与长期记忆](14-citations-abstention-and-memory.md)工程与功能验证已完成，原始judge门槛未过，证据见[实现记录](14-implementation.md)。下一课[第十五课MCP工具契约与适配](15-mcp-tool-contracts-and-adapters.md)已发布完整六单元任务，工程待实现：契约、生命周期、协议适配、预算取消、身份与研究Agent接入及分层验收。第十课[Temporal 持久化工作流](10-durable-workflows-with-temporal.md)仍是独立待实现任务包，不作为第十一/十二课硬先修。
+前四课的模型、工具、循环与会话工程链路已接通。第四课的构建、真实模型连续对话及未覆盖范围见[实现记录](04-implementation.md)。第五课的 Plan / Task 校验、依赖数据流与真实报告已实现，构建和页面观察见[实现记录](05-implementation.md)。第六课的原子状态、失败传播与统一结果已实现并集中验收，见[记录](06-implementation.md)。第七课的截止时间、取消与容量已通过受控验收；第八课[重试与幂等](08-retries-and-idempotency.md)及[验收](08-implementation.md)已完成单进程实验。第九课独立持久工单实验已实现，边界与证据见[实现记录](09-implementation.md)。按用户选择，第十一课[上下文工程](11-context-engineering.md)已实现并通过定向自动验收，第十二课[知识接入与索引](12-knowledge-ingestion-and-indexing.md)已完成独立PG教学链路，实际测试与未覆盖项见[记录](12-implementation.md)。[第十三课检索与重排](13-retrieval-hybrid-and-reranking.md)独立链路已实现并通过专项、真实PG/模型和主要页面验收，详见[实现记录](13-implementation.md)。第十四课[引用、拒答与长期记忆](14-citations-abstention-and-memory.md)工程与功能验证已完成，原始judge门槛未过，证据见[实现记录](14-implementation.md)。[第十五课MCP工具契约与适配](15-mcp-tool-contracts-and-adapters.md)已实现，契约、生命周期、协议适配、预算取消、身份及研究Agent接入的分层证据见[实现记录](15-implementation.md)。第十课[Temporal持久化工作流](10-durable-workflows-with-temporal.md)已完成独立教学工程验收，仍不作为第十一/十二课硬先修。
 
 课程开始工程改动前，先解决该次实验所需的启动阻断、凭据外置与依赖配置。当前后端初始化、MCP 获取及前端进度等缺口见 [课程地图](README.md) 与 [项目 README](../../README.md)。这些缺口也会转为有明确范围的工程练习。
 

@@ -1,6 +1,8 @@
 # 从 Spring Boot 开始学习 Agent 开发
 
-当前已交付至[第十六课：版本化 Skill 与受控业务策略](16-skills-business-policies-and-controlled-tools.md)，[实现与分层验收](16-implementation.md)包含真实草稿、版本回退、PG/MCP故障恢复和逐状态截图。[第十七课：可信身份、权限与租户隔离](17-tenant-authorization-and-tool-policy.md)正在实现：PG认证、当前原子Decision、单次票据与HTTP契约基础已有代码和分层证据；正式多租户业务链、模型和页面尚未整体验收，见[进行中的实现记录](17-implementation.md)。[第十八课完整任务包](18-prompt-injection-and-runtime-isolation.md)已发布、工程未实施。第十课 Temporal 对照仍需独立补齐。
+**当前阅读入口（2026-12-17）：[28课最新交付与剩余验收](course-delivery-status.md)。** 第10课已完成原六单元工程验收；第17–27课已存在多批真实实现，不能按下文早期“待实现”概括。以下按日期保留教学与阶段记录，个人掌握单独记录。
+
+早期第十六课批次记录：[第十六课：版本化 Skill 与受控业务策略](16-skills-business-policies-and-controlled-tools.md)，[实现与分层验收](16-implementation.md)包含真实草稿、版本回退、PG/MCP故障恢复和逐状态截图。[第十七课：可信身份、权限与租户隔离](17-tenant-authorization-and-tool-policy.md)正在实现：PG认证、当前原子Decision、单次票据与HTTP契约基础已有代码和分层证据；正式多租户业务链、模型和页面尚未整体验收，见[进行中的实现记录](17-implementation.md)。[第十八课完整任务包](18-prompt-injection-and-runtime-isolation.md)已发布、工程未实施。第十课Temporal对照已于2026-12-17完成原六单元工程验收，见[最新记录](10-implementation.md)。
 
 长期学习入口：[Agent 工程知识图谱](../../zxl-Ai-agent-fronted/src/learning/graph/catalogue.json)（前端 `/learning`），按关系查看完整课程、概念、项目源码、文档证据与参考资料。图谱构建方法本身也作为课程知识维护：[建模与维护指南](graph/README.md)。
 
@@ -16,7 +18,7 @@
 - [28 课工程交付进度与长期执行约定](delivery-progress.md)
 - [参考资料、固定版本与源码导读](reference-guide.md)
 
-当前进度：第一课已学完；第二课工具已接通；第三课四项工程任务已实现并通过 48 个专项用例、前端构建和真实模型页面验收。第四课已实现统一 Agent 会话、JSON 历史与上下文恢复，构建与页面观察见[实现记录](04-implementation.md)，第四课实施时未新增或运行自动测试。第五课已实现严格计划校验、依赖数据流与真实报告，见[实现记录](05-implementation.md)；第六课已实现原子状态与失败传播，48 个专项与相关回归、真实页面及故障记录见[验收记录](06-implementation.md)；第七课已实现共享截止时间、协作取消、实际资源所有权和有界容量，见[验收记录](07-implementation.md)。第八课本地工单重试与幂等已实现并通过 12 项新增专项及 4 项预算回归，见[验收记录](08-implementation.md)；第九课独立持久化工单实验已实现，2026-10-23 补充18项自动测试与16项相关回归共34项通过，见[实现与证据](09-implementation.md)；第十课[Temporal 对照任务包](10-durable-workflows-with-temporal.md)已发布、工程待实现。真实模型压测与生产授权仍未覆盖；第九课跨JVM恢复证据仅限独立实验，不代表原多Agent编排已支持多进程恢复。第十一课已实现统一会话初始上下文预算、完整轮次裁剪与可追溯摘录，18项专项及66项相关回归通过，见[实现记录](11-implementation.md)；第十二课已实现真实PostgreSQL + pgvector知识接入，22项本课测试及相关回归共106项通过、真实1024维Embedding最小链路已验证，见[实现与边界](12-implementation.md)；真实PG进程重启与逐按钮截图已补录，详见第十二课实现记录。第十三课独立链路已实现，34项专项、真实22题与主要页面流程已验收，详见[实现记录](13-implementation.md)。工程完成与个人独立掌握分别记录；学习图谱入口在前端 `/learning`，实现位于[图谱页面](../../zxl-Ai-agent-fronted/src/views/LearningGraph.vue)。
+早期基础课实施记录：第一课已学完；第二课工具已接通；第三课四项工程任务已实现并通过 48 个专项用例、前端构建和真实模型页面验收。第四课已实现统一 Agent 会话、JSON 历史与上下文恢复，构建与页面观察见[实现记录](04-implementation.md)，第四课实施时未新增或运行自动测试。第五课已实现严格计划校验、依赖数据流与真实报告，见[实现记录](05-implementation.md)；第六课已实现原子状态与失败传播，48 个专项与相关回归、真实页面及故障记录见[验收记录](06-implementation.md)；第七课已实现共享截止时间、协作取消、实际资源所有权和有界容量，见[验收记录](07-implementation.md)。第八课本地工单重试与幂等已实现并通过 12 项新增专项及 4 项预算回归，见[验收记录](08-implementation.md)；第九课独立持久化工单实验已实现，2026-10-23 补充18项自动测试与16项相关回归共34项通过，见[实现与证据](09-implementation.md)；第十课[Temporal对照](10-durable-workflows-with-temporal.md)已补齐独立模块、真实路由/恢复与ADR，见[实现记录](10-implementation.md)。真实模型压测与生产授权仍未覆盖；第九课跨JVM恢复证据仅限独立实验，不代表原多Agent编排已支持多进程恢复。第十一课已实现统一会话初始上下文预算、完整轮次裁剪与可追溯摘录，18项专项及66项相关回归通过，见[实现记录](11-implementation.md)；第十二课已实现真实PostgreSQL + pgvector知识接入，22项本课测试及相关回归共106项通过、真实1024维Embedding最小链路已验证，见[实现与边界](12-implementation.md)；真实PG进程重启与逐按钮截图已补录，详见第十二课实现记录。第十三课独立链路已实现，34项专项、真实22题与主要页面流程已验收，详见[实现记录](13-implementation.md)。工程完成与个人独立掌握分别记录；学习图谱入口在前端 `/learning`，实现位于[图谱页面](../../zxl-Ai-agent-fronted/src/views/LearningGraph.vue)。
 
 学习以可见功能、真实执行记录、故障场景和独立改动作为验收依据。断点作为遇到具体故障时的可选定位手段。
 
@@ -133,9 +135,9 @@ Agent Hub 提交目标
 
 第九课：[任务持久化与故障恢复](09-persistence-and-recovery.md)，独立 lesson9-demo 实现六表、Flyway、JDBC 短事务、租约/fencing、同库工单去重和有界恢复 worker；默认文件 H2，可配置 PostgreSQL。实际证据与未覆盖范围见[实现记录](09-implementation.md)，不代表原多 Agent DAG 已实现恢复。
 
-第十课：[用 Temporal 对照自建任务恢复](10-durable-workflows-with-temporal.md)，六项完整任务包括权威边界、Workflow/Activity、超时重试、可恢复等待、故障对照和选型 ADR；本课尚未安装 Temporal 或实现 Worker。
+第十课：[用 Temporal 对照自建任务恢复](10-durable-workflows-with-temporal.md)，六项完整任务包括权威边界、Workflow/Activity、超时重试、可恢复等待、故障对照和选型 ADR；本课已有独立Temporal模块、Worker、真实恢复和版本路由，验收见[实现记录](10-implementation.md)。
 
-第十一课：[上下文工程、裁剪与摘要](11-context-engineering.md)，从第四课会话恢复扩展到预算分配、完整工具组和可追溯摘录；操作、验证与限制见[实现记录](11-implementation.md)。第十课不作为本课的硬先修，仍独立保持待实现。
+第十一课：[上下文工程、裁剪与摘要](11-context-engineering.md)，从第四课会话恢复扩展到预算分配、完整工具组和可追溯摘录；操作、验证与限制见[实现记录](11-implementation.md)。第十课不作为本课的硬先修，其独立教学工程已验收。
 
 第十二课：[知识接入、分块与增量索引](12-knowledge-ingestion-and-indexing.md)，2026-10-24 调整为 **PostgreSQL + pgvector 正式主线，SimpleVectorStore 保留作内存对照与离线单元测试**。任务覆盖真实数据库迁移、维度与检索索引、文档身份、分块、Embedding、增量发布、去重删除、事务并发与重启恢复；必须独立完成真实 PG 集成验收。独立PG教学链路已实现，迁移、事务、并发、检索、重启及截图证据见[实现与验收记录](12-implementation.md)；内存测试不能代替PG通过。
 
