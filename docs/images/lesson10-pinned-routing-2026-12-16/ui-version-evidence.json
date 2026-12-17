@@ -1,0 +1,30 @@
+{
+  "uiVersion": "2.58.1",
+  "versionVisibleInOrdinaryUi": true,
+  "versionScreenshot": "16-deployment-two-versions.png",
+  "origin": "http://127.0.0.1:19369",
+  "bypassCSP": false,
+  "officialArchiveUrl": "https://github.com/temporalio/ui-server/releases/download/v2.58.1/ui-server_2.58.1_windows_amd64.tar.gz",
+  "officialDigestSource": "https://github.com/temporalio/ui-server/releases/expanded_assets/v2.58.1",
+  "archiveSha256": "e8c8a1200f6a9f141cd6c815278e9c4a4b2bf957800d45bcd995dd1422c46ef1",
+  "executableSha256": "472e3e18be55f56a8079a2e46e8640c1bf36a05ee675234ecf2829653b3dba7f",
+  "localArtifactsRehashedAgainstApprovedDigest": true,
+  "actualDeliveredEntryAssets": [
+    {
+      "path": "/_app/immutable/entry/app.DkWjreCj.js",
+      "httpStatus": 200,
+      "sha256": "1142c70f87522933662b42fd99fea64b27e857bfffad10d553896a01813f0acd"
+    },
+    {
+      "path": "/_app/immutable/entry/start.VNfY69a2.js",
+      "httpStatus": 200,
+      "sha256": "20d7091a5f579ffd013ab82cf4accc0d716713c5b1dcbbf79f114744d1552aaf"
+    }
+  ],
+  "sameCompletedRunIdsAsOriginalRuntime": true,
+  "priorUiFailuresRetained": {
+    "container2581WindowsPort19366": "Connection refused; container API503",
+    "embedded2421Port19368": "Ordinary Chrome CSP script-src blocked dynamic module; preserved separate evidence"
+  },
+  "readOnlyScope": "Only actual Timeline, History, reload, Workers, Deployments and visible version lifecycle; no signal/reset/terminate/create/model operation"
+}

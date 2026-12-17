@@ -1,0 +1,31 @@
+{
+  "uiVersion": "2.58.1",
+  "origin": "http://127.0.0.1:19369",
+  "assets": [
+    "http://127.0.0.1:19369/_app/immutable/assets/link.CnDVjfud.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/app.D95uxbML.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/input.D45auRer.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/tooltip.BR5z3zP5.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/menu.Cd1Q8rn4.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/menu-button.BBQw3MF4.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/modal.CMREQPpp.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/radio-control.BV7EEsW5.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/radio-input.D88aELyf.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/extension-slot.K1sBv7RV.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/chip.Csmenrlf.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/combobox.BJ3li0Yg.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/checkbox.Cnw-xo0H.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/2.BHNYpILQ.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/time-picker.BCG2c60q.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/alert.Chw3sOK2.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/option.sxjcjzv5.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/table-cell-with-filter-or-copy-buttons.BBFNdakP.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/column-resize-handle.B7pM8Jaq.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/drawer-content.DN6vkjD-.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/configurable-table-headers-drawer.EqykBiwo.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/native-select.HdCowbeY.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/table-row.CgkICO_y.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/skeleton.D8irV0_j.css",
+    "http://127.0.0.1:19369/_app/immutable/assets/60._WL5dW2_.css"
+  ]
+}

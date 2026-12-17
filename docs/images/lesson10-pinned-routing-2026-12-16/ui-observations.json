@@ -1,0 +1,7476 @@
+{
+  "uiVersion": "2.58.1",
+  "bypassCSP": false,
+  "readOnly": true,
+  "checks": [
+    {
+      "name": "01-fresh-workflow-list",
+      "expected": "Actual new namespace lists both fresh old/new version workflow IDs",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "name": "02-old-timeline",
+      "expected": "Explicit Timeline tab for exact fresh old Workflow and Run ID",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/01a27f6b-392a-7c61-9f62-1659a03ffae4/timeline"
+    },
+    {
+      "name": "03-old-event-history",
+      "expected": "Actual Event History table for old fresh workflow",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/01a27f6b-392a-7c61-9f62-1659a03ffae4/history"
+    },
+    {
+      "name": "04-old-history-refresh",
+      "expected": "Read-only browser reload preserves exact run and history table",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/01a27f6b-392a-7c61-9f62-1659a03ffae4/history"
+    },
+    {
+      "name": "05-new-timeline",
+      "expected": "Explicit Timeline tab for exact fresh new Workflow and Run ID",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/01a27f6b-5655-770c-a8d4-0ba3e9aa6034/timeline"
+    },
+    {
+      "name": "06-new-event-history",
+      "expected": "Actual Event History table for new fresh workflow",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/01a27f6b-5655-770c-a8d4-0ba3e9aa6034/history"
+    },
+    {
+      "name": "07-new-history-refresh",
+      "expected": "Read-only browser reload preserves exact run and history table",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/01a27f6b-5655-770c-a8d4-0ba3e9aa6034/history"
+    },
+    {
+      "name": "08-pgwait-timeline",
+      "expected": "Explicit Timeline tab for exact fresh pgwait Workflow and Run ID",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/01a27f79-5114-7bc2-9a90-a2a5c4cd259e/timeline"
+    },
+    {
+      "name": "09-pgwait-event-history",
+      "expected": "Actual Event History table for pgwait fresh workflow",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/01a27f79-5114-7bc2-9a90-a2a5c4cd259e/history"
+    },
+    {
+      "name": "10-pgwait-signal-history",
+      "expected": "Read-only saved Signal event visible for exact successful PG-outage workflow",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/01a27f79-5114-7bc2-9a90-a2a5c4cd259e/history"
+    },
+    {
+      "name": "11-pgwait-completed-history",
+      "expected": "Original completed event visible; this UI does not independently prove database outage timing",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/01a27f79-5114-7bc2-9a90-a2a5c4cd259e/history"
+    },
+    {
+      "name": "12-pgwait-history-refresh",
+      "expected": "Read-only browser reload preserves exact run and history table",
+      "actual": "PASS",
+      "observation": {},
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/01a27f79-5114-7bc2-9a90-a2a5c4cd259e/history"
+    },
+    {
+      "name": "13-deployment-navigation-not-visible",
+      "expected": "Record actual pinned UI navigation; no deployment capability invented",
+      "actual": "OBSERVED",
+      "observation": {
+        "availableNavigation": [
+          {
+            "text": "Workers",
+            "href": "/namespaces/lesson10-routing-67971fe23c874c87/workers"
+          },
+          {
+            "text": "Codec Server",
+            "href": "https://docs.temporal.io/dataconversion#codec-server"
+          }
+        ],
+        "boundary": "No deployment navigation visible in this UI; routing semantics must be independently verified from server/SDK evidence",
+        "followup": "Workers→Deployments actually exposes deployment and both build IDs in screenshots14–16; no direct primary-nav link was not a capability absence."
+      },
+      "url": "http://127.0.0.1:19369/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/60.BzPzpHUt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D5vNNMPb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dki4bz9n.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/time-picker.BCG2c60q.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DEwh2Tpq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da1aWxX7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Qfw25kaq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dpm4PAgF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-cell-with-filter-or-copy-buttons.BBFNdakP.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zAuy-HVW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/0twu6Xoh.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B73iG29z.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B9pWznMV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ct4ApwMU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bl4K4rAt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/column-resize-handle.B7pM8Jaq.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bbm00FMA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/configurable-table-headers-drawer.EqykBiwo.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C0uSX0jQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BN3k9CZP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyzPlaiA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ds3tWeGN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DjuhSR3-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1ONi4GP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CYOhwKmX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dxbfq6ZJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C8wdBoLV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/60._WL5dW2_.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflow-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/60.BzPzpHUt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D5vNNMPb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dki4bz9n.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/time-picker.BCG2c60q.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DEwh2Tpq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da1aWxX7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Qfw25kaq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dpm4PAgF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-cell-with-filter-or-copy-buttons.BBFNdakP.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zAuy-HVW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/0twu6Xoh.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B73iG29z.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B9pWznMV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ct4ApwMU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bl4K4rAt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/column-resize-handle.B7pM8Jaq.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bbm00FMA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/configurable-table-headers-drawer.EqykBiwo.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C0uSX0jQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BN3k9CZP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyzPlaiA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ds3tWeGN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DjuhSR3-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1ONi4GP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CYOhwKmX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dxbfq6ZJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C8wdBoLV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/60._WL5dW2_.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflow-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/12.DC-P1TP_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZEvmgYLg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CmWzIEDy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CsVgsc8t.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJ_lAihE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvEqOYXP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyRQvZK-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AHp1sC0a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BsO4M3ZZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BeL47lbn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bJgbS3gw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgB-n_89.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/aQ82W6r4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUC854RS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/W-ppcQQG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ChgOpmmc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaiLUD9R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bc6VmlnJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BfT07pWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BIcxIZOw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CBbXcTCF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CtgopFxf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/kPfieP4s.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dugdkt4F.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZeBDRk-b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/78.DZEG-Xvv.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BNSJFpmm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DxdFAWW_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/3uUqJA45.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da791_om.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_WtY5iH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFxTW6Qo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpX23gwQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WCF4Tmhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/number-input.BmMLmE3v.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AodYVlC6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuAHAS72.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9R56qYhR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DMvhtJjt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DDhGIHH6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BMe4v1D8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpiAVv-8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CT123qdd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DSNJQrIs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BTGGab7j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ryxd4uBs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Czj6v8-1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/78.Dfiv-MJb.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/history-reverse"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/64.CeRD_1fx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JTtqoLGa.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cdi_OTH5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D2GyWD-o.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-row.Q0OGf07o.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHTCCF_6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BUWr2ZBB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-table.CrT4l6Dg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQf0zG2b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/workflow-json-navigator.CTRsUs8D.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BSwxf7gj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tab-buttons.DnyiiBd8.css"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/01a27f6b-392a-7c61-9f62-1659a03ffae4/history"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/12.DC-P1TP_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZEvmgYLg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CmWzIEDy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CsVgsc8t.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJ_lAihE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvEqOYXP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyRQvZK-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AHp1sC0a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BsO4M3ZZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BeL47lbn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bJgbS3gw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgB-n_89.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/aQ82W6r4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUC854RS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/W-ppcQQG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ChgOpmmc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaiLUD9R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bc6VmlnJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BfT07pWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BIcxIZOw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CBbXcTCF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CtgopFxf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/kPfieP4s.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dugdkt4F.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZeBDRk-b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/64.CeRD_1fx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JTtqoLGa.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BNSJFpmm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DxdFAWW_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/3uUqJA45.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da791_om.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_WtY5iH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFxTW6Qo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpX23gwQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WCF4Tmhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/number-input.BmMLmE3v.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AodYVlC6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuAHAS72.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9R56qYhR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DMvhtJjt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DDhGIHH6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cdi_OTH5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BMe4v1D8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpiAVv-8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D2GyWD-o.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ryxd4uBs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-row.Q0OGf07o.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHTCCF_6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CT123qdd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BUWr2ZBB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-table.CrT4l6Dg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQf0zG2b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/workflow-json-navigator.CTRsUs8D.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BSwxf7gj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tab-buttons.DnyiiBd8.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DSNJQrIs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BTGGab7j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Czj6v8-1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-old-67971fe23c874c87/history-reverse"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/60.BzPzpHUt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D5vNNMPb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dki4bz9n.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/time-picker.BCG2c60q.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DEwh2Tpq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da1aWxX7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Qfw25kaq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dpm4PAgF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-cell-with-filter-or-copy-buttons.BBFNdakP.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zAuy-HVW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/0twu6Xoh.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B73iG29z.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B9pWznMV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ct4ApwMU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bl4K4rAt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/column-resize-handle.B7pM8Jaq.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bbm00FMA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/configurable-table-headers-drawer.EqykBiwo.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C0uSX0jQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BN3k9CZP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyzPlaiA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ds3tWeGN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DjuhSR3-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1ONi4GP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CYOhwKmX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dxbfq6ZJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C8wdBoLV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/60._WL5dW2_.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflow-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/12.DC-P1TP_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZEvmgYLg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CmWzIEDy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CsVgsc8t.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJ_lAihE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvEqOYXP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyRQvZK-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AHp1sC0a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BsO4M3ZZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BeL47lbn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bJgbS3gw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgB-n_89.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/aQ82W6r4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUC854RS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/W-ppcQQG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ChgOpmmc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaiLUD9R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bc6VmlnJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BfT07pWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BIcxIZOw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CBbXcTCF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CtgopFxf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/kPfieP4s.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dugdkt4F.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZeBDRk-b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/64.CeRD_1fx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JTtqoLGa.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BNSJFpmm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DxdFAWW_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/3uUqJA45.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da791_om.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_WtY5iH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFxTW6Qo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpX23gwQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WCF4Tmhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/number-input.BmMLmE3v.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AodYVlC6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuAHAS72.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9R56qYhR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DMvhtJjt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DDhGIHH6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cdi_OTH5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BMe4v1D8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpiAVv-8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D2GyWD-o.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ryxd4uBs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-row.Q0OGf07o.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHTCCF_6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CT123qdd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BUWr2ZBB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-table.CrT4l6Dg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQf0zG2b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/workflow-json-navigator.CTRsUs8D.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BSwxf7gj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tab-buttons.DnyiiBd8.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DSNJQrIs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BTGGab7j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Czj6v8-1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/history-reverse"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/78.DZEG-Xvv.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/78.Dfiv-MJb.css"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/01a27f6b-5655-770c-a8d4-0ba3e9aa6034/history"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/12.DC-P1TP_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZEvmgYLg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CmWzIEDy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CsVgsc8t.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJ_lAihE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvEqOYXP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyRQvZK-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AHp1sC0a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BsO4M3ZZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BeL47lbn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bJgbS3gw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgB-n_89.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/aQ82W6r4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUC854RS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/W-ppcQQG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ChgOpmmc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaiLUD9R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bc6VmlnJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BfT07pWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BIcxIZOw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CBbXcTCF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CtgopFxf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/kPfieP4s.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dugdkt4F.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZeBDRk-b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/64.CeRD_1fx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JTtqoLGa.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BNSJFpmm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DxdFAWW_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/3uUqJA45.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da791_om.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_WtY5iH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFxTW6Qo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpX23gwQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WCF4Tmhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/number-input.BmMLmE3v.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AodYVlC6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuAHAS72.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9R56qYhR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DMvhtJjt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DDhGIHH6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cdi_OTH5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BMe4v1D8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpiAVv-8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D2GyWD-o.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ryxd4uBs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-row.Q0OGf07o.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHTCCF_6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CT123qdd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BUWr2ZBB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-table.CrT4l6Dg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQf0zG2b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/workflow-json-navigator.CTRsUs8D.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BSwxf7gj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tab-buttons.DnyiiBd8.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DSNJQrIs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BTGGab7j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Czj6v8-1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-routing-new-67971fe23c874c87/history-reverse"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/60.BzPzpHUt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D5vNNMPb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dki4bz9n.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/time-picker.BCG2c60q.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DEwh2Tpq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da1aWxX7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Qfw25kaq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dpm4PAgF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-cell-with-filter-or-copy-buttons.BBFNdakP.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zAuy-HVW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/0twu6Xoh.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B73iG29z.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B9pWznMV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ct4ApwMU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bl4K4rAt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/column-resize-handle.B7pM8Jaq.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bbm00FMA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/configurable-table-headers-drawer.EqykBiwo.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C0uSX0jQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BN3k9CZP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyzPlaiA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ds3tWeGN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DjuhSR3-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1ONi4GP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CYOhwKmX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dxbfq6ZJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C8wdBoLV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/60._WL5dW2_.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflow-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/12.DC-P1TP_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZEvmgYLg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CmWzIEDy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CsVgsc8t.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJ_lAihE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvEqOYXP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyRQvZK-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AHp1sC0a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BsO4M3ZZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BeL47lbn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bJgbS3gw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgB-n_89.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/aQ82W6r4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUC854RS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/W-ppcQQG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ChgOpmmc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaiLUD9R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bc6VmlnJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BfT07pWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BIcxIZOw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CBbXcTCF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CtgopFxf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/kPfieP4s.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dugdkt4F.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZeBDRk-b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/64.CeRD_1fx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JTtqoLGa.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BNSJFpmm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DxdFAWW_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/3uUqJA45.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da791_om.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_WtY5iH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFxTW6Qo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpX23gwQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WCF4Tmhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/number-input.BmMLmE3v.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AodYVlC6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuAHAS72.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9R56qYhR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DMvhtJjt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DDhGIHH6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cdi_OTH5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BMe4v1D8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpiAVv-8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D2GyWD-o.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ryxd4uBs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-row.Q0OGf07o.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHTCCF_6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CT123qdd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BUWr2ZBB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-table.CrT4l6Dg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQf0zG2b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/workflow-json-navigator.CTRsUs8D.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BSwxf7gj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tab-buttons.DnyiiBd8.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DSNJQrIs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BTGGab7j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Czj6v8-1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/history-reverse"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/78.DZEG-Xvv.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/78.Dfiv-MJb.css"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/01a27f79-5114-7bc2-9a90-a2a5c4cd259e/history"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/12.DC-P1TP_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZEvmgYLg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CmWzIEDy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CsVgsc8t.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJ_lAihE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvEqOYXP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyRQvZK-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AHp1sC0a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BsO4M3ZZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BeL47lbn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bJgbS3gw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgB-n_89.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/aQ82W6r4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUC854RS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/W-ppcQQG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ChgOpmmc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaiLUD9R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bc6VmlnJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BfT07pWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BIcxIZOw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CBbXcTCF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CtgopFxf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/kPfieP4s.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dugdkt4F.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ZeBDRk-b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/64.CeRD_1fx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JTtqoLGa.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BNSJFpmm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DxdFAWW_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/3uUqJA45.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da791_om.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_WtY5iH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFxTW6Qo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpX23gwQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WCF4Tmhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/number-input.BmMLmE3v.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/AodYVlC6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuAHAS72.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9R56qYhR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DMvhtJjt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DDhGIHH6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cdi_OTH5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BMe4v1D8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BpiAVv-8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D2GyWD-o.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ryxd4uBs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-row.Q0OGf07o.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHTCCF_6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CT123qdd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BUWr2ZBB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/event-summary-table.CrT4l6Dg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQf0zG2b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/workflow-json-navigator.CTRsUs8D.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BSwxf7gj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tab-buttons.DnyiiBd8.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DSNJQrIs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BTGGab7j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Czj6v8-1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/task-queues/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows/lesson10-pg-wait-outage-07674de3430e4172/history-reverse"
+    },
+    {
+      "method": "GET",
+      "path": "/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/start.VNfY69a2.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/hYkxdp2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI15fvGn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XKyaHtl9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dt-HX3Vu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/entry/app.DkWjreCj.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bwd5kNY7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ck53YWie.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BBKS-IsT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bna-9cPY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMkUkraP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyGOsnAJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/8qSFigyB.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DAdutv4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cp6aHNaE.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B8UK1oE5.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/0.Bf5f5OFl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLYWgwmi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CgLYd2pw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/1.DAwGBrkX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BVcknJ1b.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/iLAdO5qR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDTnH3rw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/50JGvxAO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/link.CnDVjfud.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/H8t19GVA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/app.D95uxbML.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/2.BxoxZ5Iw.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BelWyZaW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/dDN8eQlm.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BgabL8rn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/NzyK0XsH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DHqYPmDQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/UO5qbEPO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/WjQBDvlg.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CMny1MT1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cyro0P2v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C6_5jVbl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Cs1S5EJ_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D4pnSjXk.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BmYiw4hW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DYIQxeEJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/HI07gLhz.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHEocZ51.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BOdSC-Jx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/IIHtdT1Y.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BZPofHdN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CQTdCvxG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/input.D45auRer.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPboUQrX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bol-oFo6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCBNZMhc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C1Xy4LCG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C53t_YU4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C3VrqtZd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/JpmeElfM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C9ceF87U.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/XyBaPIAW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/U9znzVHs.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xGZsnTh7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8EoveGQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RyQCNqJ9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/tooltip.BR5z3zP5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuLa0lEd.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu.Cd1Q8rn4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B4a4hVTo.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/menu-button.BBQw3MF4.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DGtmPkOG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CULahiUL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CCjiQ2iK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BPbm4vdi.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJasVdwL.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0eVVmh_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/modal.CMREQPpp.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DcCDeuVK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-control.BV7EEsW5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D8cSL1ZR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/radio-input.D88aELyf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B3fKy1gK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BjeSJ9t3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bo0SmRhf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/extension-slot.K1sBv7RV.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DtDz5aIP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wN1Gu4ru.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/TlRAyC2d.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/chip.Csmenrlf.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/combobox.BJ3li0Yg.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1pUnJtW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/checkbox.Cnw-xo0H.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9f7b76SX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ClgkqB7V.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/7MngZuyl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BcU4lDQy.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CATfPNv6.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CDXaA-1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/2.BHNYpILQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/5.DsS--zny.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/-drS88en.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Q6jRgHlD.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CvmFurZx.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/nodes/60.BzPzpHUt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D5vNNMPb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dki4bz9n.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/time-picker.BCG2c60q.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DEwh2Tpq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CkqgCVuc.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/alert.Chw3sOK2.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Da1aWxX7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BHqHzZ-S.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/u7dDmpN7.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DLeACv4G.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/SGT9By4N.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Jq5JGBrR.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/xn3ixvN1.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BuyLfPNM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Qfw25kaq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/ooNc0S4g.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bd_GAGL3.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C-D8rXyY.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/wGU1740x.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CKqmE8Cq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/option.sxjcjzv5.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dpm4PAgF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RQYpHNXW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/bSTjG5LM.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CUEvlG0j.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy-6WIWZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-cell-with-filter-or-copy-buttons.BBFNdakP.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zAuy-HVW.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DJf5eDPK.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/zFjC-T4C.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C_nt3AtU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BJxePayU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DOGr2D3v.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BaDskrmC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/9ytSvMzG.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/gFitlXSn.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DgRrm0pJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BQ2_ckvu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CI_eP5-R.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DTEvuzNT.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/FHBeJOEO.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BecrzBgH.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CED-gC1T.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/tBwAYMJl.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dy1w2_9E.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/RBQKN76h.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D0CjID-m.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/0twu6Xoh.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B73iG29z.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B9pWznMV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ct4ApwMU.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bl4K4rAt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/column-resize-handle.B7pM8Jaq.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bbm00FMA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bqg8f5kt.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/drawer-content.DN6vkjD-.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CyQQ6H6P.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/configurable-table-headers-drawer.EqykBiwo.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C0uSX0jQ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BFYGyzKu.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BROU6Wb_.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/native-select.HdCowbeY.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DwCaCsgb.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Bcy_xQQF.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/table-row.CgkICO_y.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/uVDnfU12.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B5AMc_f9.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/skeleton.D8irV0_j.css"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dsw5r-TV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/BN3k9CZP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DyzPlaiA.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Ds3tWeGN.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/DjuhSR3-.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/B1ONi4GP.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CYOhwKmX.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/CxHByDtS.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/D_n15xCf.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/Dxbfq6ZJ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/chunks/C8wdBoLV.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/60._WL5dW2_.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cluster-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system-info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/search-attributes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/ziggy-full-face.Ixaj2qdg.png"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflow-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/lesson10-routing-67971fe23c874c87/workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/_app/immutable/assets/favicon.DCdei8yN.ico"
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "passed": true,
+  "scope": "Fresh same-queue version-routing runs; normal Chrome; read-only list/timeline/history/reload and actually visible deployment/version UI only; not arbitrary rollout controls",
+  "supplements": [
+    "worker-visible-items.json",
+    "deployment-visible-items.json",
+    "deployment-two-versions.json",
+    "ui-version-evidence.json"
+  ],
+  "finalDeploymentObservation": {
+    "via": "Workers→Deployments→exact deployment",
+    "current": "new-review-v1",
+    "drained": "old-b01ea0d",
+    "screenshot": "16-deployment-two-versions.png",
+    "noWriteControlsUsed": true
+  },
+  "actualVersionEvidence": "ui-version-evidence.json",
+  "finalScreenshotCount": 16
+}

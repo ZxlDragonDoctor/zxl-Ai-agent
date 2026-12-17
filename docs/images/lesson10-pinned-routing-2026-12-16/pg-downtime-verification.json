@@ -1,0 +1,9 @@
+{
+  "signalEventTime": "2026-12-16T15:29:49.611123100Z",
+  "pgStoppedAt": "2026-12-16T15:29:48.954040633Z",
+  "pgRestartedAt": "2026-12-16T15:29:50.264893057Z",
+  "signalTimeInsideRealPgDowntime": true,
+  "ownedWorkerProcessesAlive": [],
+  "priorTwoReceiptsUnchanged": true,
+  "totalOperationReceipts": 3
+}

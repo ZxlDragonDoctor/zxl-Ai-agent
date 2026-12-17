@@ -1,0 +1,94 @@
+{
+  "readOnlyThreeRunVerification": true,
+  "threeMatchingSingleReceipts": true,
+  "ownedProcessStops": [
+    {
+      "role": "native-ui-2.58.1",
+      "pid": 10300,
+      "created": 1797434983.398068,
+      "state": "CONFIRMED_EXITED"
+    },
+    {
+      "role": "old-worker",
+      "pid": 14636,
+      "created": 1797434058.594874,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "new-worker",
+      "pid": 29840,
+      "created": 1797434065.2605193,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "old-worker-restored",
+      "pid": 30744,
+      "created": 1797434084.6079931,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "pg-waiting-worker-before-pg-stop",
+      "pid": 28948,
+      "created": 1797434985.0876472,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "pg-waiting-worker-same-build-after-pg-start",
+      "pid": 13908,
+      "created": 1797435015.6353724,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "server",
+      "pid": 28956,
+      "created": 1797433754.8338437,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "server",
+      "pid": 3024,
+      "created": 1797433971.7265174,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "server",
+      "pid": 32128,
+      "created": 1797434027.3262255,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "server-final-observation",
+      "pid": 20888,
+      "created": 1797434226.4873974,
+      "state": "ALREADY_EXITED"
+    },
+    {
+      "role": "server-native-ui",
+      "pid": 29580,
+      "created": 1797434595.5489576,
+      "state": "CONFIRMED_EXITED"
+    }
+  ],
+  "ownedDockerUi": {
+    "containerId": "0ac22baa405beee9b553d8c98599d709b279d6925ca595bc5ffb177dfdfce429",
+    "state": "exited"
+  },
+  "pgBefore": {
+    "containerId": "5c047a28dd791b782f7c85a89009e1e23e8f440c880cea1852b15af3c67b8571",
+    "image": "pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+    "volume": "lesson10-routing-pg-812ac9e01911-data",
+    "port": 19497,
+    "running": true
+  },
+  "pgAfter": {
+    "containerId": "5c047a28dd791b782f7c85a89009e1e23e8f440c880cea1852b15af3c67b8571",
+    "image": "pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+    "volume": "lesson10-routing-pg-812ac9e01911-data",
+    "port": 19497,
+    "running": true
+  },
+  "pgVolumeRetained": true,
+  "otherPgContainersNeverTargeted": true,
+  "activeOwnedProcesses": [],
+  "noWorkflowOrModelRequests": true
+}

@@ -1,0 +1,54 @@
+{
+  "namespace": "lesson10-routing-67971fe23c874c87",
+  "runs": [
+    {
+      "workflowId": "lesson10-routing-old-67971fe23c874c87",
+      "runId": "01a27f6b-392a-7c61-9f62-1659a03ffae4",
+      "operationId": "routing-old-67971fe23c874c87",
+      "deadlineAt": 1797434662961,
+      "buildId": "old-b01ea0d",
+      "state": "SUCCEEDED",
+      "ticketId": "7b000293-4ad9-456d-8a13-9bbf9772eabf",
+      "historyEventCount": 24
+    },
+    {
+      "workflowId": "lesson10-routing-new-67971fe23c874c87",
+      "runId": "01a27f6b-5655-770c-a8d4-0ba3e9aa6034",
+      "operationId": "routing-new-67971fe23c874c87",
+      "deadlineAt": 1797434670436,
+      "buildId": "new-review-v1",
+      "state": "SUCCEEDED",
+      "ticketId": "a110aea7-67ed-4880-9aaa-2a1dd13b2e9b",
+      "historyEventCount": 29
+    },
+    {
+      "workflowId": "lesson10-pg-wait-outage-07674de3430e4172",
+      "runId": "01a27f79-5114-7bc2-9a90-a2a5c4cd259e",
+      "operationId": "pg-wait-outage-07674de3430e4172",
+      "deadlineAt": 1797435886631,
+      "buildId": "new-review-v1",
+      "state": "SUCCEEDED",
+      "ticketId": "586fa621-4b9a-4ff7-918f-d4e49dc78de6",
+      "historyEventCount": 31
+    }
+  ],
+  "pg": [
+    {
+      "operation_id": "pg-wait-outage-07674de3430e4172",
+      "ticket_id": "586fa621-4b9a-4ff7-918f-d4e49dc78de6",
+      "tickets": 1
+    },
+    {
+      "operation_id": "routing-new-67971fe23c874c87",
+      "ticket_id": "a110aea7-67ed-4880-9aaa-2a1dd13b2e9b",
+      "tickets": 1
+    },
+    {
+      "operation_id": "routing-old-67971fe23c874c87",
+      "ticket_id": "7b000293-4ad9-456d-8a13-9bbf9772eabf",
+      "tickets": 1
+    }
+  ],
+  "noNewWorkflowOrSignal": true,
+  "noPaidModel": true
+}

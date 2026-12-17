@@ -1,0 +1,25 @@
+{
+  "scope": "PostgreSQL stopped and restarted during confirmation wait with pollers stopped; not an in-flight transaction fault",
+  "namespace": "lesson10-routing-67971fe23c874c87",
+  "workflowId": "lesson10-pg-wait-outage-07674de3430e4172",
+  "runId": "01a27f79-5114-7bc2-9a90-a2a5c4cd259e",
+  "operationId": "pg-wait-outage-07674de3430e4172",
+  "deadlineAt": 1797435886631,
+  "buildId": "new-review-v1",
+  "sameContainerId": "5c047a28dd791b782f7c85a89009e1e23e8f440c880cea1852b15af3c67b8571",
+  "sameVolume": "lesson10-routing-pg-812ac9e01911-data",
+  "signalDurableWhilePgStopped": true,
+  "outcome": {
+    "state": "SUCCEEDED",
+    "operationId": "pg-wait-outage-07674de3430e4172",
+    "ticketId": "586fa621-4b9a-4ff7-918f-d4e49dc78de6",
+    "errorCode": null
+  },
+  "pg": {
+    "operations": 1,
+    "tickets": 1,
+    "ticketId": "586fa621-4b9a-4ff7-918f-d4e49dc78de6"
+  },
+  "noPaidModel": true,
+  "workersStopped": true
+}

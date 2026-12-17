@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "name": "01-lesson10-zh",
+      "expected": "Engineering completion includes PINNED routing and PG waiting recovery; personal learning state remains separate",
+      "actual": "PASS"
+    },
+    {
+      "name": "02-decoder-evidence-zh",
+      "expected": "New source path and observation-failure document are available in the evidence list",
+      "actual": "PASS"
+    },
+    {
+      "name": "03-lesson10-en",
+      "expected": "English card shows accepted engineering scope with explicit production boundaries",
+      "actual": "PASS"
+    },
+    {
+      "name": "04-observer-evidence-en",
+      "expected": "English evidence list preserves the routing-failure record",
+      "actual": "PASS"
+    },
+    {
+      "name": "05-course-filter-2d",
+      "expected": "Course filter lists 28 lessons and selected lesson remains readable in 2D",
+      "actual": "PASS"
+    },
+    {
+      "name": "06-relation-filter",
+      "expected": "Actual relationship filter applies without losing the selected node",
+      "actual": "PASS"
+    },
+    {
+      "name": "07-restore-full-3d",
+      "expected": "Restoring all relationship types and returning to 3D preserves the reading window",
+      "actual": "PASS"
+    },
+    {
+      "name": "original-learning-progress-restored",
+      "actual": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    }
+  ],
+  "scope": "Anonymous public learning graph only; existing main18741 auth/status GET, no Docker/Temporal business checks, login or models",
+  "source": {
+    "baseCommit": "224cd88d8681e75f8253e43139aaebb333563394",
+    "overlay": "zxl-Ai-agent-fronted/src/learning/graph/catalogue.json",
+    "trackedJsonImports": [
+      "docs/images/lesson22-access-batch-2026-11-18/dev-report.json",
+      "docs/images/lesson22-access-batch-2026-11-18/holdout-report.json",
+      "docs/images/lesson22-device-batch-2026-11-18/holdout-report.json",
+      "docs/images/lesson22-empty-batch-2026-11-18/report.json",
+      "docs/images/lesson22-hardware-2026-11-18/report.json",
+      "docs/images/lesson22-live-2026-11-15/report.json",
+      "docs/images/lesson22-mechanisms-2026-11-19/dev-report.json",
+      "docs/images/lesson22-mechanisms-2026-11-19/holdout-report.json",
+      "docs/images/lesson23-period-live-2026-11-23/http-usage.json",
+      "docs/images/lesson23-usage-2026-11-20/abstention-report.json",
+      "docs/images/lesson23-usage-2026-11-20/http-usage.json",
+      "docs/images/lesson23-usage-2026-11-20/live-usage.json"
+    ],
+    "overlaySha256": "99356c169aa2f5ca0ca37876ce440b9b51d5594b7ae775fc9a9453ccfdbd117e"
+  },
+  "engineeringState": "completed",
+  "personalState": "Original progress keys restored after reading; no mastery action performed",
+  "buildEvidence": {
+    "graphTestsPassed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "productionBuild": "vue-tsc + Vite passed; only existing large-chunk warning"
+  }
+}

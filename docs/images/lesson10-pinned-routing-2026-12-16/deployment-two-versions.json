@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "name": "16-deployment-two-versions",
+      "actual": "PASS",
+      "expected": "Exact registered deployment shows both old-b01ea0d and new-review-v1 as visible UI versions"
+    }
+  ],
+  "links": [
+    {
+      "text": "Codec Server",
+      "href": "https://docs.temporal.io/dataconversion#codec-server"
+    },
+    {
+      "text": "new-review-v1",
+      "href": "/namespaces/lesson10-routing-67971fe23c874c87/workflows?query=TemporalWorkerDeploymentVersion%3D%22lesson10-routing-67971fe23c874c87%3Anew-review-v1%22"
+    },
+    {
+      "text": "old-b01ea0d",
+      "href": "/namespaces/lesson10-routing-67971fe23c874c87/workflows?query=TemporalWorkerDeploymentVersion%3D%22lesson10-routing-67971fe23c874c87%3Aold-b01ea0d%22"
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "uiVersion": "2.58.1"
+}

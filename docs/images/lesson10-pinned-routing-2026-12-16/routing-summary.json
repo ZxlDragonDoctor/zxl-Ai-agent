@@ -1,0 +1,82 @@
+{
+  "namespace": "lesson10-routing-67971fe23c874c87",
+  "taskQueue": "lesson10-routing-67971fe23c874c87",
+  "deployment": "lesson10-routing-67971fe23c874c87",
+  "server": "1.29.1",
+  "sdk": "1.31.0",
+  "cli": "1.5.1",
+  "ui": "2.58.1 native Windows",
+  "uiOrigin": "http://127.0.0.1:19369",
+  "noPaidModel": true,
+  "priorObservationErrorsRetained": [
+    "UI docker run timeout with actual created container",
+    "protobuf zero count omitted",
+    "final deployment describe required --name"
+  ],
+  "workflows": [
+    {
+      "role": "old",
+      "workflowId": "lesson10-routing-old-67971fe23c874c87",
+      "runId": "01a27f6b-392a-7c61-9f62-1659a03ffae4",
+      "buildId": "old-b01ea0d",
+      "operationId": "routing-old-67971fe23c874c87",
+      "deadlineAt": 1797434662961,
+      "activities": [
+        "Draft",
+        "Create"
+      ],
+      "outcome": {
+        "state": "SUCCEEDED",
+        "operationId": "routing-old-67971fe23c874c87",
+        "ticketId": "7b000293-4ad9-456d-8a13-9bbf9772eabf",
+        "errorCode": null
+      }
+    },
+    {
+      "role": "new",
+      "workflowId": "lesson10-routing-new-67971fe23c874c87",
+      "runId": "01a27f6b-5655-770c-a8d4-0ba3e9aa6034",
+      "buildId": "new-review-v1",
+      "operationId": "routing-new-67971fe23c874c87",
+      "deadlineAt": 1797434670436,
+      "activities": [
+        "Draft",
+        "ReviewDraft",
+        "Create"
+      ],
+      "outcome": {
+        "state": "SUCCEEDED",
+        "operationId": "routing-new-67971fe23c874c87",
+        "ticketId": "a110aea7-67ed-4880-9aaa-2a1dd13b2e9b",
+        "errorCode": null
+      }
+    }
+  ],
+  "pg": [
+    {
+      "operation_id": "routing-new-67971fe23c874c87",
+      "ticket_id": "a110aea7-67ed-4880-9aaa-2a1dd13b2e9b",
+      "tickets": 1
+    },
+    {
+      "operation_id": "routing-old-67971fe23c874c87",
+      "ticket_id": "7b000293-4ad9-456d-8a13-9bbf9772eabf",
+      "tickets": 1
+    }
+  ],
+  "oldPinnedWhileOnlyNewPolls": true,
+  "observationCompletedAfterReadonlyRecovery": true,
+  "pgOutageNotYetRun": false,
+  "pageAcceptance": "BROWSER_CAPTURE_PASSED_ROOT_REVIEW_PENDING",
+  "priorContainerUiTransportFailureRetained": true,
+  "embedded2421CspFailureRetained": true,
+  "pgWaitingOutageVerified": true,
+  "pgWaitingOutageEvidence": "pg-waiting-outage-dbd73c442314/summary.public.json",
+  "pgWaitingOutageScope": "PG stopped/start while confirmation waits and pollers stopped; not in-flight transaction failure",
+  "completedHistoriesPersistedAcrossServerRestart": true,
+  "temporalWaitingRecoveryEvidence": "docs/images/lesson10-temporal-2026-11-29/restart-observation.json (Server1.28.0/SDK1.31.0)",
+  "sameVersionAllMatrixClaim": false,
+  "pageEvidence": "target/lesson10-routing-ui-prepare-20261216/capture-native-2581",
+  "bypassCsp": false,
+  "readOnlyBrowserRequests": true
+}
