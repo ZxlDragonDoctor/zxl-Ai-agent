@@ -75,19 +75,19 @@ mvn -f lesson10-temporal/pom.xml exec:java -Dexec.mainClass=com.zxl.lesson10.Dem
 
 在专属 Worker 终端设置 `LESSON10_LOSE_FIRST_RESPONSE=true` 可注入“业务已提交、Activity 未返回”故障：新提交后抛出可重试错误，下一次 Activity 读取原操作回执。生产发布前应删除教学故障入口或限制在专属教学环境。
 
-## ADR 草案：暂不迁移主应用调度器
+## ADR：正式链路保持单一调度权威
 
 选择隔离实验：保留第九课调度器用于 lease/fencing/短事务教学；使用 Temporal 对照事件历史、等待和 Activity 重试。两套调度器不领取同一任务。
 
 收益是减少自行维护流程恢复逻辑；代价是增加 Temporal 服务、Worker 部署、历史兼容和运维负担。无论选哪种调度器，业务 operationId、指纹冲突检测、数据库唯一约束和权限校验都不能删除。
 
-本次真实 PG 测试证明业务去重和事务行为，真实服务/Worker重启记录另列，二者不混用。固定受控旧历史已通过本次新增步骤的兼容性验证；待完成更多服务/Worker 故障矩阵与实际版本部署实验后，依据真实结果决定是否将 Temporal 引入正式多 Agent 流程。未通过这些验收前不迁移主项目，不把教学 Signal 暴露为生产审批。
+采纳的架构选择、责任比较、迁移及回退约束见 [ADR-0001](../docs/architecture/adr-0001-workflow-authority.md)：当前正式 PG 调度与 Temporal 独立实验分开，两套调度器不领取同一任务。实际 PG、历史与服务恢复证据分别记录，不把教学 Signal 暴露为生产审批。混合版本实验用的固定旧/新构建启动器和说明见 [tools](tools/README.md)，普通新 Worker 可直接通过 `LESSON10_DEPLOYMENT_NAME` 和 `LESSON10_BUILD_ID` 配置 PINNED 行为。
 
 ## 持续集成
 
 提交 PG 后终止 Worker、恢复原 Workflow 并取回原回执的独立演练，见[提交后故障恢复](../docs/learning/10-postcommit-worker-recovery.md)。显式故障注入要求以本模块目录作为工作目录；默认不开启，也不改变原任务队列。
 
-独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求七个测试类齐全、至少26项且零失败/错误/跳过，包括提交后观察与默认关闭测试。它只证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。流水线本地报告门禁已执行，云端结论以实际运行记录为准。
+独立工作流 .github/workflows/lesson10-temporal.yml 使用固定PG镜像和Java17执行模块verify，要求八个测试类齐全、至少31项且零失败/错误/跳过，另运行10项Python CLI观测解析检查。它证明Temporal测试环境和真实PG，不运行持久开发服务重启或普通浏览器。固定源码 `df79088` 的两个CI均已通过；最新真实服务、版本路由和页面证据以课程实现记录为准，不把不同范围结果相加为覆盖率。
 
 ## Chrome 158+ 教学UI兼容
 
