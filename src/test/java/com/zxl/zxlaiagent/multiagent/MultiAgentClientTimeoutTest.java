@@ -26,4 +26,23 @@ class MultiAgentClientTimeoutTest {
             assertTrue(received.await(1, TimeUnit.SECONDS)); assertEquals(1, release.getCount());
         } finally { release.countDown(); server.stop(0); }
     }
+    @Test void realPostStreamsBodyAndClosesNormalResponse() throws Exception {
+        var received = new java.util.concurrent.atomic.AtomicReference<String>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/post", exchange -> {
+            try (exchange) {
+                received.set(new String(exchange.getRequestBody().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+                byte[] response = "accepted".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, response.length);
+                exchange.getResponseBody().write(response);
+            }
+        }); server.start();
+        try {
+            var client = RestClient.builder().requestFactory(MultiAgentModelFactory.requestFactory(new RuntimeSettings())).build();
+            assertEquals("accepted", client.post().uri("http://127.0.0.1:" + server.getAddress().getPort() + "/post")
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .body("{\"message\":\"streaming\"}").retrieve().body(String.class));
+            assertEquals("{\"message\":\"streaming\"}", received.get());
+        } finally { server.stop(0); }
+    }
 }

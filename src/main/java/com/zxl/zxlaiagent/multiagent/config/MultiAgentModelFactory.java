@@ -6,6 +6,7 @@ import com.alibaba.cloud.ai.dashscope.chat.DashScopeChatModel;
 import com.zxl.zxlaiagent.multiagent.runtime.RuntimeSettings;
 import org.springframework.ai.retry.RetryUtils;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.retry.support.RetryTemplate;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -21,17 +22,17 @@ public final class MultiAgentModelFactory {
         String baseUrl = choose(chat.getBaseUrl(), connection.getBaseUrl());
         String key = choose(chat.getApiKey(), connection.getApiKey());
         String workspace = choose(chat.getWorkspaceId(), connection.getWorkspaceId());
-        JdkClientHttpRequestFactory requests = requestFactory(limits);
+        ClientHttpRequestFactory requests = requestFactory(limits);
         DashScopeApi api = new DashScopeApi(baseUrl, key, workspace, RestClient.builder().requestFactory(requests),
                 WebClient.builder(), RetryUtils.DEFAULT_RESPONSE_ERROR_HANDLER);
         // 应用只提供一次调用；重试策略由第八课显式管理，避免底层继续偷偷发起请求。
         return new DashScopeChatModel(api, chat.getOptions(), null, List.of(), RetryTemplate.builder().maxAttempts(1).build());
     }
-    public static JdkClientHttpRequestFactory requestFactory(RuntimeSettings limits) {
+    public static ClientHttpRequestFactory requestFactory(RuntimeSettings limits) {
         var client = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(limits.getConnectTimeoutMs())).build();
         var factory = new JdkClientHttpRequestFactory(client);
         factory.setReadTimeout(Duration.ofMillis(limits.getRequestTimeoutMs()));
-        return factory;
+        return new TimeoutNormalizingClientHttpRequestFactory(factory);
     }
     private static String choose(String specific, String fallback) { return specific != null && !specific.isBlank() ? specific : fallback; }
 }
