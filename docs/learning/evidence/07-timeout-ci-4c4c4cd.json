@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "4c4c4cd6b30494cc475993d70025585c0494dcbc",
+  "runId": 50356175907,
+  "url": "https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/50356175907",
+  "javaJob": {"id":155345986083,"conclusion":"success","tests":1133,"failures":0,"errors":0,"skipped":0},
+  "frontendJob": {"id":155345985629,"conclusion":"success"},
+  "evidence": "GitHub connector job status and Java job logs inspected; BUILD SUCCESS at 2026-12-18T18:11:29Z",
+  "boundary": "This revision contains the timeout-origin fix. Subsequent uncommitted knowledge-error translations and catalogue updates are outside this CI result. Does not prove live provider or full lesson acceptance."
+}
