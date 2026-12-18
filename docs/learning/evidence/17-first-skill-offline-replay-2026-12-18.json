@@ -1,0 +1,46 @@
+{
+  "scope": "Offline replay of retained bytes and read-only saved snapshots; no new HTTP/provider calls",
+  "runId": "316ac4c4-5774-4108-86e3-1f4dbd6eea85",
+  "structuredFrames": 15,
+  "plainOutputs": 1,
+  "eventTypes": [
+    "RUN_STARTED",
+    "STEP_STARTED",
+    "SKILL_SELECTED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "TOOL_REQUESTED",
+    "TOOL_STARTED",
+    "TOOL_COMPLETED",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_STEP",
+    "SKILL_TERMINAL",
+    "ANSWER_DELTA",
+    "STEP_COMPLETED"
+  ],
+  "capturedRunTerminal": false,
+  "persistedRuns": [
+    {
+      "runId": "316ac4c4-5774-4108-86e3-1f4dbd6eea85",
+      "status": "error",
+      "endReason": "EXECUTION_ERROR"
+    }
+  ],
+  "budgetStates": [
+    "SETTLED",
+    "UNKNOWN",
+    "SETTLED"
+  ],
+  "ticketCounts": [],
+  "businessFailure": {
+    "stage": "CANDIDATE_JUDGE",
+    "code": "RESEARCH_DEADLINE",
+    "exceptionType": "java.lang.IllegalStateException",
+    "time": "2026-12-18T22:59:25.377+08:00",
+    "answerHandoffRemainingMs": 8577
+  },
+  "observerFailure": "Original JSONDecodeError occurred on unnamed legacy Step text after business deadline; subsequent uncaptured terminal is not fabricated",
+  "checksPassed": false
+}
