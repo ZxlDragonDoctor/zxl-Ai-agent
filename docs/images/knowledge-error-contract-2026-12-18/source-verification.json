@@ -1,0 +1,44 @@
+{
+  "executedAt": "2026-12-18T18:18:55.320887+00:00",
+  "directoryDateIsHistoricalBatch": true,
+  "sourceBase": "48fef3f",
+  "ownedSha256": {
+    "src/utils/knowledgePresentation.ts": "b20c4c42e9740ec6f873f54415b68151fb21e830797ba0e34360271d424161f4",
+    "src/api/__tests__/knowledgeErrorPresentation.test.mjs": "36000148a270d05686f7b8afa62c21e8f975132e2b580042a95d85781a15af3b",
+    "src/components/RetrievalLab.vue": "08260dd50a3936dbfa896f8d5b9a925974e07a3c621a03e63801704a74c9a4f1",
+    "src/views/KnowledgeLibrary.vue": "00f04207dce360378b6c95e690d6067206fe7e8b90b2b7acf2a8ce088898e6a4",
+    "src/learning/graph/catalogue.json": "1d2be98664079ef2c0a68d8e1797edd0c798d359d667eabdb74a87d601e1024c"
+  },
+  "frontendAll": {
+    "passed": 145,
+    "failed": 0,
+    "skipped": 0
+  },
+  "graph": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "seconds": 9.84,
+    "existingLargeChunkWarning": true
+  },
+  "actualProviderRequests": 0,
+  "scope": "Actual required login and owned raw source. Retrieval responses alone replayed for bilingual error contract, not business retrieval acceptance. Graph evidence is static catalogue.",
+  "screenshots": [
+    "01-fixture-result-with-real-owned-source.png",
+    "02-service-unavailable-zh.png",
+    "03-same-error-en.png",
+    "04-same-error-back-to-zh.png",
+    "05-unknown-error-redacted.png",
+    "graph-evidence-07-http-timeout-origin-en.png",
+    "graph-evidence-07-http-timeout-origin-zh.png",
+    "graph-evidence-17-fixed-http-matrix-en.png",
+    "graph-evidence-17-fixed-http-matrix-zh.png",
+    "graph-evidence-filter-relations-2d.png",
+    "graph-evidence-kind-2d.png",
+    "graph-full-progress-restored.png",
+    "graph-return-3d.png"
+  ]
+}

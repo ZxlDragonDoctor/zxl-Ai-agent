@@ -1,0 +1,29 @@
+{
+  "scope": "UI contract only: retrieval replay fixture, actual required identity and owned source; not successful real embedding/business acceptance",
+  "checks": [
+    {
+      "name": "01-fixture-result-with-real-owned-source",
+      "actual": "PASS"
+    },
+    {
+      "name": "02-service-unavailable-zh",
+      "actual": "PASS"
+    },
+    {
+      "name": "03-same-error-en",
+      "actual": "PASS"
+    },
+    {
+      "name": "04-same-error-back-to-zh",
+      "actual": "PASS"
+    },
+    {
+      "name": "05-unknown-error-redacted",
+      "actual": "PASS"
+    }
+  ],
+  "retrievalFixtureResponses": 3,
+  "providerRequests": 0,
+  "authMocked": false,
+  "personalContext": false
+}

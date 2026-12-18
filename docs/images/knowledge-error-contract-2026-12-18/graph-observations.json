@@ -1,0 +1,41 @@
+{
+  "scope": "Static graph on actual anonymous required status; no business/model proof",
+  "checks": [
+    {
+      "name": "graph-evidence-17-fixed-http-matrix-zh",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-evidence-17-fixed-http-matrix-en",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-evidence-07-http-timeout-origin-zh",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-evidence-07-http-timeout-origin-en",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-evidence-kind-2d",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-evidence-filter-relations-2d",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-return-3d",
+      "actual": "PASS"
+    },
+    {
+      "name": "graph-full-progress-restored",
+      "actual": "PASS"
+    }
+  ],
+  "fullProgressRestoreEqual": true,
+  "originalRawProgressRestored": true,
+  "personalBrowserContext": false,
+  "executedAt": "2026-12-18T18:18:45.832Z"
+}
