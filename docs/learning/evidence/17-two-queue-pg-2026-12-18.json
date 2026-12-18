@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "lesson17-two-queue-pg-revocation-v1",
+  "source": {
+    "baseCommit": "c74504cb9ba829bed2888cc9d19b231f0ca205ad",
+    "owned": {
+      "src/test/java/com/zxl/zxlaiagent/security/QueuedWorkerRevocationPgTest.java": "fecddf7c475a93e1184bbaff8634e49220b85ad73129399b2310f7bb20d79c06",
+      "src/test/java/com/zxl/zxlaiagent/security/QueuedModelRevocationPgTest.java": "0a8ead3be2f19e10a4943a98fe0b27c77e74a880a8daf06fdff63dd71792ad7f",
+      "src/test/java/com/zxl/zxlaiagent/multiagent/ScopedTaskStartTest.java": "90a03da161e670742ff024f5ca0cdd206af1d8262662ab2cd7fee5ad9dd0dae3"
+    }
+  },
+  "tests": {
+    "total": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.zxl.zxlaiagent.security.QueuedWorkerRevocationPgTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.zxl.zxlaiagent.security.QueuedModelRevocationPgTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.zxl.zxlaiagent.multiagent.ScopedTaskStartTest",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.zxl.zxlaiagent.agent.stream.DashScopeAuthorizationTest",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.zxl.zxlaiagent.skills.FormalSkillRevocationPgTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ]
+  },
+  "observed": {
+    "model": {
+      "queuedChecks": 2,
+      "blockedSupplier": 0,
+      "blockedHttp": 0,
+      "blockedDeltas": 0,
+      "restoredHttp": 1,
+      "modelLeasesAfter": 0
+    },
+    "worker": {
+      "queueBefore": 1,
+      "queueAfterRevoke": 1,
+      "blockedSupplier": 0,
+      "blockedHttp": 0,
+      "blockedDeltas": 0,
+      "restoredHttp": 1,
+      "queueAfter": 0
+    }
+  },
+  "completedAt": "2026-12-18T08:28:09+08:00",
+  "database": "lesson17_authority_eval_20261217",
+  "postgresVersion": "16.16",
+  "logFile": "target/lesson17-queued-two-stage-final16-20261218.log",
+  "logSha256": "68dd1a03a24539bc30240385b6dfa31300b1c7de4c1232763724a0187e152415",
+  "boundaries": [
+    "Real PG authority and separate revocation connection; no authorization stub",
+    "Actual worker executor queue1 and actual model semaphore wait tested independently",
+    "HTTP models are independent loopback receivers; zero paid supplier calls",
+    "Worker executor termination and test-owned data cleanup asserted",
+    "New worker coverage first green; not a reproduced production privilege defect",
+    "Historical fixture cold-start failure retained in prior logs, not rewritten"
+  ]
+}
