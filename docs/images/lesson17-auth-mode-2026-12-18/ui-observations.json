@@ -1,0 +1,233 @@
+{
+  "scope": "Minimal actual Spring MVC LegacyAuthStatusController / negative MVC404 probe → Vite production frontend; not full formal PG/MCP or authenticated business acceptance",
+  "sourceBaseCommit": "c74504cb9ba829bed2888cc9d19b231f0ca205ad",
+  "noFetchMocks": true,
+  "bypassCSP": false,
+  "checks": [
+    {
+      "name": "01-missing-status-zh",
+      "operation": "Open protected /chat-room through actual negative MVC probe",
+      "expected": "Friendly AUTH_STATUS_UNAVAILABLE Chinese message, auth-gate retained, no chat-view or legacy mode",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "02-missing-status-en",
+      "operation": "Switch language to English",
+      "expected": "Same real404 failure stays closed with readable English explanation",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "03-missing-status-retry",
+      "operation": "Click Refresh session status",
+      "expected": "A new real404 is shown; retry does not infer legacy or render business chat",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "04-missing-status-mobile-zh",
+      "operation": "Open protected page at390px",
+      "expected": "Stacked mobile gate and Chinese explanation remain readable; no document overflow",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "05-missing-status-mobile-focus",
+      "operation": "Scroll the actual mobile error and login form into view",
+      "expected": "Friendly error, disabled login and retry control fit mobile layout",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "06-missing-status-mobile-en",
+      "operation": "Switch mobile language to English",
+      "expected": "English unavailable-status explanation remains readable",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "07-explicit-legacy-home-zh",
+      "operation": "Open public homepage through actual LegacyAuthStatusController",
+      "expected": "Only explicit backend legacy200 enables the classroom banner; no business API opened",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "08-explicit-legacy-home-en",
+      "operation": "Switch explicit classroom homepage to English",
+      "expected": "Classroom banner clearly states absent production identity/tenant isolation",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "09-missing-status-mobile-controls",
+      "operation": "Scroll mobile form controls into viewport",
+      "expected": "Disabled login and actual retry button visible at390x844",
+      "actual": "PASS"
+    },
+    {
+      "name": "10-missing-status-mobile-retry-en",
+      "operation": "Click mobile retry then switch to English",
+      "expected": "Another actual404 retains gate; no chat/legacy; readable controls",
+      "actual": "PASS"
+    }
+  ],
+  "http": [
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19382",
+      "path": "/api/auth/status",
+      "status": 200,
+      "body": {
+        "mode": "legacy-demo",
+        "authenticated": false,
+        "principal": null,
+        "csrfToken": null
+      }
+    }
+  ],
+  "intentional404": [
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status",
+      "status": 404
+    }
+  ],
+  "consoleRecords": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:19384/api/auth/status",
+      "classification": "intentional-auth-status-404"
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:19384/api/auth/status",
+      "classification": "intentional-auth-status-404"
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:19384/api/auth/status",
+      "classification": "intentional-auth-status-404"
+    }
+  ],
+  "unexpectedErrors": [],
+  "blocked": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:19384",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:19382",
+      "path": "/api/auth/status"
+    }
+  ],
+  "mobileSupplement": {
+    "errors": [],
+    "writes": [],
+    "actual404Count": 2
+  }
+}

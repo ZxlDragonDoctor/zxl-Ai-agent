@@ -22,6 +22,11 @@ export function readAuthStatus(raw: unknown): AuthStatus {
 }
 async function authRequest(path: string, generation: number, body?: unknown, csrf?: string | null): Promise<AuthStatus> {
   const response = await fetch(`/api/auth/${path}`, { method: body === undefined ? 'GET' : 'POST', credentials:'same-origin', redirect:'error', headers: body === undefined ? {} : { 'Content-Type':'application/json', ...(csrf ? {'X-CSRF-Token':csrf} : {}) }, ...(body === undefined ? {} : {body:JSON.stringify(body)}) })
+  // 课堂模式由后端成功状态明确声明；404和连接故障不能推断安全模式。
+  if (path === 'status' && response.status === 404) {
+    assertSessionGeneration(generation)
+    throw new SessionRequestError('AUTH_STATUS_UNAVAILABLE')
+  }
   await requireSuccessfulResponse(response, generation, false)
   if (path === 'logout') return { mode:'required', authenticated:false, csrfToken:null }
   const raw = await response.json(); assertSessionGeneration(generation)

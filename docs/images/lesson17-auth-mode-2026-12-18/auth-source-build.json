@@ -1,0 +1,83 @@
+{
+  "scope": "Minimal actual LegacyAuthStatusController200 and negative actual MVC404 to clean production frontend HTTP acceptance; no formal PG/MCP/business/model acceptance",
+  "source": {
+    "sourceBaseCommit": "c74504cb9ba829bed2888cc9d19b231f0ca205ad",
+    "ownedOverlaySha256": {
+      "zxl-Ai-agent-fronted/src/api/auth.ts": "1061dae93271fd5639c5e334677104f83b7df6537fca058738d172d4d347aa70",
+      "zxl-Ai-agent-fronted/src/components/AuthGate.vue": "8994e8c77aad53efcb0bf08d5b4b0b5d3585013243992a6fc9a4c4b289c5315b",
+      "zxl-Ai-agent-fronted/package.json": "7f0fb7fb58c76bc6745f46e55fc188e6b0272f49d42771a119b70f1b92a21ca8",
+      "zxl-Ai-agent-fronted/src/api/__tests__/authMode.test.mjs": "57f2a8f6fbd646886e9e649408b046fd6216873e5d34a39ca2aa37f406e4903f"
+    },
+    "trackedDocImports": [
+      "docs/images/lesson22-access-batch-2026-11-18/dev-report.json",
+      "docs/images/lesson22-access-batch-2026-11-18/holdout-report.json",
+      "docs/images/lesson22-device-batch-2026-11-18/holdout-report.json",
+      "docs/images/lesson22-empty-batch-2026-11-18/report.json",
+      "docs/images/lesson22-hardware-2026-11-18/report.json",
+      "docs/images/lesson22-live-2026-11-15/report.json",
+      "docs/images/lesson22-mechanisms-2026-11-19/dev-report.json",
+      "docs/images/lesson22-mechanisms-2026-11-19/holdout-report.json",
+      "docs/images/lesson23-period-live-2026-11-23/http-usage.json",
+      "docs/images/lesson23-usage-2026-11-20/abstention-report.json",
+      "docs/images/lesson23-usage-2026-11-20/http-usage.json",
+      "docs/images/lesson23-usage-2026-11-20/live-usage.json"
+    ],
+    "packageLockSha256": "cf110a74a629f5422394339e3d8c92a916057fdb6c57e5c9f211c74c6246c228",
+    "scope": "Clean frontend with only specified auth-mode owned overlays; no user dirty sources"
+  },
+  "build": {
+    "offlineNpmCi": {
+      "exitCode": 0,
+      "installedPackages": 100
+    },
+    "authTests": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "modules": 565,
+      "warnings": [
+        "preexisting large chunks >500kB"
+      ]
+    },
+    "distIndexSha256": "effb09ee97da293f01b2c4d75bad0c4111004988aa23d5e7b3d6788f5da27a4d"
+  },
+  "actualPositiveControllerSourceSha256": "a52a17b10e5cd1c9c6200bd485f847a7a540d415c8f1e279a39e0c54778dd7d1",
+  "probes": {
+    "positive": {
+      "backendPort": 19381,
+      "previewPort": 19382,
+      "status": 200,
+      "mode": "legacy-demo",
+      "authenticated": false
+    },
+    "negative": {
+      "backendPort": 19383,
+      "previewPort": 19384,
+      "status": 404,
+      "expectedFrontendCode": "AUTH_STATUS_UNAVAILABLE"
+    }
+  },
+  "screenshots": [
+    "01-missing-status-zh.png",
+    "02-missing-status-en.png",
+    "03-missing-status-retry.png",
+    "04-missing-status-mobile-zh.png",
+    "05-missing-status-mobile-focus.png",
+    "06-missing-status-mobile-en.png",
+    "07-explicit-legacy-home-zh.png",
+    "08-explicit-legacy-home-en.png",
+    "09-missing-status-mobile-controls.png",
+    "10-missing-status-mobile-retry-en.png"
+  ],
+  "manualVisualReview": [
+    "01-missing-status-zh.png",
+    "05-missing-status-mobile-focus.png",
+    "08-explicit-legacy-home-en.png",
+    "09-missing-status-mobile-controls.png"
+  ],
+  "manualVisualObservation": "Desktop error and explicit classroom banner are clear. Initial mobile focus05 showed only upper form; added09/10 frame disabled login and actual retry controls at390x844. No product source changed for framing.",
+  "graphChangesIncluded": false
+}

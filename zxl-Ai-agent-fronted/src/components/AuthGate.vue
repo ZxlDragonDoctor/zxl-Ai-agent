@@ -15,6 +15,7 @@ const protectedPage = computed(() => route.path !== '/' && !route.path.startsWit
 const allowed = computed(() => state.value.status?.authenticated || state.value.status?.mode === 'legacy-demo')
 const errors: Record<string, [string,string]> = {
   AUTH_CONNECTION_ERROR:['无法连接身份服务，请确认主应用已启动。','Cannot connect to the identity service. Check the main application.'],
+  AUTH_STATUS_UNAVAILABLE:['身份状态接口不存在，请检查服务地址和版本。','The identity status endpoint is missing. Check the service address and version.'],
   INVALID_AUTH_RESPONSE:['身份服务响应不符合契约，请检查服务版本。','The identity response is invalid. Check the service version.'],
   UNAUTHENTICATED:['登录已失效，请重新登录。','Your session expired. Sign in again.'],
   FORBIDDEN:['当前身份无权执行此操作。','Your account cannot perform this action.'],
