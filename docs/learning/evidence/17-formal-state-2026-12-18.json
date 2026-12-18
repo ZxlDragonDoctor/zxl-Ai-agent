@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "scope": "Fixed formal DB snapshot after HTTP31 and retrieval10, before chat or source-injection changes",
+  "syntheticTenants": 2,
+  "ownedConversationRows": 2,
+  "resourceTypes": [
+    "conversation",
+    "conversation"
+  ],
+  "modelBudgetCallRows": 0,
+  "approvedTicketCounts": [],
+  "knowledgeDocuments": 2,
+  "knowledgeRevisions": 2,
+  "knowledgeChunks": 2,
+  "jarSha256": "aa999228f0c0814f871466930f261765e4822098e2d296c5e5bda4f349de7ec6",
+  "boundary": "No supplier invoice reconciliation; HTTP embedding calls are distinct from chat model budget rows."
+}
