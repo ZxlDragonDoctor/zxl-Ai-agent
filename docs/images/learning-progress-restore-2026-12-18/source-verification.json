@@ -1,0 +1,35 @@
+{
+  "sourceBase": "c74504cb9ba829bed2888cc9d19b231f0ca205ad",
+  "frontendAuthOverlay": "auth-source-build.json in sibling lesson17-auth-mode-2026-12-18",
+  "overlaysSha256": {
+    "zxl-Ai-agent-fronted/src/views/LearningGraph.vue": "5bfaea811130161547423aa8b8d995c3c6d07f1c8ed08c544d0d05276c0e1942",
+    "zxl-Ai-agent-fronted/src/learning/graph/readerScrollSync.ts": "5196674c749032a10ba33da81f9eecdf8ebade3db819c7c883fcc9a9685abf56",
+    "zxl-Ai-agent-fronted/src/learning/graph/__tests__/readerScrollSync.test.mjs": "c510bdfaeb9caf03ef4e7620493847f25fe4e6d6a1dfa597c0c630a5face533e",
+    "zxl-Ai-agent-fronted/src/learning/graph/catalogue.json": "58df250a032d510feabd9939310d04ba3edcbd17b4e3eb6608e2a7613facd6c1",
+    "zxl-Ai-agent-fronted/package.json": "112c5da99714eb380116805e077deaaf75b54548c20206c849635495ef818a5d",
+    "scripts/learning/reader-progress-acceptance.cjs": "7c86814ada812b3689a895972ed698e5d359e583b6e8fcec0ae17f4ba2e46c8a"
+  },
+  "graphTests": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontendAll": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0
+  },
+  "productionBuild": {
+    "exitCode": 0,
+    "modules": 566,
+    "knownWarning": "preexisting chunks over500kB"
+  },
+  "distIndexSha256": "2b5f7ea795378b233230f643f832f046d5b857c7707fa41487b576818bdf3416",
+  "actualBrowser": {
+    "graphFlow": "13 screenshots11-23 plus full backup deep equality",
+    "restoreFlow": "4 screenshots24-27, rich and empty backup, node switch, real wheel and full JSON equality",
+    "context": "new isolated Chrome; no personal browser data"
+  },
+  "originalFailure": "graph-ui-before-scroll-fix.json retains records={} versus extra lesson17 scroll record; not note/mastery loss",
+  "scope": "Static learning UI only; not formal PG/MCP/model end-to-end acceptance"
+}

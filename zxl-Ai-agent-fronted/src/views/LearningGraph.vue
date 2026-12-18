@@ -5,6 +5,7 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { useRoute, useRouter } from 'vue-router'
 import KnowledgeGraphCanvas from '../learning/graph/KnowledgeGraphCanvas.vue'
 import { discoverScene, revealSelection } from '../learning/graph/graphPresentation'
+import { createReaderScrollSync, shouldPersistReaderScroll } from '../learning/graph/readerScrollSync'
 import {
   catalogue, createRecord, exportGraph, exportLearningProgress, filterNodes, findShortestPath,
   getNeighbors, importLearningProgress, loadProgress, nodeById, saveProgress,
@@ -196,14 +197,13 @@ watch(selectedId, async value => {
   readerPosition.value = undefined
   readerWindowAnchor.value = undefined; readerAnchorStarted = performance.now()
   if (route.query.node !== value) router.replace({ query: { ...route.query, node: value } })
-  await nextTick()
-  if (reader.value) reader.value.scrollTop = progress.value.records[value]?.scrollTop ?? 0
+  await synchronizeReaderPosition()
 })
 watch(readerOpen, async open => {
+  suspendReaderScroll()
   readerWindowAnchor.value = undefined; readerAnchorStarted = performance.now()
   if (!open) { readerPosition.value = undefined; readerDrag = undefined; readerDragging.value = false; return }
-  await nextTick()
-  if (reader.value) reader.value.scrollTop = progress.value.records[selectedId.value]?.scrollTop ?? 0
+  await synchronizeReaderPosition()
 })
 watch([query, kindFilter, stageFilter, learningFilter], () => {
   if (query.value.trim()) {
@@ -213,9 +213,28 @@ watch([query, kindFilter, stageFilter, learningFilter], () => {
 })
 
 let scrollSaveTimer: ReturnType<typeof setTimeout> | undefined
+const readerScrollSync = createReaderScrollSync()
+let readerDisposed = false
+function suspendReaderScroll(): void {
+  readerScrollSync.invalidate()
+  if (scrollSaveTimer) clearTimeout(scrollSaveTimer)
+  scrollSaveTimer = undefined
+}
+async function synchronizeReaderPosition(): Promise<void> {
+  suspendReaderScroll()
+  const nodeId = selectedId.value
+  await nextTick()
+  const element = reader.value
+  if (!element || !readerOpen.value || readerDisposed || nodeId !== selectedId.value) return
+  await readerScrollSync.synchronize(nodeId, element, progress.value.records[nodeId]?.scrollTop ?? 0,
+    () => !readerDisposed && readerOpen.value && selectedId.value === nodeId && reader.value === element)
+}
 function onReadScroll(event: Event): void {
   const node = selectedNode.value
-  const scrollTop = (event.target as HTMLElement).scrollTop
+  const element = event.target as HTMLElement
+  if (!readerScrollSync.accepts(node.id, element)) return
+  const scrollTop = element.scrollTop
+  if (!shouldPersistReaderScroll(progress.value.records[node.id]?.scrollTop, scrollTop)) return
   const existing = progress.value.records[node.id] ?? createRecord()
   progress.value.records[node.id] = { ...existing, scrollTop, updatedAt: new Date().toISOString() }
   if (scrollSaveTimer) clearTimeout(scrollSaveTimer)
@@ -262,7 +281,7 @@ function fallBackTo2D(): void {
 }
 function updateMotionPreference(event: MediaQueryListEvent): void { reducedMotion.value = event.matches }
 motionPreference.addEventListener('change', updateMotionPreference)
-onBeforeUnmount(() => { stageObserver?.disconnect(); motionPreference.removeEventListener('change', updateMotionPreference); if (scrollSaveTimer) clearTimeout(scrollSaveTimer) })
+onBeforeUnmount(() => { readerDisposed = true; suspendReaderScroll(); stageObserver?.disconnect(); motionPreference.removeEventListener('change', updateMotionPreference) })
 function setLearningState(state: LearningState): void {
   const existing = progress.value.records[selectedId.value] ?? createRecord()
   progress.value.records[selectedId.value] = { ...existing, state, updatedAt: new Date().toISOString() }
@@ -298,8 +317,10 @@ async function importProgressFile(event: Event): Promise<void> {
   if (!file) return
   try {
     const imported = importLearningProgress(await file.text(), progressImportMode.value)
+    suspendReaderScroll()
     progress.value = imported
     saveProgress(imported)
+    await synchronizeReaderPosition()
     transferMessage.value = progressImportMode.value === 'replace'
       ? (locale.value === 'zh-CN' ? '完整备份已恢复，进度与阅读位置以该文件为准。' : 'Full backup restored. Progress and reading positions now match that file.')
       : t('learning.progressImported')
@@ -332,7 +353,7 @@ onMounted(() => {
   if (graphStage.value) stageObserver.observe(graphStage.value)
   const routeId = typeof route.query.node === 'string' && nodeById.has(route.query.node) ? route.query.node : selectedId.value
   selectedId.value = routeId
-  if (reader.value) reader.value.scrollTop = progress.value.records[routeId]?.scrollTop ?? 0
+  void synchronizeReaderPosition()
 })
 </script>
 
