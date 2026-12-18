@@ -1,0 +1,185 @@
+{
+  "scope": "Real formal Spring main219b77d + PostgreSQL/pgvector + isolated knowledge/MCP services; actual employee source reads and one keyword/vector/hybrid retrieval per synthetic tenant; no chat/Skill/approval/write business/mocked APIs",
+  "credentialRedaction": "Synthetic login/workspace form values and account caption masked only in screenshots; actual UI/API unaffected",
+  "checks": [
+    {
+      "name": "01-A_EMPLOYEE-login-gate",
+      "operation": "Open formal protected knowledge route",
+      "expected": "Actual required-mode login gate, no anonymous library",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "02-A_EMPLOYEE-readonly-library",
+      "operation": "Log in synthetic employee",
+      "expected": "Current tenant inventory contains shared document ID with own source; import/delete controls hidden",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "03-A_EMPLOYEE-own-chunks",
+      "operation": "Open Source & chunks",
+      "expected": "Own tenant marker shown in real current chunks; no foreign marker",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "04-A_EMPLOYEE-own-current-source",
+      "operation": "Switch full source tab",
+      "expected": "Shared document ID resolves to this tenant current source only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "05-A_EMPLOYEE-keyword-retrieval",
+      "operation": "Run keyword exactly once",
+      "expected": "Actual keyword stages OK, full HTTP profile, no degradation, only own marker and expected channel",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "actual": "FAIL",
+      "case": "A_EMPLOYEE",
+      "message": "No retry for failed first request\n\n503 !== 200\n"
+    }
+  ],
+  "responses": [
+    {
+      "case": "A_EMPLOYEE",
+      "mode": "keyword",
+      "httpStatus": 200,
+      "traceId": "c3f8c800-b87c-4952-b3be-2a0ac41727b5",
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 37,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 33,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 47,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 56,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "hitCount": 1,
+      "channels": [
+        "keyword"
+      ],
+      "ownMarkerPresent": true,
+      "foreignMarkerPresent": false,
+      "elapsedMs": 188
+    }
+  ],
+  "api": [
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/retrieval"
+    }
+  ],
+  "errors": [
+    {
+      "case": "A_EMPLOYEE",
+      "type": "HTTP",
+      "status": 503,
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "blocked": [],
+  "retrievalAttemptCounts": {
+    "A_EMPLOYEE:keyword": 1,
+    "A_EMPLOYEE:vector": 1
+  }
+}

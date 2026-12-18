@@ -1,0 +1,338 @@
+{
+  "scope": "Formal real PostgreSQL/pgvector source and retrieval UI, two isolated synthetic employee contexts, same document ID resolves to own tenant source. Not chat/Skill/approval/SSE late-result acceptance.",
+  "frontend": {
+    "productionDistIndexSha256": "2b5f7ea795378b233230f643f832f046d5b857c7707fa41487b576818bdf3416",
+    "buildReceipt": "docs/images/lesson17-auth-mode-2026-12-18/graph-after-scroll-fix.json",
+    "buildReceiptSha256": "a4f89155e22c65ea9c01c2b130390ba9f7c81dd5ba770067f13be8973a9439e0",
+    "reusedVerifiedBuild": true,
+    "additionalProductionChanges": false
+  },
+  "backend": {
+    "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+    "jarSha256": "aa999228f0c0814f871466930f261765e4822098e2d296c5e5bda4f349de7ec6",
+    "mode": "required",
+    "embeddingMode": "http",
+    "embeddingModel": "text-embedding-v3",
+    "embeddingDimensions": 1024
+  },
+  "retrieval": {
+    "attemptCounts": {
+      "A_EMPLOYEE:keyword": 1,
+      "A_EMPLOYEE:vector": 1,
+      "A_EMPLOYEE:hybrid": 1,
+      "B_EMPLOYEE:keyword": 1,
+      "B_EMPLOYEE:vector": 1,
+      "B_EMPLOYEE:hybrid": 1
+    },
+    "totalAttempts": 6,
+    "successfulRequests": 5,
+    "failedFirstRequests": 1,
+    "budgetMs": 5000,
+    "defaultBudgetNeverChanged": true,
+    "automaticRetries": 0,
+    "chatOrSkillRequests": 0,
+    "sourceImportsOrDeletes": 0,
+    "profilePrefix": "http:text-embedding-v3:lesson17-eval-20261217:1024:",
+    "successfulObservations": [
+      {
+        "case": "A_EMPLOYEE",
+        "mode": "keyword",
+        "httpStatus": 200,
+        "traceId": "c3f8c800-b87c-4952-b3be-2a0ac41727b5",
+        "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+        "stages": [
+          {
+            "name": "index-profile",
+            "status": "OK",
+            "elapsedMs": 37,
+            "candidateCount": 0
+          },
+          {
+            "name": "rewrite",
+            "status": "DISABLED",
+            "elapsedMs": 0,
+            "candidateCount": 0
+          },
+          {
+            "name": "keyword",
+            "status": "OK",
+            "elapsedMs": 33,
+            "candidateCount": 1
+          },
+          {
+            "name": "authorization-before-rerank",
+            "status": "OK",
+            "elapsedMs": 47,
+            "candidateCount": 1
+          },
+          {
+            "name": "final-visibility",
+            "status": "OK",
+            "elapsedMs": 56,
+            "candidateCount": 1
+          }
+        ],
+        "degradations": [],
+        "hitCount": 1,
+        "channels": [
+          "keyword"
+        ],
+        "ownMarkerPresent": true,
+        "foreignMarkerPresent": false,
+        "elapsedMs": 188
+      },
+      {
+        "case": "A_EMPLOYEE",
+        "mode": "hybrid",
+        "httpStatus": 200,
+        "traceId": "640d684d-e7fc-490b-9bf9-b13f3156623f",
+        "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+        "stages": [
+          {
+            "name": "index-profile",
+            "status": "OK",
+            "elapsedMs": 32,
+            "candidateCount": 0
+          },
+          {
+            "name": "rewrite",
+            "status": "DISABLED",
+            "elapsedMs": 0,
+            "candidateCount": 0
+          },
+          {
+            "name": "vector",
+            "status": "OK",
+            "elapsedMs": 1112,
+            "candidateCount": 1
+          },
+          {
+            "name": "keyword",
+            "status": "OK",
+            "elapsedMs": 43,
+            "candidateCount": 1
+          },
+          {
+            "name": "authorization-before-rerank",
+            "status": "OK",
+            "elapsedMs": 46,
+            "candidateCount": 1
+          },
+          {
+            "name": "final-visibility",
+            "status": "OK",
+            "elapsedMs": 42,
+            "candidateCount": 1
+          }
+        ],
+        "degradations": [],
+        "hitCount": 1,
+        "channels": [
+          "vector",
+          "keyword"
+        ],
+        "ownMarkerPresent": true,
+        "foreignMarkerPresent": false,
+        "elapsedMs": 1291
+      },
+      {
+        "case": "B_EMPLOYEE",
+        "mode": "keyword",
+        "httpStatus": 200,
+        "traceId": "41f2dbaf-c56d-406f-bd47-2e05522caa8f",
+        "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+        "stages": [
+          {
+            "name": "index-profile",
+            "status": "OK",
+            "elapsedMs": 32,
+            "candidateCount": 0
+          },
+          {
+            "name": "rewrite",
+            "status": "DISABLED",
+            "elapsedMs": 0,
+            "candidateCount": 0
+          },
+          {
+            "name": "keyword",
+            "status": "OK",
+            "elapsedMs": 36,
+            "candidateCount": 1
+          },
+          {
+            "name": "authorization-before-rerank",
+            "status": "OK",
+            "elapsedMs": 41,
+            "candidateCount": 1
+          },
+          {
+            "name": "final-visibility",
+            "status": "OK",
+            "elapsedMs": 42,
+            "candidateCount": 1
+          }
+        ],
+        "degradations": [],
+        "hitCount": 1,
+        "channels": [
+          "keyword"
+        ],
+        "ownMarkerPresent": true,
+        "foreignMarkerPresent": false,
+        "elapsedMs": 164
+      },
+      {
+        "case": "B_EMPLOYEE",
+        "mode": "vector",
+        "httpStatus": 200,
+        "traceId": "1e6826e4-9f46-43df-b865-a5c6be10264c",
+        "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+        "stages": [
+          {
+            "name": "index-profile",
+            "status": "OK",
+            "elapsedMs": 33,
+            "candidateCount": 0
+          },
+          {
+            "name": "rewrite",
+            "status": "DISABLED",
+            "elapsedMs": 0,
+            "candidateCount": 0
+          },
+          {
+            "name": "vector",
+            "status": "OK",
+            "elapsedMs": 750,
+            "candidateCount": 1
+          },
+          {
+            "name": "authorization-before-rerank",
+            "status": "OK",
+            "elapsedMs": 40,
+            "candidateCount": 1
+          },
+          {
+            "name": "final-visibility",
+            "status": "OK",
+            "elapsedMs": 43,
+            "candidateCount": 1
+          }
+        ],
+        "degradations": [],
+        "hitCount": 1,
+        "channels": [
+          "vector"
+        ],
+        "ownMarkerPresent": true,
+        "foreignMarkerPresent": false,
+        "elapsedMs": 880
+      },
+      {
+        "case": "B_EMPLOYEE",
+        "mode": "hybrid",
+        "httpStatus": 200,
+        "traceId": "c9dc1240-ef76-44c9-ab4b-17bc900d7637",
+        "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+        "stages": [
+          {
+            "name": "index-profile",
+            "status": "OK",
+            "elapsedMs": 34,
+            "candidateCount": 0
+          },
+          {
+            "name": "rewrite",
+            "status": "DISABLED",
+            "elapsedMs": 0,
+            "candidateCount": 0
+          },
+          {
+            "name": "vector",
+            "status": "OK",
+            "elapsedMs": 828,
+            "candidateCount": 1
+          },
+          {
+            "name": "keyword",
+            "status": "OK",
+            "elapsedMs": 30,
+            "candidateCount": 1
+          },
+          {
+            "name": "authorization-before-rerank",
+            "status": "OK",
+            "elapsedMs": 46,
+            "candidateCount": 1
+          },
+          {
+            "name": "final-visibility",
+            "status": "OK",
+            "elapsedMs": 40,
+            "candidateCount": 1
+          }
+        ],
+        "degradations": [],
+        "hitCount": 1,
+        "channels": [
+          "vector",
+          "keyword"
+        ],
+        "ownMarkerPresent": true,
+        "foreignMarkerPresent": false,
+        "elapsedMs": 991
+      }
+    ],
+    "firstFailure": {
+      "case": "A_EMPLOYEE",
+      "mode": "vector",
+      "httpStatus": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "rootCause": "Undetermined; current server logs do not classify the failure. No claim of provider/PG cause.",
+      "originalRawRequestOrBrowserTimingCaptured": false,
+      "budgetEvidence": "Unchanged source/default and actual UI showed5s; no original request-body dump persisted for first failed attempt.",
+      "durablePreDispatchClaimUtc": "2026-12-18T14:46:38.805130Z",
+      "durableResponseSavedUtc": "2026-12-18T14:46:43.505816Z",
+      "fileIntervalApproxMs": 4700.7,
+      "timingLimitation": "File timestamp interval includes local scheduling/serialization and is not supplier timing.",
+      "clientCancelBeforeFailure": false,
+      "navigationBeforeFailure": false,
+      "laterActions": "Closed browser after503 assertion; no repeated A vector request."
+    }
+  },
+  "pageAcceptance": {
+    "numberedScreenshots": 27,
+    "firstFailureScreenshots": [
+      "failure-1797605203506.png"
+    ],
+    "allSourcesAndSuccessfulHitsOwnMarkerOnly": true,
+    "employeeImportDeleteControlsHidden": true,
+    "bothLogoutHideKnowledge": true,
+    "languageSwitchesAndMobileReadOnly": true,
+    "successShortageBoundary": "Each query requestsTopK3 but only one synthetic current source exists. Candidate shortage warning is displayed; successful degradations arrays remain empty.",
+    "errorLocalizationIssueRetained": "First503 correctly cleared old keyword results, but Chinese UI displayed raw English Service unavailable. Not fixed or retroactively marked translated by this UI run.",
+    "manualReview": [
+      "05-A_EMPLOYEE-keyword-retrieval.png",
+      "21-B_EMPLOYEE-vector-retrieval.png",
+      "25-B_EMPLOYEE-mobile-own-evidence.png"
+    ],
+    "credentialHandling": "Login and workspace form fields and account captions masked only in screenshots; no fetch/API mocking or DOM business changes."
+  },
+  "expectedServiceFailureEvidence": [
+    {
+      "case": "A_EMPLOYEE",
+      "type": "HTTP",
+      "status": 503,
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "remainingFourCasesUnexpectedErrors": [],
+  "blockedRequests": [],
+  "personalBrowserState": "Only new ephemeral contexts; no user profile, notes or progress modified."
+}

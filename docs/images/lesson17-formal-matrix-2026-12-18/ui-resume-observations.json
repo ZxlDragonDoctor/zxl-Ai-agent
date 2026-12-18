@@ -1,0 +1,750 @@
+{
+  "scope": "Real formal Spring main219b77d + PostgreSQL/pgvector + isolated knowledge/MCP services; actual employee source reads and one keyword/vector/hybrid retrieval per synthetic tenant; no chat/Skill/approval/write business/mocked APIs",
+  "credentialRedaction": "Synthetic login/workspace form values and account caption masked only in screenshots; actual UI/API unaffected",
+  "checks": [
+    {
+      "name": "06-A_EMPLOYEE-login-gate",
+      "operation": "Open formal protected knowledge route",
+      "expected": "Actual required-mode login gate, no anonymous library",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "07-A_EMPLOYEE-readonly-library",
+      "operation": "Log in synthetic employee",
+      "expected": "Current tenant inventory contains shared document ID with own source; import/delete controls hidden",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "08-A_EMPLOYEE-own-chunks",
+      "operation": "Open Source & chunks",
+      "expected": "Own tenant marker shown in real current chunks; no foreign marker",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "09-A_EMPLOYEE-own-current-source",
+      "operation": "Switch full source tab",
+      "expected": "Shared document ID resolves to this tenant current source only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "10-A_EMPLOYEE-hybrid-retrieval",
+      "operation": "Run hybrid exactly once",
+      "expected": "Actual hybrid stages OK, full HTTP profile, no degradation, only own marker and expected channel",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "11-A_EMPLOYEE-retrieval-current-source",
+      "operation": "Inspect actual last successful evidence source",
+      "expected": "Revision/chunk revalidated; own source only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "12-A_EMPLOYEE-english-readonly-state",
+      "operation": "Switch currently available real state to English",
+      "expected": "Existing successful retrieval renders without re-dispatch",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "13-A_EMPLOYEE-mobile-own-evidence",
+      "operation": "Reflow existing authorized source/evidence at390px",
+      "expected": "Own marker and actual content remain visible with no new retrieval",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "14-A_EMPLOYEE-mobile-current-source",
+      "operation": "Inspect current source at390px",
+      "expected": "Same actual own source, read-only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "15-A_EMPLOYEE-logout-hides-business",
+      "operation": "Sign out while on protected knowledge page",
+      "expected": "Library/results/source all hidden; anonymous gate shown",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "16-B_EMPLOYEE-login-gate",
+      "operation": "Open formal protected knowledge route",
+      "expected": "Actual required-mode login gate, no anonymous library",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "17-B_EMPLOYEE-readonly-library",
+      "operation": "Log in synthetic employee",
+      "expected": "Current tenant inventory contains shared document ID with own source; import/delete controls hidden",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "18-B_EMPLOYEE-own-chunks",
+      "operation": "Open Source & chunks",
+      "expected": "Own tenant marker shown in real current chunks; no foreign marker",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "19-B_EMPLOYEE-own-current-source",
+      "operation": "Switch full source tab",
+      "expected": "Shared document ID resolves to this tenant current source only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "20-B_EMPLOYEE-keyword-retrieval",
+      "operation": "Run keyword exactly once",
+      "expected": "Actual keyword stages OK, full HTTP profile, no degradation, only own marker and expected channel",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "21-B_EMPLOYEE-vector-retrieval",
+      "operation": "Run vector exactly once",
+      "expected": "Actual vector stages OK, full HTTP profile, no degradation, only own marker and expected channel",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "22-B_EMPLOYEE-hybrid-retrieval",
+      "operation": "Run hybrid exactly once",
+      "expected": "Actual hybrid stages OK, full HTTP profile, no degradation, only own marker and expected channel",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "23-B_EMPLOYEE-retrieval-current-source",
+      "operation": "Inspect actual last successful evidence source",
+      "expected": "Revision/chunk revalidated; own source only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "24-B_EMPLOYEE-english-readonly-state",
+      "operation": "Switch currently available real state to English",
+      "expected": "Existing successful retrieval renders without re-dispatch",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      }
+    },
+    {
+      "name": "25-B_EMPLOYEE-mobile-own-evidence",
+      "operation": "Reflow existing authorized source/evidence at390px",
+      "expected": "Own marker and actual content remain visible with no new retrieval",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "26-B_EMPLOYEE-mobile-current-source",
+      "operation": "Inspect current source at390px",
+      "expected": "Same actual own source, read-only",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "27-B_EMPLOYEE-logout-hides-business",
+      "operation": "Sign out while on protected knowledge page",
+      "expected": "Library/results/source all hidden; anonymous gate shown",
+      "actual": "PASS",
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "responses": [
+    {
+      "case": "A_EMPLOYEE",
+      "mode": "hybrid",
+      "httpStatus": 200,
+      "traceId": "640d684d-e7fc-490b-9bf9-b13f3156623f",
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 32,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 1112,
+          "candidateCount": 1
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 43,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 46,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 42,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "hitCount": 1,
+      "channels": [
+        "vector",
+        "keyword"
+      ],
+      "ownMarkerPresent": true,
+      "foreignMarkerPresent": false,
+      "elapsedMs": 1291
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "mode": "keyword",
+      "httpStatus": 200,
+      "traceId": "41f2dbaf-c56d-406f-bd47-2e05522caa8f",
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 32,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 36,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 41,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 42,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "hitCount": 1,
+      "channels": [
+        "keyword"
+      ],
+      "ownMarkerPresent": true,
+      "foreignMarkerPresent": false,
+      "elapsedMs": 164
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "mode": "vector",
+      "httpStatus": 200,
+      "traceId": "1e6826e4-9f46-43df-b865-a5c6be10264c",
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 33,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 750,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 40,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 43,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "hitCount": 1,
+      "channels": [
+        "vector"
+      ],
+      "ownMarkerPresent": true,
+      "foreignMarkerPresent": false,
+      "elapsedMs": 880
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "mode": "hybrid",
+      "httpStatus": 200,
+      "traceId": "c9dc1240-ef76-44c9-ab4b-17bc900d7637",
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 34,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 828,
+          "candidateCount": 1
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 30,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 46,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 40,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "hitCount": 1,
+      "channels": [
+        "vector",
+        "keyword"
+      ],
+      "ownMarkerPresent": true,
+      "foreignMarkerPresent": false,
+      "elapsedMs": 991
+    }
+  ],
+  "api": [
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/auth/logout"
+    },
+    {
+      "case": "A_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/status"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/ai/learning/knowledge/retrieval"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/ai/learning/knowledge/documents/lesson17-same-document"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "POST",
+      "path": "/api/auth/logout"
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "method": "GET",
+      "path": "/api/auth/status"
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "requestEvidence": [
+    {
+      "case": "A_EMPLOYEE",
+      "mode": "hybrid",
+      "startedAt": "2026-12-18T14:50:52.609Z",
+      "body": {
+        "query": "VPN 401",
+        "mode": "hybrid",
+        "topK": 3,
+        "candidateLimit": 20,
+        "rerank": false,
+        "rewrite": false,
+        "budgetMs": 5000
+      },
+      "endedAt": "2026-12-18T14:50:54.074Z",
+      "elapsedMs": 1464,
+      "timing": {
+        "startTime": 1797605452615.288,
+        "domainLookupStart": 1.129,
+        "domainLookupEnd": 1.156,
+        "connectStart": 1.156,
+        "secureConnectionStart": -1,
+        "connectEnd": 2.852,
+        "requestStart": 3.215,
+        "responseStart": 1425.924,
+        "responseEnd": 1443.205
+      }
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "mode": "keyword",
+      "startedAt": "2026-12-18T14:51:09.169Z",
+      "body": {
+        "query": "VPN 401",
+        "mode": "keyword",
+        "topK": 3,
+        "candidateLimit": 20,
+        "rerank": false,
+        "rewrite": false,
+        "budgetMs": 5000
+      },
+      "endedAt": "2026-12-18T14:51:09.496Z",
+      "elapsedMs": 327,
+      "timing": {
+        "startTime": 1797605469176.6638,
+        "domainLookupStart": 0.843,
+        "domainLookupEnd": 1.491,
+        "connectStart": 1.491,
+        "secureConnectionStart": -1,
+        "connectEnd": 2.547,
+        "requestStart": 2.743,
+        "responseStart": 289.406,
+        "responseEnd": 306.791
+      }
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "mode": "vector",
+      "startedAt": "2026-12-18T14:51:09.712Z",
+      "body": {
+        "query": "VPN 401",
+        "mode": "vector",
+        "topK": 3,
+        "candidateLimit": 20,
+        "rerank": false,
+        "rewrite": false,
+        "budgetMs": 5000
+      },
+      "endedAt": "2026-12-18T14:51:10.741Z",
+      "elapsedMs": 1029,
+      "timing": {
+        "startTime": 1797605469718.195,
+        "domainLookupStart": 0.441,
+        "domainLookupEnd": 0.455,
+        "connectStart": 0.455,
+        "secureConnectionStart": -1,
+        "connectEnd": 1.708,
+        "requestStart": 1.833,
+        "responseStart": 1013.271,
+        "responseEnd": 1026.809
+      }
+    },
+    {
+      "case": "B_EMPLOYEE",
+      "mode": "hybrid",
+      "startedAt": "2026-12-18T14:51:10.971Z",
+      "body": {
+        "query": "VPN 401",
+        "mode": "hybrid",
+        "topK": 3,
+        "candidateLimit": 20,
+        "rerank": false,
+        "rewrite": false,
+        "budgetMs": 5000
+      },
+      "endedAt": "2026-12-18T14:51:12.137Z",
+      "elapsedMs": 1166,
+      "timing": {
+        "startTime": 1797605470980.0918,
+        "domainLookupStart": 0.99,
+        "domainLookupEnd": 1.865,
+        "connectStart": 1.865,
+        "secureConnectionStart": -1,
+        "connectEnd": 3.041,
+        "requestStart": 3.243,
+        "responseStart": 1142.663,
+        "responseEnd": 1160.865
+      }
+    }
+  ],
+  "retrievalAttemptCounts": {
+    "A_EMPLOYEE:keyword": 1,
+    "A_EMPLOYEE:vector": 1,
+    "A_EMPLOYEE:hybrid": 1,
+    "B_EMPLOYEE:keyword": 1,
+    "B_EMPLOYEE:vector": 1,
+    "B_EMPLOYEE:hybrid": 1
+  }
+}
