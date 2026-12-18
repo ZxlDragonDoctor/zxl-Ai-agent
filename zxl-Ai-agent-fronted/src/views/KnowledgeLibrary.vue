@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { locale } from '../i18n'
-import { embeddingPresentation, knowledgeStoragePresentation } from '../utils/knowledgePresentation'
+import { knowledgeErrorMessage, embeddingPresentation, knowledgeStoragePresentation } from '../utils/knowledgePresentation'
 import { sessionState } from '../utils/sessionRequest'
 import RetrievalLab from '../components/RetrievalLab.vue'
 import RetrievalEvaluation from '../components/RetrievalEvaluation.vue'
 import {
-  KnowledgeApiError, deleteKnowledgeDocument, getKnowledgeDocument, getKnowledgeStatus,
+  deleteKnowledgeDocument, getKnowledgeDocument, getKnowledgeStatus,
   importKnowledgeDocument, listKnowledgeDocuments, searchKnowledge,
 } from '../api/knowledge'
 import type { KnowledgeDetail, KnowledgeDocument, KnowledgeSearch, KnowledgeStatus } from '../api/knowledge'
@@ -23,7 +23,8 @@ const documents = ref<KnowledgeDocument[]>([])
 const detail = ref<KnowledgeDetail | null>(null)
 const result = ref<KnowledgeSearch | null>(null)
 const busy = ref('')
-const error = ref('')
+const failure = shallowRef<unknown | null>(null)
+const error = computed(() => failure.value === null ? '' : knowledgeErrorMessage(failure.value, locale.value))
 const notice = ref('')
 const documentId = ref('vpn-guide')
 const sourceName = ref('企业 VPN 故障处理手册.md')
@@ -55,12 +56,11 @@ onBeforeUnmount(() => { returnFocus = null })
 const activeDocuments = computed(() => documents.value.filter(doc => doc.status === 'ACTIVE').length)
 
 function showError(reason: unknown) {
-  const code = reason instanceof KnowledgeApiError ? reason.code : 'UNKNOWN_ERROR'
-  error.value = `${tr('操作未成功', 'Request failed')} · ${code}${reason instanceof Error ? ` — ${reason.message}` : ''}`
+  failure.value = reason
 }
 async function run(action: string, work: () => Promise<void>) {
   if (busy.value) return
-  busy.value = action; error.value = ''; notice.value = ''
+  busy.value = action; failure.value = null; notice.value = ''
   try { await work() } catch (reason) { showError(reason) } finally { busy.value = '' }
 }
 async function refreshData() {

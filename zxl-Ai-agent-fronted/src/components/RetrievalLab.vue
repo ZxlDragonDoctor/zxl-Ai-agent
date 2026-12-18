@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { locale } from '../i18n'
-import { getKnowledgeDocument } from '../api/knowledge'
+import { knowledgeErrorMessage } from '../utils/knowledgePresentation'
+import { KnowledgeApiError, getKnowledgeDocument } from '../api/knowledge'
 import type { KnowledgeDetail } from '../api/knowledge'
 import { retrieveKnowledge } from '../api/retrieval'
 import type { RetrievalHit, RetrievalOptions, RetrievalResult } from '../api/retrieval'
@@ -12,28 +13,29 @@ const source = ref<KnowledgeDetail | null>(null)
 const selected = ref<RetrievalHit | null>(null)
 const sourceReader = ref<HTMLElement>()
 const busy = ref('')
-const error = ref('')
+const failure = shallowRef<unknown | null>(null)
+const error = computed(() => failure.value === null ? '' : knowledgeErrorMessage(failure.value, locale.value))
 const signature = computed(() => JSON.stringify(options.value))
-watch(signature, () => { result.value = null; source.value = null; selected.value = null; error.value = '' })
+watch(signature, () => { result.value = null; source.value = null; selected.value = null; failure.value = null })
 const modeName = (mode: string) => mode === 'vector' ? tr('精确向量', 'Exact vector') : mode === 'keyword' ? tr('关键词子串', 'Keyword substring') : tr('RRF 混合', 'RRF hybrid')
 const score = (value: number | null | undefined, digits = 4) => value == null ? '—' : Number(value).toFixed(digits)
 async function search() {
   if (busy.value || !options.value.query.trim()) return
-  busy.value = 'search'; error.value = ''; result.value = null; source.value = null
+  busy.value = 'search'; failure.value = null; result.value = null; source.value = null
   try { result.value = await retrieveKnowledge({ ...options.value, query: options.value.query.trim() }) }
-  catch (reason) { error.value = reason instanceof Error ? reason.message : tr('检索未成功', 'Retrieval failed') }
+  catch (reason) { failure.value = reason }
   finally { busy.value = '' }
 }
-function clear() { result.value = null; source.value = null; selected.value = null; error.value = '' }
+function clear() { result.value = null; source.value = null; selected.value = null; failure.value = null }
 async function inspect(hit: RetrievalHit) {
-  busy.value = 'source'; error.value = ''; source.value = null; selected.value = hit
+  busy.value = 'source'; failure.value = null; source.value = null; selected.value = hit
   try {
     const loaded = await getKnowledgeDocument(hit.documentId)
-    if (loaded.document.activeRevision !== hit.revisionId || !loaded.chunks.some(chunk => chunk.chunkId === hit.chunkId)) throw new Error(tr('来源版本已变化，请重新检索。', 'Source version changed. Search again.'))
+    if (loaded.document.activeRevision !== hit.revisionId || !loaded.chunks.some(chunk => chunk.chunkId === hit.chunkId)) throw new KnowledgeApiError('SOURCE_VERSION_CHANGED', 'Source version changed')
     source.value = loaded
     await nextTick()
     sourceReader.value?.scrollIntoView({ block: 'center', behavior: 'instant' })
-  } catch (reason) { error.value = reason instanceof Error ? reason.message : tr('来源读取失败', 'Source unavailable') }
+  } catch (reason) { failure.value = reason }
   finally { busy.value = '' }
 }
 </script>
