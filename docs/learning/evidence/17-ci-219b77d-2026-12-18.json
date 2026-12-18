@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "runId": 50193540610,
+  "url": "https://github.com/ZxlDragonDoctor/zxl-Ai-agent/actions/runs/50193540610",
+  "java": {
+    "jobId": 154796663262,
+    "conclusion": "success",
+    "tests": 1126,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "serviceExecutionPgTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 15.98
+    },
+    "pythonTests": 48
+  },
+  "frontend": {
+    "jobId": 154796663957,
+    "conclusion": "success",
+    "tests": 136,
+    "deliveryTests": 163,
+    "failures": 0,
+    "skipped": 0,
+    "productionBuild": "passed"
+  },
+  "boundary": "Connector job logs inspected. This SHA predates reader scroll fix and catalogue overlays; does not prove paid-provider or complete lesson17 business acceptance."
+}

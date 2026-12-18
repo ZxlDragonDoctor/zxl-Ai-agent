@@ -1,0 +1,24 @@
+{
+  "scope": "Static lesson17 catalogue/evidence graph reading, filters and UI progress backup/restore on isolated browser context; actual positive LegacyAuthStatusController status only, no business APIs",
+  "checks": [
+    {
+      "actual": "FAIL",
+      "message": "page.goto: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:19382/\", waiting until \"networkidle\"\u001b[22m\n"
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "api": [
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    }
+  ],
+  "http": [
+    {
+      "path": "/api/auth/status",
+      "status": 200
+    }
+  ],
+  "authEvidenceRemainsSeparate": "auth-source-build.json"
+}

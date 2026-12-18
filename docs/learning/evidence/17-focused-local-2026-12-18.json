@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "lesson17-focused-regression-v1",
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "suiteCount": 70,
+  "totals": {
+    "tests": 382,
+    "failures": 0,
+    "errors": 12,
+    "skipped": 0
+  },
+  "groups": {
+    "offline-policy-mvc-and-deterministic-model": {
+      "suites": 45,
+      "tests": 255,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "real-pg-authority-and-owned-repository": {
+      "suites": 22,
+      "tests": 113,
+      "failures": 0,
+      "errors": 12,
+      "skipped": 0
+    },
+    "real-pg-with-real-loopback-mcp-or-worker-http": {
+      "suites": 3,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "passed": 370,
+  "notExecutedDueToGuard": 12,
+  "boundary": "Local result is NOT a passing whole batch; ServiceExecutionPgTest rejects this DB. Same source CI run50193540610 separately passes its12 on original enterprise_ci guard."
+}

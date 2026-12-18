@@ -1,0 +1,176 @@
+{
+  "scope": "Static lesson17 catalogue/evidence graph reading, filters and UI progress backup/restore on isolated browser context; actual positive LegacyAuthStatusController status only, no business APIs",
+  "checks": [
+    {
+      "name": "11-lesson17-new-evidence-relations",
+      "operation": "Open lesson17 3D reading card",
+      "expected": "Lesson remains in-progress and shows actual updated catalogue",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "12-evidence-17-explicit-auth-mode-zh",
+      "operation": "Click actual documented-by relation to new evidence",
+      "expected": "Chinese evidence summary and stated test scope match catalogue",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "13-evidence-17-explicit-auth-mode-path",
+      "operation": "Scroll to actual linked document path",
+      "expected": "Stable new lesson document path is visible",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "14-evidence-17-explicit-auth-mode-en",
+      "operation": "Switch evidence card to English",
+      "expected": "English scope matches same actual catalogue node",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "15-evidence-17-queued-revocation-zh",
+      "operation": "Click actual documented-by relation to new evidence",
+      "expected": "Chinese evidence summary and stated test scope match catalogue",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "16-evidence-17-queued-revocation-path",
+      "operation": "Scroll to actual linked document path",
+      "expected": "Stable new lesson document path is visible",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "17-evidence-17-queued-revocation-en",
+      "operation": "Switch evidence card to English",
+      "expected": "English scope matches same actual catalogue node",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "18-evidence-kind-filter",
+      "operation": "Select evidence node type",
+      "expected": "Both new evidence nodes remain in filtered catalogue",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "19-documented-by-2d",
+      "operation": "Filter documented-by and switch 2D",
+      "expected": "Real evidence endpoints and directed relationships stay visible",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "20-one-hop-evidence",
+      "operation": "Click one-hop for selected lesson17",
+      "expected": "Directly associated new evidence nodes remain in neighborhood",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "21-two-hop-evidence",
+      "operation": "Click two-hop expansion",
+      "expected": "Expanded actual graph remains rendered",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "22-restored-filters-3d",
+      "operation": "Restore type/relation filters and full3D",
+      "expected": "Selected lesson17 reading card and graph remain available",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "ui-export-full-restore-deep-equality",
+      "actual": "PASS",
+      "beforeSha256": "8d5deeef9d526b4d9a387734988256679505683098edc3a77833acbf1bd8c709",
+      "afterSha256": "8d5deeef9d526b4d9a387734988256679505683098edc3a77833acbf1bd8c709"
+    },
+    {
+      "name": "23-progress-backup-restored",
+      "operation": "Restore actual exported full backup through file picker",
+      "expected": "Deep JSON export comparison passes; mastery and notes unchanged",
+      "actual": "PASS",
+      "width": {
+        "viewport": 1500,
+        "document": 1500
+      }
+    },
+    {
+      "name": "original-raw-progress-restored",
+      "actual": "PASS"
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "api": [
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status"
+    }
+  ],
+  "http": [
+    {
+      "path": "/api/auth/status",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/status",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/status",
+      "status": 200
+    }
+  ],
+  "authEvidenceRemainsSeparate": "auth-source-build.json"
+}
