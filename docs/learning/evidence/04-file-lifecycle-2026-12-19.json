@@ -1,0 +1,69 @@
+{
+  "sourceBase": "02bcf5300cc084c7cc6fa0a31c549aa47d5b9ea6",
+  "ownedSha256": {
+    "src/test/java/com/zxl/zxlaiagent/conversation/repository/FileConversationRepositoryFailureTest.java": "93c2ea5f410b3e5a40cff1ea4cbad4d5ce148a15985e5ca2286f74e5eb3c6b4e",
+    "src/test/java/com/zxl/zxlaiagent/conversation/service/ConversationLifecycleRegressionTest.java": "fc4790d3d26bb7483f5d68515aa8832d1026181e65f894f1dd25c3db9fe1bc39"
+  },
+  "cleanOverlayMatches": true,
+  "suites": [
+    {
+      "name": "com.zxl.zxlaiagent.conversation.context.ContextAssemblerTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zxl.zxlaiagent.conversation.context.ContextPreviewApiTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zxl.zxlaiagent.conversation.context.ConversationContextIntegrationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zxl.zxlaiagent.conversation.LegacyConversationFilesTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zxl.zxlaiagent.conversation.repository.FileConversationRepositoryFailureTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zxl.zxlaiagent.conversation.service.ConversationLifecycleRegressionTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zxl.zxlaiagent.conversation.service.ScopedConversationServiceTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "total": 37,
+  "log": "target/foundation-conversation-02bcf53-20261218.log",
+  "completedAt": "2026-12-19T02:26:53+08:00",
+  "boundaries": [
+    "No production source modified",
+    "Real temporary JSON repository/service/guard; controlled Agent completion, no provider",
+    "Regular-file obstacle and serializer IOException injection, not ACL/disk outage",
+    "Sequential duplicate/late callback, not arbitrary concurrent callback proof",
+    "No PG or browser; first behavior run green, no reproduced production red"
+  ]
+}
