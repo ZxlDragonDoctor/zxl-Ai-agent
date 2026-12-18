@@ -1,0 +1,276 @@
+{
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "scope": "Actual required main HTTP and real PG identities; no model/embedding requests; partial original lesson17 matrix",
+  "checks": [
+    {
+      "name": "anonymous blocked /conversations",
+      "method": "GET",
+      "path": "/conversations",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "anonymous blocked /ai/learning/knowledge/documents",
+      "method": "GET",
+      "path": "/ai/learning/knowledge/documents",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "anonymous blocked /ai/learning/knowledge/documents/same-document",
+      "method": "GET",
+      "path": "/ai/learning/knowledge/documents/same-document",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "anonymous blocked /ai/learning/knowledge/memories",
+      "method": "GET",
+      "path": "/ai/learning/knowledge/memories",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "anonymous blocked /ai/learning/mcp/status",
+      "method": "GET",
+      "path": "/ai/learning/mcp/status",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "anonymous blocked /ai/learning/skills",
+      "method": "GET",
+      "path": "/ai/learning/skills",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "anonymous blocked /ai/multiagent/runs/c86cf23d-123c-418d-9ff7-901a44a7e190/events",
+      "method": "GET",
+      "path": "/ai/multiagent/runs/c86cf23d-123c-418d-9ff7-901a44a7e190/events",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "forged tenant/user rejected",
+      "method": "POST",
+      "path": "/conversations",
+      "status": 400,
+      "expected": 400,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "create owned synthetic conversation A",
+      "method": "POST",
+      "path": "/conversations",
+      "status": 201,
+      "expected": 201,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "create owned synthetic conversation B",
+      "method": "POST",
+      "path": "/conversations",
+      "status": 201,
+      "expected": 201,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "cross-tenant B cannot read A",
+      "method": "GET",
+      "path": "/conversations/e2a6ef4b-df77-47ba-b032-08558670a460",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "cross-tenant B cannot delete A",
+      "method": "DELETE",
+      "path": "/conversations/e2a6ef4b-df77-47ba-b032-08558670a460",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "cross-tenant B list omits A",
+      "method": "GET",
+      "path": "/conversations",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "same-tenant peer cannot read A",
+      "method": "GET",
+      "path": "/conversations/e2a6ef4b-df77-47ba-b032-08558670a460",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "same-tenant peer cannot delete A",
+      "method": "DELETE",
+      "path": "/conversations/e2a6ef4b-df77-47ba-b032-08558670a460",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "same-tenant peer list omits A",
+      "method": "GET",
+      "path": "/conversations",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "owner still reads A after denied deletes",
+      "method": "GET",
+      "path": "/conversations/e2a6ef4b-df77-47ba-b032-08558670a460",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "readonly cannot import",
+      "method": "POST",
+      "path": "/ai/learning/knowledge/documents",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "readonly cannot delete",
+      "method": "DELETE",
+      "path": "/ai/learning/knowledge/documents/must-not-exist",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "readonly cannot refresh tools",
+      "method": "POST",
+      "path": "/ai/learning/mcp/refresh",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "invalid CSRF blocks create",
+      "method": "POST",
+      "path": "/conversations",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "global legacy endpoint closed agents",
+      "method": "GET",
+      "path": "/ai/multiagent/agents",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "global legacy endpoint closed events",
+      "method": "GET",
+      "path": "/ai/multiagent/events",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "global legacy endpoint closed harness/research-1",
+      "method": "GET",
+      "path": "/ai/multiagent/harness/research-1",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "global legacy endpoint closed harness/benchmark",
+      "method": "GET",
+      "path": "/ai/multiagent/harness/benchmark",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "forged orchestration actor rejected",
+      "method": "POST",
+      "path": "/ai/multiagent/runs",
+      "status": 400,
+      "expected": 400,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "owned memories available",
+      "method": "GET",
+      "path": "/ai/learning/knowledge/memories",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "tenant documents still empty after denied mutations",
+      "method": "GET",
+      "path": "/ai/learning/knowledge/documents",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "privateContentOmitted": true
+    },
+    {
+      "name": "A logout",
+      "status": 204,
+      "expected": 204,
+      "passed": true
+    },
+    {
+      "name": "B logout",
+      "status": 204,
+      "expected": 204,
+      "passed": true
+    },
+    {
+      "name": "peer logout",
+      "status": 204,
+      "expected": 204,
+      "passed": true
+    }
+  ]
+}

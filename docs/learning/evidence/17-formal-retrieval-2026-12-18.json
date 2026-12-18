@@ -1,0 +1,337 @@
+{
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "embedding": {
+    "mode": "http",
+    "model": "text-embedding-v3",
+    "dimensions": 1024
+  },
+  "chatProviderCalls": 0,
+  "checks": [
+    {
+      "name": "A import actual HTTP embedding",
+      "httpStatus": 200,
+      "elapsedMs": 1750,
+      "passed": true,
+      "bodyOmitted": true
+    },
+    {
+      "name": "A current source",
+      "httpStatus": 200,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "passed": true
+    },
+    {
+      "name": "A keyword",
+      "httpStatus": 200,
+      "elapsedMs": 390,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 42,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 53,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 49,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 46,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "hitChannels": [
+        [
+          "keyword"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "A vector",
+      "httpStatus": 200,
+      "elapsedMs": 875,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 34,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 560,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 49,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 47,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "hitChannels": [
+        [
+          "vector"
+        ]
+      ],
+      "passed": true,
+      "reviewNote": "Preserved actual response re-evaluated against full profile identity; original harness incorrectly required literal http. No repeated A vector request."
+    },
+    {
+      "name": "A hybrid",
+      "httpStatus": 200,
+      "elapsedMs": 1016,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 43,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 590,
+          "candidateCount": 1
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 40,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 53,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 54,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "hitChannels": [
+        [
+          "vector",
+          "keyword"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "B import actual HTTP embedding",
+      "httpStatus": 200,
+      "elapsedMs": 765,
+      "passed": true,
+      "bodyOmitted": true
+    },
+    {
+      "name": "B current source",
+      "httpStatus": 200,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "passed": true
+    },
+    {
+      "name": "B keyword",
+      "httpStatus": 200,
+      "elapsedMs": 281,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 30,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 32,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 46,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 44,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "hitChannels": [
+        [
+          "keyword"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "B vector",
+      "httpStatus": 200,
+      "elapsedMs": 907,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 32,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 575,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 57,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 44,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "hitChannels": [
+        [
+          "vector"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "B hybrid",
+      "httpStatus": 200,
+      "elapsedMs": 796,
+      "ownMarker": true,
+      "foreignMarker": false,
+      "stages": [
+        {
+          "name": "index-profile",
+          "status": "OK",
+          "elapsedMs": 31,
+          "candidateCount": 0
+        },
+        {
+          "name": "rewrite",
+          "status": "DISABLED",
+          "elapsedMs": 0,
+          "candidateCount": 0
+        },
+        {
+          "name": "vector",
+          "status": "OK",
+          "elapsedMs": 496,
+          "candidateCount": 1
+        },
+        {
+          "name": "keyword",
+          "status": "OK",
+          "elapsedMs": 30,
+          "candidateCount": 1
+        },
+        {
+          "name": "authorization-before-rerank",
+          "status": "OK",
+          "elapsedMs": 41,
+          "candidateCount": 1
+        },
+        {
+          "name": "final-visibility",
+          "status": "OK",
+          "elapsedMs": 42,
+          "candidateCount": 1
+        }
+      ],
+      "degradations": [],
+      "embeddingMode": "http:text-embedding-v3:lesson17-eval-20261217:1024:9dca9469a42d",
+      "hitChannels": [
+        [
+          "vector",
+          "keyword"
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "priorFailure": "retrieval-first-assertion-failure.json retains the original harness mismatch; resume skips completed A import/source/keyword/vector."
+}
