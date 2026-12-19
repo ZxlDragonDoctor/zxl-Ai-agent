@@ -1,0 +1,75 @@
+{
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "runId": "ed2c4a72-9f6f-48d9-82a5-86bf24d21649",
+  "status": "SUCCEEDED",
+  "code": "OK",
+  "steps": [
+    {
+      "step": "CLARIFY",
+      "status": "SUCCEEDED",
+      "elapsedMs": 175,
+      "code": "OK"
+    },
+    {
+      "step": "LOOKUP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 11293,
+      "code": "OK"
+    },
+    {
+      "step": "VERIFY_ADVISE",
+      "status": "SUCCEEDED",
+      "elapsedMs": 7809,
+      "code": "OK"
+    },
+    {
+      "step": "DRAFT",
+      "status": "SUCCEEDED",
+      "elapsedMs": 160,
+      "code": "OK"
+    }
+  ],
+  "tools": [
+    "knowledge__knowledge_lookup_v2"
+  ],
+  "usage": [
+    {
+      "state": "SETTLED",
+      "actualTokens": 717
+    },
+    {
+      "state": "SETTLED",
+      "actualTokens": 404
+    },
+    {
+      "state": "SETTLED",
+      "actualTokens": 799
+    }
+  ],
+  "sources": [
+    {
+      "documentId": "lesson17-same-document",
+      "revisionId": "a63d2b91d2dc8ab1d653dcab6daee959f0b2f82110a9bcc3ea270bb94690962b",
+      "generation": 1,
+      "chunkId": "3dc27de1d384a4bc3ab8101925ae431c7778793da068add95454f0cb9c2eaf46",
+      "startLine": 1,
+      "endLine": 5,
+      "startUtf16": 0,
+      "endUtf16": 117
+    }
+  ],
+  "advice": "- 应先检查设备登记状态，再重新登录企业账号[C1]；  \n- 若仍返回401，需记录设备编号和错误码，提交至本企业服务台[C1]；  \n- 核验标记为：**BOREALIS-B-20261218**[C1]。\n\n引用 / Sources:\n[C1] lesson17-same-document · 3dc27de1d384a4bc3ab8101925ae431c7778793da068add95454f0cb9c2eaf46 · L1–5",
+  "draft": {
+    "schemaVersion": "ticket-draft-v1",
+    "title": "VPN 401 应如何处理？请给出原文中的核验标记并引用来源。",
+    "problem": "VPN 401 应如何处理？请给出原文中的核验标记并引用来源。",
+    "advice": "- 应先检查设备登记状态，再重新登录企业账号[C1]；  \n- 若仍返回401，需记录设备编号和错误码，提交至本企业服务台[C1]；  \n- 核验标记为：**BOREALIS-B-20261218**[C1]。\n\n引用 / Sources:\n[C1] lesson17-same-document · 3dc27de1d384a4bc3ab8101925ae431c7778793da068add95454f0cb9c2eaf46 · L1–5",
+    "priority": null,
+    "created": false,
+    "requiresApproval": true
+  },
+  "approvedTicketCount": 0,
+  "sourceSemanticReview": "Root reviewed every advice step and marker against current source; synthetic B sample only",
+  "providerInvoiceVerified": false,
+  "priorFailurePreserved": "Original B pre-dispatch snapshot failure retained; this is its sole actual model dispatch"
+}
