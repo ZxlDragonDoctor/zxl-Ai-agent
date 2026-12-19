@@ -11,7 +11,7 @@
 | 01 模型与上下文 | 基础调用已实现；个人独立掌握不由工程状态推断 | [调用源码](../../src/main/java/com/zxl/zxlaiagent/app/LoveApp.java) |
 | 02 真实工具调用 | 后续循环/MCP/正式工具已有真实证据，需把对应证据映射回基础课 | [工具与执行](../../src/main/java/com/zxl/zxlaiagent/tools/) |
 | 03 循环与结果契约 | 工程已实现，专项测试与真实页面已记录 | [验收](03-acceptance.md) |
-| 04 会话与恢复 | 工程及页面已实现；原批未新增自动测试，后续会话回归需按类关联，不能倒写原批通过 | [实现](04-implementation.md) |
+| 04 会话与恢复 | 工程及历史页面已有；补齐普通文件失败与单JVM生命周期租约回归，七类37项通过，未外推真实磁盘故障或跨进程 | [实现](04-implementation.md) · [补验](04-file-and-lifecycle-regression.md) |
 | 05 DAG与数据流 | 计划、依赖与真实任务报告已实现 | [实现](05-implementation.md) |
 | 06 生命周期 | 原子终态与失败传播已验 | [实现](06-implementation.md) |
 | 07 截止、取消与容量 | 受控范围工程和页面已验；生产压力另归25课 | [实现](07-implementation.md) |
