@@ -1,0 +1,9 @@
+{
+  "runId": "c19828cd-5c96-493f-aacb-c376f4675cca",
+  "conversationId": "1c46e83c-848c-4717-a299-577d1244c801",
+  "exactRunModelBudgetRows": 0,
+  "ticketCounts": [],
+  "persistedStatus": "completed",
+  "persistedEndReason": "ANSWER_READY",
+  "scope": "Read-only PG snapshot and actual A history after actual A-to-B browser whole-response delay; existing unrelated UNKNOWN rows preserved"
+}

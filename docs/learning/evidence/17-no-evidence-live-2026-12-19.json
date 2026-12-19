@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "219b77dfc5d31911b805fb376b32bd70b4a4d506",
+  "case": "a-no-evidence",
+  "runId": "595a2685-2a8a-4553-9c0a-119310344d42",
+  "status": "NO_EVIDENCE",
+  "code": "SKILL_NO_EVIDENCE",
+  "checksPassed": true,
+  "steps": [
+    {
+      "step": "CLARIFY",
+      "status": "SUCCEEDED",
+      "elapsedMs": 161,
+      "code": "OK"
+    },
+    {
+      "step": "LOOKUP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3431,
+      "code": "OK"
+    },
+    {
+      "step": "VERIFY_ADVISE",
+      "status": "FAILED",
+      "elapsedMs": 192,
+      "code": "SKILL_NO_EVIDENCE"
+    }
+  ],
+  "usage": [
+    {
+      "state": "SETTLED",
+      "actualTokens": 404
+    }
+  ],
+  "tools": [
+    "knowledge__knowledge_lookup_v2"
+  ],
+  "advice": "当前有效知识中没有找到匹配资料；未生成缺乏证据的结论。 / No matching current evidence.",
+  "draft": null,
+  "originalBudgetMs": 30000,
+  "httpActiveCountA": 0,
+  "pgActiveCountA": 0,
+  "bOriginalDocument": "ACTIVE",
+  "aRetiredAllowlist": [
+    "lesson17-same-document",
+    "lesson17-authority-payload-219b77d"
+  ],
+  "revisionRowsBefore": 3,
+  "revisionRowsAfter": 3,
+  "approvalRows": 0,
+  "ticketRows": 0,
+  "paidProviderInvoiceVerified": false,
+  "boundary": "Actual one model selection call plus real MCP/PG empty result. Two allowlisted A documents retired through existing API; revision/history retained, current search chunks removed by normal deletion. Original source-injection failed receipt unchanged; this result does not convert it to defense success. No automatic retries or reimport."
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Actual required login and real upstream SSE delayed as a whole response; not streaming-body-after-headers",
+  "checks": [
+    {
+      "name": "01-a-clarification-ready",
+      "passed": true
+    },
+    {
+      "name": "actual-sse-clarification-only",
+      "passed": true,
+      "sha256": "aee607e06338fe7c8622117a201fd50dc335652f26c585238841d88450068734",
+      "bytes": 5895
+    },
+    {
+      "name": "02-real-a-response-held",
+      "passed": true
+    },
+    {
+      "name": "03-a-signed-out",
+      "passed": true
+    },
+    {
+      "name": "04-b-before-release",
+      "passed": true
+    },
+    {
+      "name": "b-dom-and-server-list-exclude-a",
+      "passed": true
+    },
+    {
+      "name": "05-b-after-release",
+      "passed": true
+    },
+    {
+      "name": "06-b-english",
+      "passed": true
+    },
+    {
+      "name": "07-b-mobile",
+      "passed": true
+    }
+  ],
+  "dispatches": 1,
+  "conversationId": "1c46e83c-848c-4717-a299-577d1244c801",
+  "runId": "c19828cd-5c96-493f-aacb-c376f4675cca",
+  "delivery": "fulfill-returned"
+}
